@@ -1,4 +1,4 @@
 package com.github.junfeng52.rotationdpsforgi.model
 
-abstract class Artifact {
+data class Artifact(val stats: Stats = Stats()) {
 }

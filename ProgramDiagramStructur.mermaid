@@ -1,0 +1,80 @@
+classDiagram
+    class Character {
+        <<abstract>>
+        String name
+        Gender gender
+        ElementType element
+        WeaponType weaponType
+        Weapon currentWeapon
+        Stats stats
+        Artifacts artifacts
+    }
+
+    class Gender {
+        <<enumeration>>
+        MALE
+        FEMALE
+    }
+
+    class ElementType {
+        <<enumeration>>
+        Pyro
+        Geo
+        Dendro
+        Anemo
+        Hydro
+        Cryo
+        Electro
+    }
+
+    class StatType {
+        <<enumeration>>
+        Hp
+        HpPer
+        Atk
+        AtkPer
+        Def
+        DefPer
+        CritRate
+        CritDMG
+        EM
+        ER
+        HealingBonus
+        AnemoDMG
+        CryoDMG
+        ElectroDMG
+        GeoDMG
+        HydroDMG
+        PyroDMG
+        DendroDMG
+        PhysicalDMG
+    }
+
+    class Artifacts {
+        MutableMap~ArtifactType, Artifacts~ artifactMap
+        Stats stats
+    }
+
+    class Stats {
+        MutableMap~StatType, float~ values
+    }
+
+    class WeaponType {
+        <<enumeration>>
+        Sword
+        Claymore
+        Polearm
+        Catalyst
+        Bow
+    }
+
+
+    Character --> Gender : gender
+    Character --> ElementType : element
+    Character --> WeaponType : weaponType
+    Character --> Artifacts : artifacts
+    Character --> Stats : stats
+
+    Artifacts --> Stats : stats
+
+

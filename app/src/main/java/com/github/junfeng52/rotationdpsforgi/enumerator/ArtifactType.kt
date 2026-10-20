@@ -1,4 +1,4 @@
-package com.github.junfeng52.rotationdpsforgi.attribute
+package com.github.junfeng52.rotationdpsforgi.enumerator
 
 enum class ArtifactType(type: Int) {
     Flower(0),

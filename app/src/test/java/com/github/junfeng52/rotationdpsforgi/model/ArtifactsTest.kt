@@ -1,8 +1,7 @@
 package com.github.junfeng52.rotationdpsforgi.model
 
-import com.github.junfeng52.rotationdpsforgi.attribute.ArtifactType
+import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
 import org.junit.Test
-import org.junit.jupiter.api.Assertions.*
 
 
 class ArtifactsTest {

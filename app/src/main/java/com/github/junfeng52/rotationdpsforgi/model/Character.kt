@@ -1,9 +1,8 @@
 package com.github.junfeng52.rotationdpsforgi.model
 
-import com.github.junfeng52.rotationdpsforgi.attribute.ArtifactType
-import com.github.junfeng52.rotationdpsforgi.attribute.ElementType
-import com.github.junfeng52.rotationdpsforgi.attribute.Gender
-import com.github.junfeng52.rotationdpsforgi.attribute.WeaponType
+import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
+import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
+import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.weapons.sword.HojaDesafilada
 
 abstract class Character (

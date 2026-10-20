@@ -1,7 +1,6 @@
 package com.github.junfeng52.rotationdpsforgi.model
 
-import com.github.junfeng52.rotationdpsforgi.attribute.StatType
-import java.util.EnumMap
+import com.github.junfeng52.rotationdpsforgi.enumerator.StatType
 
 data class Stats(val values: MutableMap<StatType, Float> = mutableMapOf()) {
     operator fun get(type: StatType): Float = values[type] ?: 0.0F

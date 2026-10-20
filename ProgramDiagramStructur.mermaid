@@ -68,6 +68,25 @@ classDiagram
         Bow
     }
 
+    class ArtifactType {
+        <<enumeration>>
+        Flower
+        Feather
+        Timepiece
+        Goblet
+        Headgear
+    }
+
+    class Weapon {
+        WeaponType weaponType
+        Stats stats
+    }
+
+    class Artifact {
+        ArtifactType type
+        Stats stats
+    }
+
 
     Character --> Gender : gender
     Character --> ElementType : element
@@ -75,6 +94,15 @@ classDiagram
     Character --> Artifacts : artifacts
     Character --> Stats : stats
 
+    Weapon --> WeaponType : weaponType
+    Weapon --> Stats : stats
+
+    Artifacts --> ArtifactType : artifactMap
+    Artifacts --> Artifact : artifactMap
     Artifacts --> Stats : stats
+
+    Artifact --> Stats : stats
+
+    Stats --> StatType : StatType
 
 

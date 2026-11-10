@@ -1,53 +1,83 @@
 package com.github.junfeng52.rotationdpsforgi.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
     secondary = PurpleGrey80,
     tertiary = Pink80
 )
+private val ElectroColorScheme = darkColorScheme(
+    background = BackgroundColor,
+    primary = Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    onBackground = Color.White
+)
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+private val PyroColorScheme = darkColorScheme(
+    background = BackgroundColor,
+    primary = Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    onBackground = Color.White
+)
+private val HydroColorScheme = darkColorScheme(
+    background = BackgroundColor,
+    primary = Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    onBackground = Color.White
+)
+private val AnemoColorScheme = darkColorScheme(
+    background = BackgroundColor,
+    primary = Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    onBackground = Color.White
+)
+private val CryoColorScheme = darkColorScheme(
+    background = BackgroundColor,
+    primary = Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    onBackground = Color.White
+)
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DendroColorScheme = darkColorScheme(
+    background = BackgroundColor,
+    primary = Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    onBackground = Color.White
+)
+
+private val GeoColorScheme = darkColorScheme(
+    background = BackgroundColor,
+    primary = Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    onBackground = Color.White
+)
+
+private val ElementlessColorScheme = darkColorScheme(
+    background = BackgroundColor,
+    primary = Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    onBackground = Color.White
 )
 
 @Composable
 fun RotationDPSForGITheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    element: ElementType = ElementType.Elementless,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = when(element) {
+        ElementType.Elementless -> ElementlessColorScheme
+        ElementType.Pyro -> ElementlessColorScheme
+        ElementType.Hydro -> ElementlessColorScheme
+        ElementType.Anemo -> ElementlessColorScheme
+        ElementType.Electro -> ElementlessColorScheme
+        ElementType.Cryo -> ElementlessColorScheme
+        ElementType.Geo -> ElementlessColorScheme
+        else -> ElementlessColorScheme
     }
 
     MaterialTheme(

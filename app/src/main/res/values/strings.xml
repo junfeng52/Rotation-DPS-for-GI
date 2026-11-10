@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Rotation DPS for GI</string>
+    <string name="topbar_text">Calculadora DPS</string>
 </resources>

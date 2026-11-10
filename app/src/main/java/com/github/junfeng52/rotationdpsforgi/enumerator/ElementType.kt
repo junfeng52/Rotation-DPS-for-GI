@@ -7,5 +7,6 @@ enum class ElementType{
     Anemo,
     Hydro,
     Cryo,
-    Electro
+    Electro,
+    Elementless
 }

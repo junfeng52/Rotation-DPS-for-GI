@@ -2,12 +2,26 @@ package com.example.raidendpscalculator
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -17,7 +31,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// --- Paleta de Colores Dark/Neón ---
 val DarkBackground = Color(0xFF100A1C)
 val CardBackground = Color(0xFF1B1229)
 val BorderPurple = Color(0xFF7C3AED)
@@ -39,9 +52,6 @@ fun RaidenDpsCalculatorScreen() {
             .verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Encabezado superior
-        HeaderSection()
-
         // Sección 1: Personaje y equipo
         CharacterAndEquipmentSection()
 
@@ -84,7 +94,12 @@ fun CharacterAndEquipmentSection() {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            InputBox(label = "PERSONAJE", value = "Raiden Shogun", subValue = "Nv. 90", modifier = Modifier.weight(1.5f))
+            InputBox(
+                label = "PERSONAJE",
+                value = "Raiden Shogun",
+                subValue = "Nv. 90",
+                modifier = Modifier.weight(1.5f)
+            )
             InputBox(label = "NIVEL", value = "90", modifier = Modifier.weight(1f))
             InputBox(
                 label = "CONSTELACIÓN",
@@ -156,13 +171,23 @@ fun RotationSection() {
                 ) {
                     Column {
                         Text("ROTACIÓN SELECCIONADA", fontSize = 10.sp, color = TextSecondary)
-                        Text("Nacional de Raiden", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+                        Text(
+                            "Nacional de Raiden",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = TextPrimary
+                        )
                     }
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = Color(0xFF4C1D95)
                     ) {
-                        Text("20,8 s", color = TextPrimary, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
+                        Text(
+                            "20,8 s",
+                            color = TextPrimary,
+                            fontSize = 12.sp,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
                     }
                 }
             }
@@ -244,12 +269,37 @@ fun ResultsSection() {
 
         HorizontalDivider(color = Color(0xFF2E2440))
 
-        Text("Desglose por habilidad", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
+        Text(
+            "Desglose por habilidad",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextPrimary
+        )
 
-        DamageBar(name = "Arte secreto: Musou Shinsetsu", damage = "980,4K", percentage = 0.63f, color = HighlightPurple)
-        DamageBar(name = "Ataques coordinados", damage = "327,7K", percentage = 0.21f, color = BorderPurple)
-        DamageBar(name = "Trascendencia: Luz aciaga", damage = "157,2K", percentage = 0.10f, color = AccentGold)
-        DamageBar(name = "Ataques normales", damage = "90,9K", percentage = 0.06f, color = AccentCyan)
+        DamageBar(
+            name = "Arte secreto: Musou Shinsetsu",
+            damage = "980,4K",
+            percentage = 0.63f,
+            color = HighlightPurple
+        )
+        DamageBar(
+            name = "Ataques coordinados",
+            damage = "327,7K",
+            percentage = 0.21f,
+            color = BorderPurple
+        )
+        DamageBar(
+            name = "Trascendencia: Luz aciaga",
+            damage = "157,2K",
+            percentage = 0.10f,
+            color = AccentGold
+        )
+        DamageBar(
+            name = "Ataques normales",
+            damage = "90,9K",
+            percentage = 0.06f,
+            color = AccentCyan
+        )
 
         Text(
             text = "Estimación teórica sin reacciones ni buffs externos. La defensa y resistencia enemigas ya están aplicadas al resultado.",
@@ -342,7 +392,11 @@ fun DamageBar(name: String, damage: String, percentage: Float, color: Color) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(name, fontSize = 12.sp, color = TextPrimary)
-            Text("$damage (${(percentage * 100).toInt()}%)", fontSize = 12.sp, color = TextSecondary)
+            Text(
+                "$damage (${(percentage * 100).toInt()}%)",
+                fontSize = 12.sp,
+                color = TextSecondary
+            )
         }
         Spacer(modifier = Modifier.height(4.dp))
         Box(

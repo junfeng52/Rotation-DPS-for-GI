@@ -6,62 +6,57 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
 private val ElectroColorScheme = darkColorScheme(
-    background = BackgroundColor,
-    primary = Color(0xFF7C3AED),
-    secondary = Color(0xFFA855F7),
-    onBackground = Color.White
+    background = ElectroBackground,
+    primary = ElectroPrimary,
+    secondary = ElectroSecondary,
+    surface = ElectroSurface
 )
 
 private val PyroColorScheme = darkColorScheme(
-    background = BackgroundColor,
-    primary = Color(0xFF7C3AED),
-    secondary = Color(0xFFA855F7),
-    onBackground = Color.White
+    background = PyroBackground,
+    primary = PyroPrimary,
+    secondary = PyroSecondary,
+    surface = PyroSurface
 )
 private val HydroColorScheme = darkColorScheme(
-    background = BackgroundColor,
-    primary = Color(0xFF7C3AED),
-    secondary = Color(0xFFA855F7),
-    onBackground = Color.White
+    background = HydroBackground,
+    primary = HydroPrimary,
+    secondary = HydroSecondary,
+    surface = HydroSurface
 )
 private val AnemoColorScheme = darkColorScheme(
-    background = BackgroundColor,
-    primary = Color(0xFF7C3AED),
-    secondary = Color(0xFFA855F7),
-    onBackground = Color.White
+    background = AnemoBackground,
+    primary = AnemoPrimary,
+    secondary = AnemoSecondary,
+    surface = AnemoSurface
 )
 private val CryoColorScheme = darkColorScheme(
-    background = BackgroundColor,
-    primary = Color(0xFF7C3AED),
-    secondary = Color(0xFFA855F7),
-    onBackground = Color.White
+    background = CryoBackground,
+    primary = CryoPrimary,
+    secondary = CryoSecondary,
+    surface = CryoSurface
 )
 
 private val DendroColorScheme = darkColorScheme(
-    background = BackgroundColor,
-    primary = Color(0xFF7C3AED),
-    secondary = Color(0xFFA855F7),
-    onBackground = Color.White
+    background = DendroBackground,
+    primary = DendroPrimary,
+    secondary = DendroSecondary,
+    surface = DendroSurface
 )
 
 private val GeoColorScheme = darkColorScheme(
-    background = BackgroundColor,
-    primary = Color(0xFF7C3AED),
-    secondary = Color(0xFFA855F7),
-    onBackground = Color.White
+    background = GeoBackground,
+    primary = GeoPrimary,
+    secondary = GeoSecondary,
+    surface = GeoSurface
 )
 
 private val ElementlessColorScheme = darkColorScheme(
-    background = BackgroundColor,
-    primary = Color(0xFF7C3AED),
-    secondary = Color(0xFFA855F7),
-    onBackground = Color.White
+    background = PhysicalBackground,
+    primary = PhysicalPrimary,
+    secondary = PhysicalSecondary,
+    surface = PhysicalSurface
 )
 
 @Composable
@@ -71,12 +66,13 @@ fun RotationDPSForGITheme(
 ) {
     val colorScheme = when(element) {
         ElementType.Elementless -> ElementlessColorScheme
-        ElementType.Pyro -> ElementlessColorScheme
-        ElementType.Hydro -> ElementlessColorScheme
-        ElementType.Anemo -> ElementlessColorScheme
-        ElementType.Electro -> ElementlessColorScheme
-        ElementType.Cryo -> ElementlessColorScheme
-        ElementType.Geo -> ElementlessColorScheme
+        ElementType.Pyro -> PyroColorScheme
+        ElementType.Hydro -> HydroColorScheme
+        ElementType.Anemo -> AnemoColorScheme
+        ElementType.Electro -> ElectroColorScheme
+        ElementType.Cryo -> CryoColorScheme
+        ElementType.Geo -> GeoColorScheme
+        ElementType.Dendro -> DendroColorScheme
         else -> ElementlessColorScheme
     }
 

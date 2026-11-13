@@ -1,5 +1,13 @@
 package com.github.junfeng52.rotationdpsforgi.model
 
+import android.media.Image
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
+import com.github.junfeng52.rotationdpsforgi.R
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
@@ -8,19 +16,23 @@ import com.github.junfeng52.rotationdpsforgi.model.weapons.sword.HojaDesafilada
 abstract class Character (
     val name: String,
     val gender: Gender,
-    val element: ElementType,
-    val weaponType: WeaponType,
-
+    element: ElementType,
+    weaponType: WeaponType,
+    val imageId: Int
 ) {
-    var currentWeapon: Weapon = when(weaponType) {
-        WeaponType.Sword -> HojaDesafilada()
-        WeaponType.Claymore -> TODO()
-        WeaponType.Catalyst -> TODO()
-        WeaponType.Bow -> TODO()
-        WeaponType.Polearm -> TODO()
-    }
+    var element by mutableStateOf(element)
+    var currentWeapon: Weapon by mutableStateOf(
+        when(weaponType) {
+            WeaponType.Sword -> HojaDesafilada()
+            WeaponType.Claymore -> TODO()
+            WeaponType.Catalyst -> TODO()
+            WeaponType.Bow -> TODO()
+            WeaponType.Polearm -> TODO()
+        }
+    )
     val artifacts: Artifacts = Artifacts()
-    var level: Int = 1
-    var ascension: Int= 1
+
+    var level by mutableStateOf(1)
+    var ascension by mutableStateOf(1)
 
 }

@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
@@ -17,16 +18,22 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.controller.SetupNavController
+import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
+import com.github.junfeng52.rotationdpsforgi.model.Character
+import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
-
-val DarkBackground = Color(0xFF100A1C)
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
@@ -34,13 +41,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            RotationDPSForGITheme {
+            val currentCharacter: Character = remember { Aether() }
+
+            RotationDPSForGITheme(element = currentCharacter.element) {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
                 ModalNavigationDrawer(
                     drawerState = drawerState,
                     drawerContent = {
-                        ModalDrawerSheet {
+                        ModalDrawerSheet(
+                            drawerContainerColor = MaterialTheme.colorScheme.background,
+                            ) {
                             Text(
                                 text = "Menu",
                                 style = MaterialTheme.typography.titleLarge,
@@ -74,10 +85,9 @@ class MainActivity : ComponentActivity() {
                         topBar = {
                             RaidenTopAppBar(scope, drawerState)
                         },
-                        containerColor = MaterialTheme.colorScheme.background,
                         contentWindowInsets = WindowInsets.statusBars,
                         content = { innerpadding ->
-                            SetupNavController(rememberNavController(), innerpadding)
+                            SetupNavController(rememberNavController(), innerpadding, currentCharacter)
                         }
                     )
                 }

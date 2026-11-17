@@ -32,6 +32,7 @@ import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.controller.SetupNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.model.Character
+import com.github.junfeng52.rotationdpsforgi.model.CurrentCharacter
 import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
 
@@ -41,7 +42,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val currentCharacter: Character = remember { Aether() }
+            val currentCharacter: CurrentCharacter = remember { CurrentCharacter(Aether()) }
 
             RotationDPSForGITheme(element = currentCharacter.element) {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)

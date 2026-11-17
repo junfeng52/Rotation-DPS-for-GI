@@ -17,7 +17,7 @@ abstract class Character (
     val name: String,
     val gender: Gender,
     element: ElementType,
-    weaponType: WeaponType,
+    val weaponType: WeaponType,
     val imageId: Int
 ) {
     var element by mutableStateOf(element)

@@ -11,6 +11,7 @@ import androidx.navigation.compose.composable
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.model.Character
+import com.github.junfeng52.rotationdpsforgi.model.CurrentCharacter
 import com.github.junfeng52.rotationdpsforgi.model.Stats
 import com.github.junfeng52.rotationdpsforgi.screens.MainScreen
 
@@ -18,7 +19,7 @@ import com.github.junfeng52.rotationdpsforgi.screens.MainScreen
 fun SetupNavController(
     navController: NavHostController,
     padding: PaddingValues,
-    character: Character
+    character: CurrentCharacter
 ){
     NavHost(
         navController = navController,
@@ -26,7 +27,7 @@ fun SetupNavController(
         modifier = Modifier.padding(padding)
     ) {
         composable(Screen.MainMenu.route) {
-            MainScreen(character)
+            MainScreen(character, modifier = Modifier.padding(padding))
         }
 
         composable(Screen.Stats.route) {

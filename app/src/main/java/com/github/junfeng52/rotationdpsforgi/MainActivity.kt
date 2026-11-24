@@ -1,6 +1,7 @@
 package com.github.junfeng52.rotationdpsforgi
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,14 +23,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.controller.SetupNavController
+import com.github.junfeng52.rotationdpsforgi.dpscalc.ui.DpsScreen
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.CurrentCharacter
@@ -37,13 +41,15 @@ import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
 
 class MainActivity : ComponentActivity() {
+
+
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val currentCharacter: CurrentCharacter = remember { CurrentCharacter(Aether()) }
-
+            val currentCharacter: CurrentCharacter = viewModel()
+            Log.d("Personaje", "${currentCharacter.character}")
             RotationDPSForGITheme(element = currentCharacter.element) {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
@@ -89,6 +95,7 @@ class MainActivity : ComponentActivity() {
                         contentWindowInsets = WindowInsets.statusBars,
                         content = { innerpadding ->
                             SetupNavController(rememberNavController(), innerpadding, currentCharacter)
+//                            DpsScreen(paddingValues = innerpadding)
                         }
                     )
                 }

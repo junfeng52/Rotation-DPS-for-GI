@@ -4,12 +4,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
+import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
 
-class CurrentCharacter(character: Character) {
-    var character by mutableStateOf(character)
+class CurrentCharacter(): ViewModel() {
+    var character: Character by mutableStateOf(Aether())
 
     val name: String
         get() = character.name
@@ -43,5 +45,10 @@ class CurrentCharacter(character: Character) {
         get() = character.ascension
         set(value) {
             character.ascension = value
+        }
+    var constelacion: Int
+        get() = character.constelacion
+        set(value) {
+            character.constelacion = value
         }
 }

@@ -34,5 +34,5 @@ abstract class Character (
 
     var level by mutableStateOf(1)
     var ascension by mutableStateOf(1)
-
+    var constelacion by mutableStateOf(0)
 }

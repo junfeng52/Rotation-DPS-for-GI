@@ -29,19 +29,19 @@ import androidx.wear.compose.material3.Text
 import com.github.junfeng52.rotationdpsforgi.component.BotonDesplegable
 import com.github.junfeng52.rotationdpsforgi.debug.ChangeCharacterBar
 import com.github.junfeng52.rotationdpsforgi.debug.ChangeElementsBar
-import com.github.junfeng52.rotationdpsforgi.model.CurrentCharacter
+import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
 
 @Composable
-fun MainScreen(currentCharacter: CurrentCharacter, modifier: Modifier = Modifier) {
+fun MainScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifier) {
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
             .padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        ChangeElementsBar(currentCharacter)
+        ChangeElementsBar(globalViewModel)
 
-        ChangeCharacterBar(currentCharacter)
+        ChangeCharacterBar(globalViewModel)
 
         OutlinedCard(
             modifier = Modifier
@@ -63,7 +63,7 @@ fun MainScreen(currentCharacter: CurrentCharacter, modifier: Modifier = Modifier
                         contentAlignment = Alignment.Center,
                     ) {
                         Image(
-                            painter = painterResource(currentCharacter.imageId),
+                            painter = painterResource(globalViewModel.imageId),
                             contentDescription = "Hola",
                             modifier = Modifier
                                 .fillMaxSize()
@@ -80,12 +80,12 @@ fun MainScreen(currentCharacter: CurrentCharacter, modifier: Modifier = Modifier
                             .fillMaxHeight()
                     ) {
                         Text(
-                            text = currentCharacter.name,
+                            text = globalViewModel.name,
                             fontSize = 50.sp
                         )
 
                         Text(
-                            text = "Nivel: ${currentCharacter.level}"
+                            text = "Nivel: ${globalViewModel.level}"
                         )
 
                         BotonDesplegable(
@@ -98,16 +98,16 @@ fun MainScreen(currentCharacter: CurrentCharacter, modifier: Modifier = Modifier
 //                                    (80..90).map { "$it/90" } +
 //                                    (0..2).map { "$it/100" },
                             opciones = listOf("1/20", "20/20", "20/40", "40/40", "40/50", "50/50", "50/60", "60/60", "60/70", "70/70", "70/80", "80/80", "80/90", "90/90"),
-                            currentCharacter = currentCharacter
+                            globalViewModel = globalViewModel
                         )
 
 
                         Text(
-                            text = "Ascension ${currentCharacter.ascension}"
+                            text = "Ascension ${globalViewModel.ascension}"
                         )
 
                         Text(
-                            text = "Constelacion: ${currentCharacter.constelacion}"
+                            text = "Constelacion: ${globalViewModel.constelacion}"
                         )
                     }
                 }

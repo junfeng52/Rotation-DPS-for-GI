@@ -19,10 +19,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.Text
-import com.github.junfeng52.rotationdpsforgi.model.CurrentCharacter
+import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
 
 @Composable
-fun BotonDesplegable(opciones: List<String>, currentCharacter: CurrentCharacter) {
+fun BotonDesplegable(opciones: List<String>, globalViewModel: GlobalViewModel) {
     var expandido by remember { mutableStateOf(false) }
     var seleccion by remember { mutableStateOf(opciones[0]) }
 

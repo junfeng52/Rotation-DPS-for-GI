@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Chevreuse: Character(
     name = "Chevreuse",
-    gender = Gender.Male,
+    gender = Gender.Female,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.chevreuse
 ) {
 }

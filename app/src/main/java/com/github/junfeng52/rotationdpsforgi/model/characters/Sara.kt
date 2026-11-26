@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Sara: Character(
     name = "Sara",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Electro,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.sara
 ) {
 }

@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Sayu: Character(
     name = "Sayu",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Anemo,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.sayu
 ) {
 }

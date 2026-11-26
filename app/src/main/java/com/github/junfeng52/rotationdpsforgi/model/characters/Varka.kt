@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Varka: Character(
     name = "Varka",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Anemo,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.varka
 ) {
 }

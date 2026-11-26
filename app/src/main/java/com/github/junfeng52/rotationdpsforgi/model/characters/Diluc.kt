@@ -11,7 +11,7 @@ class Diluc: Character(
     name = "Diluc",
     gender = Gender.Male,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.diluc
 ) {
 }

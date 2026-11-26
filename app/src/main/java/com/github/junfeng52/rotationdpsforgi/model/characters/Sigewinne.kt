@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Sigewinne: Character(
     name = "Sigewinne",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Hydro,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.sigewinne
 ) {
 }

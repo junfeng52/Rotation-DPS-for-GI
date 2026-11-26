@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Ororon: Character(
     name = "Ororon",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Electro,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.ororon
 ) {
 }

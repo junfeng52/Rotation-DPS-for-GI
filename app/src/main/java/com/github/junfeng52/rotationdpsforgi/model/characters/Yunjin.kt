@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Yunjin: Character(
     name = "Yunjin",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Geo,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.yunjin
 ) {
 }

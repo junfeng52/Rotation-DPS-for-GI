@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Emilie: Character(
     name = "Emilie",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Dendro,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.emilie
 ) {
 }

@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Illuga: Character(
     name = "Illuga",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Geo,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.illuga
 ) {
 }

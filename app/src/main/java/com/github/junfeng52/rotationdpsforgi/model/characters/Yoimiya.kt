@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Yoimiya: Character(
     name = "Yoimiya",
-    gender = Gender.Male,
+    gender = Gender.Female,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.yoimiya
 ) {
 }

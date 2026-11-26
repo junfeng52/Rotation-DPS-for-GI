@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Nahida: Character(
     name = "Nahida",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Dendro,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.nahida
 ) {
 }

@@ -11,7 +11,7 @@ class Lyney: Character(
     name = "Lyney",
     gender = Gender.Male,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.lyney
 ) {
 }

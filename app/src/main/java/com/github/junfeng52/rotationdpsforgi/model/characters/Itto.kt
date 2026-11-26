@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Itto: Character(
     name = "Itto",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Geo,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.itto
 ) {
 }

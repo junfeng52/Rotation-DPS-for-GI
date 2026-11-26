@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Kaveh: Character(
     name = "Kaveh",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Dendro,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.kaveh
 ) {
 }

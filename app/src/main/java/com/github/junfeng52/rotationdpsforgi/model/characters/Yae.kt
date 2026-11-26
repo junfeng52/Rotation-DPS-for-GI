@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Yae: Character(
     name = "Yae",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Electro,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.yae
 ) {
 }

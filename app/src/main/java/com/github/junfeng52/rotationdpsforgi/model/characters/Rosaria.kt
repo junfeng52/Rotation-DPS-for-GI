@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Rosaria: Character(
     name = "Rosaria",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Cryo,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.rosaria
 ) {
 }

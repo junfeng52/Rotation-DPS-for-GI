@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Alyosha: Character(
     name = "Alyosha",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Electro,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.alyosha
 ) {
 }

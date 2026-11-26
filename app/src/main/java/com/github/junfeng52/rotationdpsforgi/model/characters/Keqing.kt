@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Keqing: Character(
     name = "Keqing",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Electro,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.keqing
 ) {

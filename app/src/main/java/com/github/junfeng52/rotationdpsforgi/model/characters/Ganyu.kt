@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Ganyu: Character(
     name = "Ganyu",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Cryo,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.ganyu
 ) {
 }

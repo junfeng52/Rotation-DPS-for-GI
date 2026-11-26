@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Mavuika: Character(
     name = "Mavuika",
-    gender = Gender.Male,
+    gender = Gender.Female,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.mavuika
 ) {
 }

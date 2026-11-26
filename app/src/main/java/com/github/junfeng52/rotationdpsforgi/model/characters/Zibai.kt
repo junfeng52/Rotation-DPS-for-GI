@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Zibai: Character(
     name = "Zibai",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Geo,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.zibai
 ) {

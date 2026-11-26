@@ -11,7 +11,7 @@ class Gaming: Character(
     name = "Gaming",
     gender = Gender.Male,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.gaming
 ) {
 }

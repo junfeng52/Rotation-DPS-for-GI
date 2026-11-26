@@ -24,10 +24,10 @@ abstract class Character (
     var currentWeapon: Weapon by mutableStateOf(
         when(weaponType) {
             WeaponType.Sword -> HojaDesafilada()
-            WeaponType.Claymore -> TODO()
-            WeaponType.Catalyst -> TODO()
-            WeaponType.Bow -> TODO()
-            WeaponType.Polearm -> TODO()
+            WeaponType.Claymore -> HojaDesafilada()
+            WeaponType.Catalyst -> HojaDesafilada()
+            WeaponType.Bow -> HojaDesafilada()
+            WeaponType.Polearm -> HojaDesafilada()
         }
     )
     val artifacts: Artifacts = Artifacts()

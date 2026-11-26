@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Tartaglia: Character(
     name = "Tartaglia",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Hydro,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.tartaglia
 ) {
 }

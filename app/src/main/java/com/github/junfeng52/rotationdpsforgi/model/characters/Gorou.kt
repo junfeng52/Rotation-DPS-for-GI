@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Gorou: Character(
     name = "Gorou",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Geo,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.gorou
 ) {
 }

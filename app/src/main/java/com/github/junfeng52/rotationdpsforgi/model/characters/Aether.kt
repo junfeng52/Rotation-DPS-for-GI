@@ -10,7 +10,7 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Aether: Character(
     name = "Aether",
     gender = Gender.Male,
-    element = ElementType.Pyro,
+    element = ElementType.Elementless,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.aether
 ) {

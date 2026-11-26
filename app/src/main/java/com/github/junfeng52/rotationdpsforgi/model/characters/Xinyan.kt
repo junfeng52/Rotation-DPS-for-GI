@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Xinyan: Character(
     name = "Xinyan",
-    gender = Gender.Male,
+    gender = Gender.Female,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.xinyan
 ) {
 }

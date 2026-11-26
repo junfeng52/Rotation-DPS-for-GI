@@ -10,7 +10,7 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Ayato: Character(
     name = "Ayato",
     gender = Gender.Male,
-    element = ElementType.Pyro,
+    element = ElementType.Hydro,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.ayato
 ) {

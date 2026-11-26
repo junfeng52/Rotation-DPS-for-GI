@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Venti: Character(
     name = "Venti",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Anemo,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.venti
 ) {
 }

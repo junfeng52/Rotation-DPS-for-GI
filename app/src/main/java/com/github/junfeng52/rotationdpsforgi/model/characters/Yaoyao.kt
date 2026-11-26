@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Yaoyao: Character(
     name = "Yaoyao",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Dendro,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.yaoyao
 ) {
 }

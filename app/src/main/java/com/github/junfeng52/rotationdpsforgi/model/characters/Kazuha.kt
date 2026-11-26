@@ -10,7 +10,7 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Kazuha: Character(
     name = "Kazuha",
     gender = Gender.Male,
-    element = ElementType.Pyro,
+    element = ElementType.Anemo,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.kazuha
 ) {

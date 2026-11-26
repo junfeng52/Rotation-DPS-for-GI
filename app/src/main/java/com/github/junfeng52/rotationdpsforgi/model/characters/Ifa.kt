@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Ifa: Character(
     name = "Ifa",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Anemo,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.ifa
 ) {
 }

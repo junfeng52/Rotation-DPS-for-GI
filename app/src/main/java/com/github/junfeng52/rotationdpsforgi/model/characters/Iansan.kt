@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Iansan: Character(
     name = "Iansan",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Electro,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.iansan
 ) {
 }

@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Nicole: Character(
     name = "Nicole",
-    gender = Gender.Male,
+    gender = Gender.Female,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.nicole
 ) {
 }

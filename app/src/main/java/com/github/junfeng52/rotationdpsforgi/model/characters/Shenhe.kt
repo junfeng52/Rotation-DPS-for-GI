@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Shenhe: Character(
     name = "Shenhe",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Cryo,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.shenhe
 ) {
 }

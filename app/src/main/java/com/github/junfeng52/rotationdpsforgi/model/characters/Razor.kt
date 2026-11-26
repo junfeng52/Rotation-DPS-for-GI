@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Razor: Character(
     name = "Razor",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Electro,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.razor
 ) {
 }

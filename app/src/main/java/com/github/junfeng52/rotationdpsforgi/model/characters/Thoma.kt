@@ -11,7 +11,7 @@ class Thoma: Character(
     name = "Thoma",
     gender = Gender.Male,
     element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.thoma
 ) {
 }

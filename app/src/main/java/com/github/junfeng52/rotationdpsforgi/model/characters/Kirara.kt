@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Kirara: Character(
     name = "Kirara",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Dendro,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.kirara
 ) {

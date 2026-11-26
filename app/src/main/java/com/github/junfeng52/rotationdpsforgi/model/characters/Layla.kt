@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Layla: Character(
     name = "Layla",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.layla
 ) {

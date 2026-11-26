@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Noelle: Character(
     name = "Noelle",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Geo,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.noelle
 ) {
 }

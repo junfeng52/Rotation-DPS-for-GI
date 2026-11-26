@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Heizou: Character(
     name = "Heizou",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Anemo,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.heizou
 ) {
 }

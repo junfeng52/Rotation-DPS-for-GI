@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Wriothesley: Character(
     name = "Wriothesley",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Cryo,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.wriothesley
 ) {
 }

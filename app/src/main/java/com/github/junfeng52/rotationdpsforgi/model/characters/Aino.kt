@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Aino: Character(
     name = "Aino",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Hydro,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.aino
 ) {
 }

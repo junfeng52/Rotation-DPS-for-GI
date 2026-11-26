@@ -10,7 +10,7 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Kaeya: Character(
     name = "Kaeya",
     gender = Gender.Male,
-    element = ElementType.Pyro,
+    element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.kaeya
 ) {

@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Ningguang: Character(
     name = "Ningguang",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Geo,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.ningguang
 ) {
 }

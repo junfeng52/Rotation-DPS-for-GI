@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Prune: Character(
     name = "Prune",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Electro,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.prune
 ) {
 }

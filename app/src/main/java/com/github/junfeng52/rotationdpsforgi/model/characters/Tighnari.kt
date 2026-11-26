@@ -7,11 +7,11 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Tightnari: Character(
-    name = "Tightnari",
+class Tighnari: Character(
+    name = "Tighnari",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
-    imageId = R.drawable.tightnari
+    element = ElementType.Dendro,
+    weaponType = WeaponType.Bow,
+    imageId = R.drawable.tighnari
 ) {
 }

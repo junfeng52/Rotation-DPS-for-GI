@@ -10,7 +10,7 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Albedo: Character(
     name = "Albedo",
     gender = Gender.Male,
-    element = ElementType.Pyro,
+    element = ElementType.Geo,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.albedo
 ) {

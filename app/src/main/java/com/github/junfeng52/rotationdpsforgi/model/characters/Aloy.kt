@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Aloy: Character(
     name = "Aloy",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Cryo,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.aloy
 ) {
 }

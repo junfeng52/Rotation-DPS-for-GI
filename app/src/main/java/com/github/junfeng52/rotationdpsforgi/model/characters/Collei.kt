@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Collei: Character(
     name = "Collei",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Dendro,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.collei
 ) {
 }

@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Dahlia: Character(
     name = "Dahlia",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Hydro,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.dahlia
 ) {
 }

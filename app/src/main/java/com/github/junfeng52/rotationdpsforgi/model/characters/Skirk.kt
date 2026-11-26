@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Skirk: Character(
     name = "Skirk",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.skirk
 ) {

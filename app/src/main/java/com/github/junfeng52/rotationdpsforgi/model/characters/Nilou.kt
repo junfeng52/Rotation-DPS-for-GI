@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Nilou: Character(
     name = "Nilou",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Hydro,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.nilou
 ) {

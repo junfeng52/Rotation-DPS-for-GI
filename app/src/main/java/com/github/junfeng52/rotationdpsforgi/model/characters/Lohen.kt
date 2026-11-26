@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Lohen: Character(
     name = "Lohen",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Cryo,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.lohen
 ) {
 }

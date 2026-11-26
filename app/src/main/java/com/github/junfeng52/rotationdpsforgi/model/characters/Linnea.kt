@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Linnea: Character(
     name = "Linnea",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Geo,
+    weaponType = WeaponType.Bow,
     imageId = R.drawable.linnea
 ) {
 }

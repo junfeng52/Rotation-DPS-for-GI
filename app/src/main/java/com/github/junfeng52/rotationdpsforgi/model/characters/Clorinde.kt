@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Clorinde: Character(
     name = "Clorinde",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Electro,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.clorinde
 ) {

@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Lumine: Character(
     name = "Lumine",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Elementless,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.lumine
 ) {

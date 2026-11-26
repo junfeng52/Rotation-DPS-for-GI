@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Mualani: Character(
     name = "Mualani",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Hydro,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.mualani
 ) {
 }

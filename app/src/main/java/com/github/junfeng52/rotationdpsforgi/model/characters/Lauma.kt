@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Lauma: Character(
     name = "Lauma",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Dendro,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.lauma
 ) {
 }

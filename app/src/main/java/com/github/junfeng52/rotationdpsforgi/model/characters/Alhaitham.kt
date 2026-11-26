@@ -10,7 +10,7 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Alhaitham: Character(
     name = "Alhaitham",
     gender = Gender.Male,
-    element = ElementType.Pyro,
+    element = ElementType.Dendro,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.alhaitham
 ) {

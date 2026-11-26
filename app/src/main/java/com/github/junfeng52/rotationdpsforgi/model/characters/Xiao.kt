@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Xiao: Character(
     name = "Xiao",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Anemo,
+    weaponType = WeaponType.Polearm,
     imageId = R.drawable.xiao
 ) {
 }

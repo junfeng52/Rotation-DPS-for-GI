@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Baizhu: Character(
     name = "Baizhu",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Dendro,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.baizhu
 ) {
 }

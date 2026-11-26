@@ -10,8 +10,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 class Freminet: Character(
     name = "Freminet",
     gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    element = ElementType.Cryo,
+    weaponType = WeaponType.Claymore,
     imageId = R.drawable.freminet
 ) {
 }

@@ -9,8 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Lynette: Character(
     name = "Lynette",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
+    gender = Gender.Female,
+    element = ElementType.Anemo,
     weaponType = WeaponType.Sword,
     imageId = R.drawable.lynette
 ) {

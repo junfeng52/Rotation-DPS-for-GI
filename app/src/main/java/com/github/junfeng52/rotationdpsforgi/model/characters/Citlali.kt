@@ -9,9 +9,9 @@ import com.github.junfeng52.rotationdpsforgi.model.Character
 
 class Citlali: Character(
     name = "Citlali",
-    gender = Gender.Male,
-    element = ElementType.Pyro,
-    weaponType = WeaponType.Sword,
+    gender = Gender.Female,
+    element = ElementType.Cryo,
+    weaponType = WeaponType.Catalyst,
     imageId = R.drawable.citlali
 ) {
 }

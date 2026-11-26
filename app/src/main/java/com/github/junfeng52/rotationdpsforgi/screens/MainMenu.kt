@@ -1,14 +1,12 @@
 package com.github.junfeng52.rotationdpsforgi.screens
 
-import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,128 +15,33 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
-import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
-import com.github.junfeng52.rotationdpsforgi.model.Character
-import com.github.junfeng52.rotationdpsforgi.model.CurrentCharacter
-import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
-import com.github.junfeng52.rotationdpsforgi.model.characters.Durin
-import java.nio.file.WatchEvent
+import com.github.junfeng52.rotationdpsforgi.component.BotonDesplegable
+import com.github.junfeng52.rotationdpsforgi.debug.ChangeCharacterBar
+import com.github.junfeng52.rotationdpsforgi.debug.ChangeElementsBar
+import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
 
 @Composable
-fun MainScreen(currentCharacter: CurrentCharacter, modifier: Modifier = Modifier) {
+fun MainScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier
+        modifier = Modifier
             .verticalScroll(rememberScrollState())
             .padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Row(
-            modifier = Modifier.horizontalScroll(state = rememberScrollState()))
-        {
-            Button(
-                onClick = {
-                    currentCharacter.element = ElementType.Pyro
-                    Log.d("", "${currentCharacter.element}")
-                }
-            ) {
-                Text("Pyro")
-            }
+        ChangeElementsBar(globalViewModel)
 
-            Button(
-                onClick = {
-                    currentCharacter.element = ElementType.Electro
-                    Log.d("", "${currentCharacter.element}")
-                }
-            ) {
-                Text("Electro")
-            }
-
-            Button(
-                onClick = {
-                    currentCharacter.element = ElementType.Hydro
-                    Log.d("", "${currentCharacter.element}")
-                }
-            ) {
-                Text("Hydro")
-            }
-
-            Button(
-                onClick = {
-                    currentCharacter.element = ElementType.Geo
-                    Log.d("", "${currentCharacter.element}")
-                }
-            ) {
-                Text("Geo")
-            }
-
-            Button(
-                onClick = {
-                    currentCharacter.element = ElementType.Anemo
-                    Log.d("", "${currentCharacter.element}")
-                }
-            ) {
-                Text("Anemo")
-            }
-
-            Button(
-                onClick = {
-                    currentCharacter.element = ElementType.Cryo
-                    Log.d("", "${currentCharacter.element}")
-                }
-            ) {
-                Text("Cryo")
-            }
-
-            Button(
-                onClick = {
-                    currentCharacter.element = ElementType.Dendro
-                    Log.d("", "${currentCharacter.element}")
-                }
-            ) {
-                Text("Dendro")
-            }
-            Button(
-                onClick = {
-                    currentCharacter.element = ElementType.Elementless
-                    Log.d("", "${currentCharacter.element}")
-                }
-            ) {
-                Text("Elementless")
-            }
-        }
-        Row(
-            modifier = Modifier.horizontalScroll(state = rememberScrollState()))
-        {
-            Button(
-                onClick = {
-                    currentCharacter.character = Aether()
-                    Log.d("Character", "$currentCharacter.name")
-                }
-            ) {
-                Text("Aether")
-            }
-            Button(
-                onClick = {
-                    currentCharacter.character = Durin()
-                    Log.d("Character", "$currentCharacter.name")
-                }
-            ) {
-                Text("Durin")
-            }
-        }
+        ChangeCharacterBar(globalViewModel)
 
         OutlinedCard(
             modifier = Modifier
@@ -148,20 +51,19 @@ fun MainScreen(currentCharacter: CurrentCharacter, modifier: Modifier = Modifier
         ) {
             Box(
                 modifier = Modifier
-                    .padding(25.dp)
+                    .padding(15.dp),
             ) {
-                Row (
+                Row(
                     modifier = Modifier.fillMaxSize(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .weight(1f),
+                            .weight(4f),
                         contentAlignment = Alignment.Center,
-                    ){
+                    ) {
                         Image(
-                            painter = painterResource(currentCharacter.imageId),
+                            painter = painterResource(globalViewModel.character.imageId),
                             contentDescription = "Hola",
                             modifier = Modifier
                                 .fillMaxSize()
@@ -170,76 +72,44 @@ fun MainScreen(currentCharacter: CurrentCharacter, modifier: Modifier = Modifier
                         )
                     }
 
+                    Spacer(Modifier.weight(1f))
+
                     Column(
-                        modifier = Modifier.weight(2f)
+                        modifier = Modifier
+                            .weight(7f)
+                            .fillMaxHeight()
                     ) {
                         Text(
-                            text = currentCharacter.name
+                            text = globalViewModel.character.name,
+                            fontSize = 50.sp
                         )
 
                         Text(
-                            text = currentCharacter.level.toString()
+                            text = "Nivel: ${globalViewModel.character.level}"
+                        )
+
+                        BotonDesplegable(
+//                            opciones = (1..20).map { "$it/20" } +
+//                                    (20..40).map { "$it/40" } +
+//                                    (40..50).map { "$it/50" } +
+//                                    (50..60).map { "$it/60" } +
+//                                    (60..70).map { "$it/70" } +
+//                                    (70..80).map { "$it/80" } +
+//                                    (80..90).map { "$it/90" } +
+//                                    (0..2).map { "$it/100" },
+                            opciones = listOf("1/20", "20/20", "20/40", "40/40", "40/50", "50/50", "50/60", "60/60", "60/70", "70/70", "70/80", "80/80", "80/90", "90/90"),
+                            globalViewModel = globalViewModel
+                        )
+
+
+                        Text(
+                            text = "Ascension ${globalViewModel.character.ascension}"
                         )
 
                         Text(
-                            text = currentCharacter.ascension.toString()
+                            text = "Constelacion: ${globalViewModel.character.constelacion}"
                         )
                     }
-                }
-            }
-        }
-    }
-}
-
-
-@Preview
-@Composable
-fun a() {
-    val currentCharacter: Character = Durin()
-    OutlinedCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(200.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
-    ) {
-        Box(
-            modifier = Modifier.background(Color.Blue)
-                .padding(10.dp)
-        ) {
-            Row (
-                modifier = Modifier.fillMaxSize(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f),
-                    contentAlignment = Alignment.Center,
-                ){
-                    Image(
-                        painter = painterResource(currentCharacter.imageId),
-                        contentDescription = "Hola",
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clip(shape = RoundedCornerShape(10.dp)),
-                        contentScale = ContentScale.FillWidth
-                    )
-                }
-
-                Column(
-                    modifier = Modifier.weight(2f)
-                ) {
-                    Text(
-                        text = currentCharacter.name
-                    )
-
-                    Text(
-                        text = currentCharacter.level.toString()
-                    )
-
-                    Text(
-                        text = currentCharacter.ascension.toString()
-                    )
                 }
             }
         }

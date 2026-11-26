@@ -1,37 +1,42 @@
 package com.github.junfeng52.rotationdpsforgi.controller
 
-import android.sax.Element
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
+import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
-import com.github.junfeng52.rotationdpsforgi.model.Character
-import com.github.junfeng52.rotationdpsforgi.model.CurrentCharacter
+import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
 import com.github.junfeng52.rotationdpsforgi.model.Stats
 import com.github.junfeng52.rotationdpsforgi.screens.MainScreen
+import com.junfeng52.raidendpscalculator.RaidenDpsCalculatorScreen
 
 @Composable
 fun SetupNavController(
-    navController: NavHostController,
+    globalViewModel: GlobalViewModel,
     padding: PaddingValues,
-    character: CurrentCharacter
+    globalConfig: GlobalViewModel
 ){
+    globalViewModel.navController = rememberNavController()
     NavHost(
-        navController = navController,
+        navController = globalViewModel.navController,
         startDestination = Screen.MainMenu.route,
-        modifier = Modifier.padding(padding)
+        modifier = Modifier.padding(padding),
+        enterTransition = { EnterTransition.None },
+        exitTransition = { ExitTransition.None },
+        popEnterTransition = { EnterTransition.None },
+        popExitTransition = { ExitTransition.None }
     ) {
         composable(Screen.MainMenu.route) {
-            MainScreen(character, modifier = Modifier.padding(padding))
+            MainScreen(globalConfig, modifier = Modifier.padding(padding))
         }
 
-        composable(Screen.Stats.route) {
-            Stats()
+        composable(Screen.Character.route) {
+            RaidenDpsCalculatorScreen()
         }
         composable(Screen.Team.route) {
 

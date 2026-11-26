@@ -1,4 +1,4 @@
-package com.example.raidendpscalculator
+package com.junfeng52.raidendpscalculator
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

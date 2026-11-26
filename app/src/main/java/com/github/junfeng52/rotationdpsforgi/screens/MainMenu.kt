@@ -89,14 +89,6 @@ fun MainScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifier) 
                         )
 
                         BotonDesplegable(
-//                            opciones = (1..20).map { "$it/20" } +
-//                                    (20..40).map { "$it/40" } +
-//                                    (40..50).map { "$it/50" } +
-//                                    (50..60).map { "$it/60" } +
-//                                    (60..70).map { "$it/70" } +
-//                                    (70..80).map { "$it/80" } +
-//                                    (80..90).map { "$it/90" } +
-//                                    (0..2).map { "$it/100" },
                             opciones = listOf("1/20", "20/20", "20/40", "40/40", "40/50", "50/50", "50/60", "60/60", "60/70", "70/70", "70/80", "80/80", "80/90", "90/90"),
                             globalViewModel = globalViewModel
                         )

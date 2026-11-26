@@ -11,6 +11,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +28,7 @@ fun BotonDesplegable(opciones: List<String>, globalViewModel: GlobalViewModel) {
     var seleccion by remember { mutableStateOf(opciones[0]) }
 
     Box {
-        Button(
+        OutlinedButton(
             onClick = { expandido = true },
             shape = RoundedCornerShape(12.dp)
         ) {

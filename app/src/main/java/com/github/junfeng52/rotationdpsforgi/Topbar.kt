@@ -30,7 +30,6 @@ fun RaidenTopAppBar(scope: CoroutineScope, drawerState: DrawerState) {
         modifier = Modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .background(color = Color(0xFF140F1C))
     ) {
         Box(
             modifier = Modifier

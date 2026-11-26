@@ -14,4 +14,5 @@ import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
 
 class GlobalViewModel(): ViewModel() {
     var character: Character by mutableStateOf(Aether())
+    lateinit var navController: NavHostController
 }

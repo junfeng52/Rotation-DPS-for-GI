@@ -21,8 +21,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
     ) {
         Button(
             onClick = {
-                currentCharacter.element = ElementType.Pyro
-                Log.d("", "${currentCharacter.element}")
+                currentCharacter.character.element = ElementType.Pyro
+                Log.d("", "${currentCharacter.character.element}")
             }
         ) {
             Text("Pyro")
@@ -30,8 +30,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.element = ElementType.Electro
-                Log.d("", "${currentCharacter.element}")
+                currentCharacter.character.element = ElementType.Electro
+                Log.d("", "${currentCharacter.character.element}")
             }
         ) {
             Text("Electro")
@@ -39,8 +39,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.element = ElementType.Hydro
-                Log.d("", "${currentCharacter.element}")
+                currentCharacter.character.element = ElementType.Hydro
+                Log.d("", "${currentCharacter.character.element}")
             }
         ) {
             Text("Hydro")
@@ -48,8 +48,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.element = ElementType.Geo
-                Log.d("", "${currentCharacter.element}")
+                currentCharacter.character.element = ElementType.Geo
+                Log.d("", "${currentCharacter.character.element}")
             }
         ) {
             Text("Geo")
@@ -57,8 +57,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.element = ElementType.Anemo
-                Log.d("", "${currentCharacter.element}")
+                currentCharacter.character.element = ElementType.Anemo
+                Log.d("", "${currentCharacter.character.element}")
             }
         ) {
             Text("Anemo")
@@ -66,8 +66,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.element = ElementType.Cryo
-                Log.d("", "${currentCharacter.element}")
+                currentCharacter.character.element = ElementType.Cryo
+                Log.d("", "${currentCharacter.character.element}")
             }
         ) {
             Text("Cryo")
@@ -75,16 +75,16 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.element = ElementType.Dendro
-                Log.d("", "${currentCharacter.element}")
+                currentCharacter.character.element = ElementType.Dendro
+                Log.d("", "${currentCharacter.character.element}")
             }
         ) {
             Text("Dendro")
         }
         Button(
             onClick = {
-                currentCharacter.element = ElementType.Elementless
-                Log.d("", "${currentCharacter.element}")
+                currentCharacter.character.element = ElementType.Elementless
+                Log.d("", "${currentCharacter.character.element}")
             }
         ) {
             Text("Elementless")

@@ -22,11 +22,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.controller.SetupNavController
+import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -56,11 +59,27 @@ class MainActivity : ComponentActivity() {
 
                             NavigationDrawerItem(
                                 label = {
+                                    Text("Main Menu", fontWeight = FontWeight.Bold)
+                                },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.MainMenu.route)
+                                        drawerState.close()
+                                    }
+                                },
+                            )
+
+                            NavigationDrawerItem(
+                                label = {
                                     Text("Personaje", fontWeight = FontWeight.Bold)
                                 },
                                 selected = false,
                                 onClick = {
-                                    LocalNavCon
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.Character.route)
+                                        drawerState.close()
+                                    }
                                 },
                             )
 
@@ -70,7 +89,10 @@ class MainActivity : ComponentActivity() {
                                 },
                                 selected = false,
                                 onClick = {
-
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.Character.route)
+                                        drawerState.close()
+                                    }
                                 },
                             )
                         }
@@ -82,7 +104,7 @@ class MainActivity : ComponentActivity() {
                         },
                         contentWindowInsets = WindowInsets.statusBars,
                         content = { innerpadding ->
-                            SetupNavController(rememberNavController(), innerpadding, globalConfig)
+                            SetupNavController(globalConfig, innerpadding, globalConfig)
 //                            DpsScreen(paddingValues = innerpadding)
                         }
                     )

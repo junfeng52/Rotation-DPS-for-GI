@@ -32,6 +32,17 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    sourceSets {
+        getByName("main") {
+            res.directories.addAll(
+                listOf(
+                    "src/main/res",
+                    "src/main/res-icons"
+                )
+            )
+        }
+    }
+
     buildFeatures {
         compose = true
     }

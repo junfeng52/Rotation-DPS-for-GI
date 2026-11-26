@@ -63,7 +63,7 @@ fun MainScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifier) 
                         contentAlignment = Alignment.Center,
                     ) {
                         Image(
-                            painter = painterResource(globalViewModel.imageId),
+                            painter = painterResource(globalViewModel.character.imageId),
                             contentDescription = "Hola",
                             modifier = Modifier
                                 .fillMaxSize()
@@ -80,12 +80,12 @@ fun MainScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifier) 
                             .fillMaxHeight()
                     ) {
                         Text(
-                            text = globalViewModel.name,
+                            text = globalViewModel.character.name,
                             fontSize = 50.sp
                         )
 
                         Text(
-                            text = "Nivel: ${globalViewModel.level}"
+                            text = "Nivel: ${globalViewModel.character.level}"
                         )
 
                         BotonDesplegable(
@@ -103,11 +103,11 @@ fun MainScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifier) 
 
 
                         Text(
-                            text = "Ascension ${globalViewModel.ascension}"
+                            text = "Ascension ${globalViewModel.character.ascension}"
                         )
 
                         Text(
-                            text = "Constelacion: ${globalViewModel.constelacion}"
+                            text = "Constelacion: ${globalViewModel.character.constelacion}"
                         )
                     }
                 }

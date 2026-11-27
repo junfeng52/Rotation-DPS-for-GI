@@ -1,10 +1,11 @@
-package com.github.junfeng52.rotationdpsforgi.model
+package com.github.junfeng52.rotationdpsforgi.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavHostController
+import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.characters.*
 
 
@@ -135,6 +136,8 @@ class GlobalViewModel : ViewModel() {
             Zibai()
         )
     }
+    var screenName: String by mutableStateOf("")
+
     var character: Character by mutableStateOf(Aether())
     lateinit var navController: NavHostController
 }

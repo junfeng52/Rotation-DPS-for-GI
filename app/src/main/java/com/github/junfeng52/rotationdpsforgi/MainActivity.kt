@@ -1,7 +1,6 @@
 package com.github.junfeng52.rotationdpsforgi
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
@@ -22,25 +20,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
-import com.github.junfeng52.rotationdpsforgi.controller.SetupNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
-import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
+import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
-
-
-    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             val globalConfig: GlobalViewModel = viewModel()
-            Log.d("Personaje", "${globalConfig.character}")
+            globalConfig.navController = rememberNavController()
+
             RotationDPSForGITheme(element = globalConfig.character.element) {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
@@ -59,39 +53,39 @@ class MainActivity : ComponentActivity() {
 
                             NavigationDrawerItem(
                                 label = {
-                                    Text("Main Menu", fontWeight = FontWeight.Bold)
+                                    Text("General", fontWeight = FontWeight.Bold)
                                 },
                                 selected = false,
                                 onClick = {
                                     scope.launch {
-                                        globalConfig.navController.navigate(Screen.MainMenu.route)
                                         drawerState.close()
+                                        globalConfig.navController.navigate(Screen.General)
                                     }
                                 },
                             )
 
                             NavigationDrawerItem(
                                 label = {
-                                    Text("Personaje", fontWeight = FontWeight.Bold)
+                                    Text("Character", fontWeight = FontWeight.Bold)
                                 },
                                 selected = false,
                                 onClick = {
                                     scope.launch {
-                                        globalConfig.navController.navigate(Screen.Character.route)
                                         drawerState.close()
+                                        globalConfig.navController.navigate(Screen.Character)
                                     }
                                 },
                             )
 
                             NavigationDrawerItem(
                                 label = {
-                                    Text("Composiciones", fontWeight = FontWeight.Bold)
+                                    Text("Team", fontWeight = FontWeight.Bold)
                                 },
                                 selected = false,
                                 onClick = {
                                     scope.launch {
-                                        globalConfig.navController.navigate(Screen.Character.route)
                                         drawerState.close()
+                                        globalConfig.navController.navigate(Screen.Character)
                                     }
                                 },
                             )
@@ -100,12 +94,14 @@ class MainActivity : ComponentActivity() {
                 ) {
                     Scaffold(
                         topBar = {
-                            RaidenTopAppBar(scope, drawerState)
+                            RaidenTopAppBar(
+                                drawerState = drawerState,
+                                globalConfig = globalConfig
+                            )
                         },
                         contentWindowInsets = WindowInsets.statusBars,
                         content = { innerpadding ->
-                            SetupNavController(globalConfig, innerpadding, globalConfig)
-//                            DpsScreen(paddingValues = innerpadding)
+                            SetupNavController(globalConfig, innerpadding)
                         }
                     )
                 }

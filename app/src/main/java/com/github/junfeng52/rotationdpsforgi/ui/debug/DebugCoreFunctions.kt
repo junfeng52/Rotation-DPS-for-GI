@@ -1,4 +1,4 @@
-package com.github.junfeng52.rotationdpsforgi.debug
+package com.github.junfeng52.rotationdpsforgi.ui.debug
 
 import android.util.Log
 import androidx.compose.foundation.horizontalScroll
@@ -9,10 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.wear.compose.material3.Text
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
-import com.github.junfeng52.rotationdpsforgi.model.Character
-import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
-import com.github.junfeng52.rotationdpsforgi.model.characters.*
-
+import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 
 
 @Composable

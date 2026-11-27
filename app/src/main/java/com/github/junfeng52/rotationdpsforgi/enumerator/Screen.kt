@@ -1,9 +1,21 @@
 package com.github.junfeng52.rotationdpsforgi.enumerator
 
-enum class Screen(val route: String) {
-    MainMenu("MainMenu"),
+import kotlinx.serialization.Serializable
 
-    Character("Character"),
-    Team("Team"),
-    Artifacts("Stats")
+@Serializable
+sealed class Screen {
+    @Serializable
+    data object General: Screen()
+
+    @Serializable
+    data object Stats: Screen()
+
+    @Serializable
+    data object Character: Screen()
+
+    @Serializable
+    data object Team: Screen()
+
+    @Serializable
+    data object Artifacts: Screen()
 }

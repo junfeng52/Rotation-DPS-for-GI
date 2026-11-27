@@ -1,7 +1,9 @@
-package com.github.junfeng52.rotationdpsforgi.component
+package com.github.junfeng52.rotationdpsforgi.ui.component
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -23,7 +25,7 @@ import androidx.wear.compose.material3.Text
 import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
 
 @Composable
-fun BotonDesplegable(opciones: List<String>, globalViewModel: GlobalViewModel) {
+fun BotonDesplegable(opciones: List<String>) {
     var expandido by remember { mutableStateOf(false) }
     var seleccion by remember { mutableStateOf(opciones[0]) }
 
@@ -44,7 +46,8 @@ fun BotonDesplegable(opciones: List<String>, globalViewModel: GlobalViewModel) {
         DropdownMenu(
             expanded = expandido,
             onDismissRequest = { expandido = false },
-            shape = RoundedCornerShape(12.dp)
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.height(200.dp)
         ) {
             opciones.forEach { opcion ->
                 DropdownMenuItem(

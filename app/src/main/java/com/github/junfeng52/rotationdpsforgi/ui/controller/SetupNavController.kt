@@ -1,4 +1,4 @@
-package com.github.junfeng52.rotationdpsforgi.controller
+package com.github.junfeng52.rotationdpsforgi.ui.controller
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -11,9 +11,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.model.GlobalViewModel
-import com.github.junfeng52.rotationdpsforgi.model.Stats
-import com.github.junfeng52.rotationdpsforgi.screens.MainScreen
-import com.junfeng52.raidendpscalculator.RaidenDpsCalculatorScreen
+import com.github.junfeng52.rotationdpsforgi.ui.screens.Characters
+import com.github.junfeng52.rotationdpsforgi.ui.screens.MainScreen
+import com.github.junfeng52.rotationdpsforgi.ui.screens.Team
 
 @Composable
 fun SetupNavController(
@@ -24,25 +24,29 @@ fun SetupNavController(
     globalViewModel.navController = rememberNavController()
     NavHost(
         navController = globalViewModel.navController,
-        startDestination = Screen.MainMenu.route,
+        startDestination = Screen.General,
         modifier = Modifier.padding(padding),
         enterTransition = { EnterTransition.None },
         exitTransition = { ExitTransition.None },
         popEnterTransition = { EnterTransition.None },
         popExitTransition = { ExitTransition.None }
     ) {
-        composable(Screen.MainMenu.route) {
+        composable<Screen.General> {
             MainScreen(globalConfig, modifier = Modifier.padding(padding))
         }
 
-        composable(Screen.Character.route) {
-            RaidenDpsCalculatorScreen()
-        }
-        composable(Screen.Team.route) {
-
+        composable<Screen.Stats> {
+            Characters()
         }
 
-        composable(Screen.Artifacts.route) {
+        composable<Screen.Character> {
+            Characters()
+        }
+        composable<Screen.Team> {
+            Team()
+        }
+
+        composable<Screen.Artifacts> {
 
         }
 

@@ -50,9 +50,8 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
 
         OutlinedCard(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(200.dp),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+                .fillMaxWidth(),
+            border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
         ) {
             Surface(
                 modifier = Modifier
@@ -73,11 +72,12 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
                         Box(
                             modifier = Modifier
                                 .weight(4f)
+                                .height(150.dp)
                                 .clickable(onClick = {
                                     showCharacterSelection = true
                                 })
                                 .border(
-                                    1.dp,
+                                    2.dp,
                                     MaterialTheme.colorScheme.primary,
                                     shape = RoundedCornerShape(10.dp)
                                 )
@@ -134,7 +134,7 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
         OutlinedCard(
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(10.dp))
+                .border(2.dp, MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(10.dp))
         ) {
             Column(
                 modifier = Modifier.padding(15.dp),

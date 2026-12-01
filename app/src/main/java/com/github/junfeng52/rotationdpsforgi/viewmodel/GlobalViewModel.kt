@@ -260,8 +260,8 @@ class GlobalViewModel : ViewModel() {
 
     var screenName: String by mutableStateOf("")
 
-    var currentcharacter: Character by mutableStateOf(Aether)
+    var currentCharacter: Character by mutableStateOf(Aether)
     lateinit var navController: NavHostController
 
-    var currentTeam: Set<Character?> = mutableSetOf()
+    var currentTeam by mutableStateOf<MutableList<Character?>>(MutableList(4) {index -> if (index == 0) currentCharacter else null})
 }

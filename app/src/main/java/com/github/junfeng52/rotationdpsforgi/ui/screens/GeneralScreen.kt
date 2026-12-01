@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -30,16 +31,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
-import com.github.junfeng52.rotationdpsforgi.model.characters.Aino
-import com.github.junfeng52.rotationdpsforgi.model.characters.Durin
-import com.github.junfeng52.rotationdpsforgi.model.characters.Lumine
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.MenuCard
 import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 
 @Composable
 fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifier) {
+
     var showCharacterSelection by remember { mutableStateOf(false) }
+    var selectedSlot: Int by remember { mutableIntStateOf(0) }
+
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
@@ -60,6 +61,7 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
                         .height(150.dp)
                         .clickable(onClick = {
                             showCharacterSelection = true
+                            selectedSlot = 0
                         })
                         .border(
                             2.dp,
@@ -70,18 +72,12 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
-                        painter = painterResource(globalViewModel.currentcharacter.imageId),
+                        painter = painterResource(globalViewModel.currentCharacter.imageId),
                         contentDescription = "Hola",
                         modifier = Modifier
                             .fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
-                    if (showCharacterSelection) {
-                        CharacterSelection(
-                            onCloseRequest = { showCharacterSelection = false },
-                            globalConfig = globalViewModel
-                        )
-                    }
                 }
 
                 Spacer(Modifier.weight(1f))
@@ -92,12 +88,12 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
                         .fillMaxHeight()
                 ) {
                     Text(
-                        text = globalViewModel.currentcharacter.name,
+                        text = globalViewModel.currentCharacter.name,
                         fontSize = 40.sp
                     )
 
                     Text(
-                        text = "Nivel: ${globalViewModel.currentcharacter.level}"
+                        text = "Nivel: ${globalViewModel.currentCharacter.level}"
                     )
 
 //                        BotonDesplegable(
@@ -105,11 +101,11 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
 //                        )
 
                     Text(
-                        text = "Ascension ${globalViewModel.currentcharacter.ascension}"
+                        text = "Ascension ${globalViewModel.currentCharacter.ascension}"
                     )
 
                     Text(
-                        text = "Constelacion: ${globalViewModel.currentcharacter.constelacion}"
+                        text = "Constelacion: ${globalViewModel.currentCharacter.constelacion}"
                     )
                 }
             }
@@ -120,29 +116,44 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 CharacterIcon(
-                    character = globalViewModel.currentcharacter,
+                    character = globalViewModel.currentCharacter,
                     modifier = Modifier
                         .weight(1f)
                         .aspectRatio(1f)
-                        .clickable()
+                        .clickable(onClick = {
+                            selectedSlot = 0
+                            showCharacterSelection = true
+                        })
                 )
                 CharacterIcon(
-                    character = globalViewModel.currentTeam.elementAtOrNull(1),
+                    character = globalViewModel.currentTeam[1],
                     modifier = Modifier
                         .weight(1f)
                         .aspectRatio(1f)
+                        .clickable(onClick = {
+                            selectedSlot = 1
+                            showCharacterSelection = true
+                        })
                 )
                 CharacterIcon(
-                    character =  globalViewModel.currentTeam.elementAtOrNull(2),
+                    character =  globalViewModel.currentTeam[2],
                     modifier = Modifier
                         .weight(1f)
                         .aspectRatio(1f)
+                        .clickable(onClick = {
+                            selectedSlot = 2
+                            showCharacterSelection = true
+                        })
                 )
                 CharacterIcon(
-                    character =  globalViewModel.currentTeam.elementAtOrNull(3),
+                    character =  globalViewModel.currentTeam[3],
                     modifier = Modifier
                         .weight(1f)
                         .aspectRatio(1f)
+                        .clickable(onClick = {
+                            selectedSlot = 3
+                            showCharacterSelection = true
+                        })
                 )
             }
         }
@@ -154,24 +165,24 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
         MenuCard("Rotation DPS") {
             Column() {
 
-                MenuCard(globalViewModel.currentcharacter.name) {
+                MenuCard(globalViewModel.currentCharacter.name) {
                     Text("50000")
                 }
 
-                if(globalViewModel.currentTeam.elementAtOrNull(1) != null) {
-                    MenuCard(globalViewModel.currentTeam.elementAt(1)!!.name) {
+                if(globalViewModel.currentTeam[1] != null) {
+                    MenuCard(globalViewModel.currentTeam[1]!!.name) {
                         Text("50000")
                     }
                 }
 
-                if(globalViewModel.currentTeam.elementAtOrNull(2) != null) {
-                    MenuCard(globalViewModel.currentTeam.elementAt(2)!!.name) {
+                if(globalViewModel.currentTeam[2] != null) {
+                    MenuCard(globalViewModel.currentTeam[2]!!.name) {
                         Text("50000")
                     }
                 }
 
-                if(globalViewModel.currentTeam.elementAtOrNull(3) != null) {
-                    MenuCard(globalViewModel.currentTeam.elementAt(3)!!.name) {
+                if(globalViewModel.currentTeam[3] != null) {
+                    MenuCard(globalViewModel.currentTeam[3]!!.name) {
                         Text("50000")
                     }
                 }
@@ -179,4 +190,13 @@ fun GeneralScreen(globalViewModel: GlobalViewModel, modifier: Modifier = Modifie
             }
         }
     }
+    if (showCharacterSelection) {
+        CharacterSelection(
+            onCloseRequest = { showCharacterSelection = false },
+            onClick = {character ->
+                globalViewModel.currentTeam[selectedSlot] = character
+            }
+        )
+    }
+
 }

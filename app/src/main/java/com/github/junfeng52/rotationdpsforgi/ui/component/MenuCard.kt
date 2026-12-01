@@ -17,6 +17,7 @@ import androidx.wear.compose.material3.Text
 @Composable
 fun MenuCard(
     title: String,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     OutlinedCard(

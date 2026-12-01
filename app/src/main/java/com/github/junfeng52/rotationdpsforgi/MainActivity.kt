@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
             val globalConfig: GlobalViewModel = viewModel()
             globalConfig.navController = rememberNavController()
 
-            RotationDPSForGITheme(element = globalConfig.currentcharacter.element) {
+            RotationDPSForGITheme(element = globalConfig.currentCharacter.element) {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
                 ModalNavigationDrawer(

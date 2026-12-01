@@ -13,11 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
+import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterCard
+import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 
 @Composable
-fun CharacterSelection(onCloseRequest: () -> Unit, onClick: () -> Unit) {
+fun CharacterSelection(onCloseRequest: () -> Unit, onClick: (Character) -> Unit) {
     Dialog(
         onDismissRequest = onCloseRequest,
         properties = DialogProperties(
@@ -42,7 +43,7 @@ fun CharacterSelection(onCloseRequest: () -> Unit, onClick: () -> Unit) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable(onClick = {
-                                onClick()
+                                onClick(character)
                                 onCloseRequest()
                             }
                             )

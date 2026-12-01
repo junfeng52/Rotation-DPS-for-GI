@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Razor: Character(
+object Razor: Character(
     name = "Razor",
     gender = Gender.Male,
     element = ElementType.Electro,

@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Durin: Character(
+object Durin: Character(
     name = "Durin",
     gender = Gender.Male,
     element = ElementType.Pyro,

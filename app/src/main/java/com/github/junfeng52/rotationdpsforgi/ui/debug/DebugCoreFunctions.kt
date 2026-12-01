@@ -20,8 +20,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
     ) {
         Button(
             onClick = {
-                currentCharacter.character.element = ElementType.Pyro
-                Log.d("", "${currentCharacter.character.element}")
+                currentCharacter.currentcharacter.element = ElementType.Pyro
+                Log.d("", "${currentCharacter.currentcharacter.element}")
             }
         ) {
             Text("Pyro")
@@ -29,8 +29,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.character.element = ElementType.Electro
-                Log.d("", "${currentCharacter.character.element}")
+                currentCharacter.currentcharacter.element = ElementType.Electro
+                Log.d("", "${currentCharacter.currentcharacter.element}")
             }
         ) {
             Text("Electro")
@@ -38,8 +38,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.character.element = ElementType.Hydro
-                Log.d("", "${currentCharacter.character.element}")
+                currentCharacter.currentcharacter.element = ElementType.Hydro
+                Log.d("", "${currentCharacter.currentcharacter.element}")
             }
         ) {
             Text("Hydro")
@@ -47,8 +47,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.character.element = ElementType.Geo
-                Log.d("", "${currentCharacter.character.element}")
+                currentCharacter.currentcharacter.element = ElementType.Geo
+                Log.d("", "${currentCharacter.currentcharacter.element}")
             }
         ) {
             Text("Geo")
@@ -56,8 +56,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.character.element = ElementType.Anemo
-                Log.d("", "${currentCharacter.character.element}")
+                currentCharacter.currentcharacter.element = ElementType.Anemo
+                Log.d("", "${currentCharacter.currentcharacter.element}")
             }
         ) {
             Text("Anemo")
@@ -65,8 +65,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.character.element = ElementType.Cryo
-                Log.d("", "${currentCharacter.character.element}")
+                currentCharacter.currentcharacter.element = ElementType.Cryo
+                Log.d("", "${currentCharacter.currentcharacter.element}")
             }
         ) {
             Text("Cryo")
@@ -74,16 +74,16 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.character.element = ElementType.Dendro
-                Log.d("", "${currentCharacter.character.element}")
+                currentCharacter.currentcharacter.element = ElementType.Dendro
+                Log.d("", "${currentCharacter.currentcharacter.element}")
             }
         ) {
             Text("Dendro")
         }
         Button(
             onClick = {
-                currentCharacter.character.element = ElementType.Elementless
-                Log.d("", "${currentCharacter.character.element}")
+                currentCharacter.currentcharacter.element = ElementType.Elementless
+                Log.d("", "${currentCharacter.currentcharacter.element}")
             }
         ) {
             Text("Elementless")
@@ -100,7 +100,7 @@ fun ChangeCharacterBar(globalViewModel: GlobalViewModel) {
         for (character in GlobalViewModel.listCharacters) {
             Button(
                 onClick = {
-                    globalViewModel.character = character
+                    globalViewModel.currentcharacter = character
                 }
             ) {
                 Text(character.name)

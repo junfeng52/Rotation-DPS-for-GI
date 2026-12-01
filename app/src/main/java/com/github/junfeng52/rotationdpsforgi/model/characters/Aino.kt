@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Aino: Character(
+object Aino: Character(
     name = "Aino",
     gender = Gender.Female,
     element = ElementType.Hydro,

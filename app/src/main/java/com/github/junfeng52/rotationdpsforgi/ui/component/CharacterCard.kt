@@ -24,7 +24,7 @@ import com.github.junfeng52.rotationdpsforgi.model.characters.Aino
 @Preview
 @Composable
 fun CharacterCardPreview() {
-    CharacterCard(Aino())
+    CharacterCard(Aino)
 }
 
 @Composable

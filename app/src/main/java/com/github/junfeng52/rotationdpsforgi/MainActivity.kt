@@ -23,8 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
-import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
+import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
             val globalConfig: GlobalViewModel = viewModel()
             globalConfig.navController = rememberNavController()
 
-            RotationDPSForGITheme(element = globalConfig.character.element) {
+            RotationDPSForGITheme(element = globalConfig.currentcharacter.element) {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
                 ModalNavigationDrawer(
@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
                     drawerContent = {
                         ModalDrawerSheet(
                             drawerContainerColor = MaterialTheme.colorScheme.background,
-                            ) {
+                        ) {
                             Text(
                                 text = "Menu",
                                 style = MaterialTheme.typography.titleLarge,

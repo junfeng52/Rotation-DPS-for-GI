@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Candace: Character(
+object Candace: Character(
     name = "Candace",
     gender = Gender.Female,
     element = ElementType.Hydro,

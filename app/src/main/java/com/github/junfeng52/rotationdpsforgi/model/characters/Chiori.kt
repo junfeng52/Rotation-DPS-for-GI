@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Chiori: Character(
+object Chiori: Character(
     name = "Chiori",
     gender = Gender.Female,
     element = ElementType.Geo,

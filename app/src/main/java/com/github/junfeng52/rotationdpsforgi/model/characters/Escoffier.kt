@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Escoffier: Character(
+object Escoffier: Character(
     name = "Escoffier",
     gender = Gender.Female,
     element = ElementType.Cryo,

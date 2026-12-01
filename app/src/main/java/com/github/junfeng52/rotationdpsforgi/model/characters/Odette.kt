@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Odette: Character(
+object Odette: Character(
     name = "Odette",
     gender = Gender.Female,
     element = ElementType.Cryo,

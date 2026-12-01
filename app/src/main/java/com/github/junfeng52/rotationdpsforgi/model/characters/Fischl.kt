@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Fischl: Character(
+object Fischl: Character(
     name = "Fischl",
     gender = Gender.Female,
     element = ElementType.Electro,

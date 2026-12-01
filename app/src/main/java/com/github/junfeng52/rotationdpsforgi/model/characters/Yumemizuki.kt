@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Yumemizuki: Character(
+object Yumemizuki: Character(
     name = "Yumemizuki",
     gender = Gender.Female,
     element = ElementType.Anemo,

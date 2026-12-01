@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Lanyan: Character(
+object Lanyan: Character(
     name = "Lanyan",
     gender = Gender.Female,
     element = ElementType.Anemo,

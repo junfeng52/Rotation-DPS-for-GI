@@ -35,7 +35,7 @@ fun MenuCard(
                     text = title,
                     fontWeight = FontWeight.Bold
                 )
-                content
+                content()
             }
         }
     }

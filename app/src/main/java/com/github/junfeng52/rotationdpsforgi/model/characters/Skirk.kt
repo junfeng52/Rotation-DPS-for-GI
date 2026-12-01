@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Skirk: Character(
+object Skirk: Character(
     name = "Skirk",
     gender = Gender.Female,
     element = ElementType.Cryo,

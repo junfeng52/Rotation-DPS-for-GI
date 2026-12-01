@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Itto: Character(
+object Itto: Character(
     name = "Itto",
     gender = Gender.Male,
     element = ElementType.Geo,

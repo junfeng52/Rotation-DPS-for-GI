@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Hutao: Character(
+object Hutao: Character(
     name = "Hutao",
     gender = Gender.Female,
     element = ElementType.Pyro,

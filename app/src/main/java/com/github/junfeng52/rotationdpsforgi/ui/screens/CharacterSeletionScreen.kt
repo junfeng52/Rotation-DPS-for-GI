@@ -17,7 +17,7 @@ import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterCard
 
 @Composable
-fun CharacterSelection(onCloseRequest: () -> Unit, globalConfig: GlobalViewModel) {
+fun CharacterSelection(onCloseRequest: () -> Unit, onClick: () -> Unit) {
     Dialog(
         onDismissRequest = onCloseRequest,
         properties = DialogProperties(
@@ -42,7 +42,7 @@ fun CharacterSelection(onCloseRequest: () -> Unit, globalConfig: GlobalViewModel
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable(onClick = {
-                                globalConfig.character = character
+                                onClick()
                                 onCloseRequest()
                             }
                             )

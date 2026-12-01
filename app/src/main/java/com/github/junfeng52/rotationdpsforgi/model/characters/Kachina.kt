@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Kachina: Character(
+object Kachina: Character(
     name = "Kachina",
     gender = Gender.Female,
     element = ElementType.Geo,

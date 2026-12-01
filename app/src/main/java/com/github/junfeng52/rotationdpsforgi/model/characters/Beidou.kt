@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Beidou: Character(
+object Beidou: Character(
     name = "Beidou",
     gender = Gender.Female,
     element = ElementType.Electro,

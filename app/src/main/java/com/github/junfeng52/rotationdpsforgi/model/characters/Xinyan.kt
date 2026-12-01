@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Xinyan: Character(
+object Xinyan: Character(
     name = "Xinyan",
     gender = Gender.Female,
     element = ElementType.Pyro,

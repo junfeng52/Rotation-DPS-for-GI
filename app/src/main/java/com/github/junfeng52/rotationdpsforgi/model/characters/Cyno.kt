@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Cyno: Character(
+object Cyno: Character(
     name = "Cyno",
     gender = Gender.Male,
     element = ElementType.Electro,

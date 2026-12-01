@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Venti: Character(
+object Venti: Character(
     name = "Venti",
     gender = Gender.Male,
     element = ElementType.Anemo,

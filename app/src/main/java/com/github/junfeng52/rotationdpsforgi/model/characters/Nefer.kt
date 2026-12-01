@@ -7,7 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Character
 
-class Nefer: Character(
+object Nefer: Character(
     name = "Nefer",
     gender = Gender.Female,
     element = ElementType.Dendro,

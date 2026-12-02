@@ -56,7 +56,7 @@ fun MenuCardCharacter(slot: Int) {
                 contentAlignment = Alignment.Center
             ) {
                 Image(
-                    painter = painterResource( character?.imageId ?: NullCharacter.imageId),
+                    painter = painterResource(character?.imageId ?: NullCharacter.imageId),
                     contentDescription = character?.name ?: NullCharacter.name,
                     modifier = Modifier
                         .fillMaxSize(),
@@ -97,7 +97,7 @@ fun MenuCardCharacter(slot: Int) {
     if (showCharacterSelection) {
         CharacterSelection(
             onCloseRequest = { showCharacterSelection = false },
-            onClick = {character ->
+            onClick = { character ->
                 globalConfig.setCharacterTeam(slot, character)
             }
         )

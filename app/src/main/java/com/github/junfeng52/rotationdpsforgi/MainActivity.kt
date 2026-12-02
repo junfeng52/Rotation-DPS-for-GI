@@ -28,6 +28,7 @@ import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 import kotlinx.coroutines.launch
 
 lateinit var globalConfig: GlobalViewModel
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

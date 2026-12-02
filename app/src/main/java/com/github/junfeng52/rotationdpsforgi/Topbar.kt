@@ -43,9 +43,11 @@ fun RaidenTopAppBar(
                     }
                 }
             ) {
-                Icon(imageVector = Icons.Default.Menu,
+                Icon(
+                    imageVector = Icons.Default.Menu,
                     contentDescription = "Menu",
-                    tint = TextPrimary)
+                    tint = TextPrimary
+                )
             }
 
             Text(

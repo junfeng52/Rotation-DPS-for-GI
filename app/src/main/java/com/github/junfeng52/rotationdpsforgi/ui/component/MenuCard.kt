@@ -3,7 +3,6 @@ package com.github.junfeng52.rotationdpsforgi.ui.component
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -30,7 +29,7 @@ fun MenuCard(
         ) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
-            ){
+            ) {
                 Text(
                     text = title,
                     fontWeight = FontWeight.Bold

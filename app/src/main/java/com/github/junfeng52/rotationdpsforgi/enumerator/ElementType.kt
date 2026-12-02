@@ -2,7 +2,12 @@ package com.github.junfeng52.rotationdpsforgi.enumerator
 
 import androidx.compose.ui.graphics.Color
 
-enum class ElementType(val primaryColor: Color, val secondaryColor: Color, val backgroundColor: Color, val surfaceColor: Color){
+enum class ElementType(
+    val primaryColor: Color,
+    val secondaryColor: Color,
+    val backgroundColor: Color,
+    val surfaceColor: Color
+) {
     Pyro(Color(0xFFDC2626), Color(0xFFF97316), Color(0xFF1A0A0A), Color(0xFF2B1212)),
     Geo(Color(0xFFD97706), Color(0xFFFBBF24), Color(0xFF1A160A), Color(0xFF2B2412)),
     Dendro(Color(0xFF16A34A), Color(0xFF4ADE80), Color(0xFF0A1A0D), Color(0xFF122B16)),

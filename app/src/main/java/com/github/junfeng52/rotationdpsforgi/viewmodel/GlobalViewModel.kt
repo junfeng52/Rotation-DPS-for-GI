@@ -264,7 +264,7 @@ class GlobalViewModel : ViewModel() {
     var currentCharacter: Character by mutableStateOf(Aether)
     lateinit var navController: NavHostController
 
-    var currentTeam by mutableStateOf<MutableList<Character?>>(MutableList(4) {index -> if (index == 0) currentCharacter else null})
+    var currentTeam by mutableStateOf<MutableList<Character?>>(MutableList(4) { index -> if (index == 0) currentCharacter else null })
 
     fun setCharacterTeam(slot: Int, character: Character) {
         if (slot == 0) {

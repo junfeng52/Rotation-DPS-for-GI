@@ -12,12 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.MenuCard
 import com.github.junfeng52.rotationdpsforgi.ui.screens.CharacterSelection
-import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 
 @Composable
 fun MenuCardEquipo() {
@@ -48,7 +46,7 @@ fun MenuCardEquipo() {
                     })
             )
             CharacterIcon(
-                character =  globalConfig.currentTeam[2],
+                character = globalConfig.currentTeam[2],
                 modifier = Modifier
                     .weight(1f)
                     .aspectRatio(1f)
@@ -58,7 +56,7 @@ fun MenuCardEquipo() {
                     })
             )
             CharacterIcon(
-                character =  globalConfig.currentTeam[3],
+                character = globalConfig.currentTeam[3],
                 modifier = Modifier
                     .weight(1f)
                     .aspectRatio(1f)
@@ -72,7 +70,7 @@ fun MenuCardEquipo() {
     if (showCharacterSelection) {
         CharacterSelection(
             onCloseRequest = { showCharacterSelection = false },
-            onClick = {character ->
+            onClick = { character ->
                 if (selectedSlot == 0) {
                     globalConfig.currentCharacter = character
                 } else {

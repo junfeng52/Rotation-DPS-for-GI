@@ -5,17 +5,17 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed class Screen {
     @Serializable
-    data object General: Screen()
+    data object General : Screen()
 
     @Serializable
-    data object Stats: Screen()
+    data object Stats : Screen()
 
     @Serializable
-    data object Character: Screen()
+    data object Character : Screen()
 
     @Serializable
-    data object Team: Screen()
+    data object Team : Screen()
 
     @Serializable
-    data object Artifacts: Screen()
+    data object Artifacts : Screen()
 }

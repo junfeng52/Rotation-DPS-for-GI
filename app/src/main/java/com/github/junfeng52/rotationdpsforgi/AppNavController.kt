@@ -16,7 +16,7 @@ import com.github.junfeng52.rotationdpsforgi.ui.screens.Team
 @Composable
 fun SetupNavController(
     padding: PaddingValues,
-){
+) {
     NavHost(
         navController = globalConfig.navController,
         startDestination = Screen.General,

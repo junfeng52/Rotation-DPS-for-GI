@@ -27,12 +27,13 @@ import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
 import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 import kotlinx.coroutines.launch
 
+lateinit var globalConfig: GlobalViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val globalConfig: GlobalViewModel = viewModel()
+            globalConfig = viewModel()
             globalConfig.navController = rememberNavController()
 
             RotationDPSForGITheme(element = globalConfig.currentCharacter.element) {
@@ -85,7 +86,7 @@ class MainActivity : ComponentActivity() {
                                 onClick = {
                                     scope.launch {
                                         drawerState.close()
-                                        globalConfig.navController.navigate(Screen.Character)
+                                        globalConfig.navController.navigate(Screen.Team)
                                     }
                                 },
                             )
@@ -96,12 +97,11 @@ class MainActivity : ComponentActivity() {
                         topBar = {
                             RaidenTopAppBar(
                                 drawerState = drawerState,
-                                globalConfig = globalConfig
                             )
                         },
                         contentWindowInsets = WindowInsets.statusBars,
                         content = { innerpadding ->
-                            SetupNavController(globalConfig, innerpadding)
+                            SetupNavController(innerpadding)
                         }
                     )
                 }

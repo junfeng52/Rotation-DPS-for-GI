@@ -9,14 +9,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
-import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 import com.github.junfeng52.rotationdpsforgi.ui.screens.Characters
 import com.github.junfeng52.rotationdpsforgi.ui.screens.GeneralScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.Team
 
 @Composable
 fun SetupNavController(
-    globalConfig: GlobalViewModel,
     padding: PaddingValues,
 ){
     NavHost(
@@ -30,7 +28,7 @@ fun SetupNavController(
     ) {
         composable<Screen.General> {
             globalConfig.screenName = "General"
-            GeneralScreen(globalConfig, modifier = Modifier.padding(padding))
+            GeneralScreen(modifier = Modifier.padding(padding))
         }
 
         composable<Screen.Stats> {

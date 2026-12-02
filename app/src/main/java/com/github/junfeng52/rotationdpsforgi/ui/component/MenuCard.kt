@@ -21,8 +21,7 @@ fun MenuCard(
     content: @Composable () -> Unit
 ) {
     OutlinedCard(
-        modifier = Modifier
-            .fillMaxWidth(),
+        modifier = modifier,
         border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
     ) {
         Surface(

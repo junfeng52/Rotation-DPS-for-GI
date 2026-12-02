@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavHostController
+import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
 import com.github.junfeng52.rotationdpsforgi.model.characters.Aino
@@ -264,4 +265,20 @@ class GlobalViewModel : ViewModel() {
     lateinit var navController: NavHostController
 
     var currentTeam by mutableStateOf<MutableList<Character?>>(MutableList(4) {index -> if (index == 0) currentCharacter else null})
+
+    fun setCharacterTeam(slot: Int, character: Character) {
+        if (slot == 0) {
+            globalConfig.currentCharacter = character
+        } else {
+            globalConfig.currentTeam[slot] = character
+        }
+    }
+
+    fun getCharacterTeam(slot: Int): Character? {
+        if (slot == 0) {
+            return globalConfig.currentCharacter
+        } else {
+            return globalConfig.currentTeam[slot]
+        }
+    }
 }

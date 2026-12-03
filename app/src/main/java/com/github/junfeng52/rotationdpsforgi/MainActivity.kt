@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
                                 onClick = {
                                     scope.launch {
                                         drawerState.close()
-                                        globalConfig.navController.navigate(Screen.General)
+                                        globalConfig.navController.navigate(Screen.GeneralScreen)
                                     }
                                 },
                             )
@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
                                 onClick = {
                                     scope.launch {
                                         drawerState.close()
-                                        globalConfig.navController.navigate(Screen.Character)
+                                        globalConfig.navController.navigate(Screen.CharactersScreen)
                                     }
                                 },
                             )
@@ -87,7 +87,7 @@ class MainActivity : ComponentActivity() {
                                 onClick = {
                                     scope.launch {
                                         drawerState.close()
-                                        globalConfig.navController.navigate(Screen.Team)
+                                        globalConfig.navController.navigate(Screen.TeamScreen)
                                     }
                                 },
                             )

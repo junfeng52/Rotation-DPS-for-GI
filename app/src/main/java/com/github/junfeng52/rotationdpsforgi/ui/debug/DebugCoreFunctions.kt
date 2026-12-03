@@ -9,19 +9,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.wear.compose.material3.Text
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
+import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 
 
 @Composable
-fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
+fun ChangeElementsBar() {
     Row(
         modifier = Modifier
             .horizontalScroll(state = rememberScrollState())
     ) {
         Button(
             onClick = {
-                currentCharacter.currentCharacter.element = ElementType.Pyro
-                Log.d("", "${currentCharacter.currentCharacter.element}")
+                globalConfig.currentCharacter.element = ElementType.Pyro
+                Log.d("", "${globalConfig.currentCharacter.element}")
             }
         ) {
             Text("Pyro")
@@ -29,8 +30,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.currentCharacter.element = ElementType.Electro
-                Log.d("", "${currentCharacter.currentCharacter.element}")
+                globalConfig.currentCharacter.element = ElementType.Electro
+                Log.d("", "${globalConfig.currentCharacter.element}")
             }
         ) {
             Text("Electro")
@@ -38,8 +39,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.currentCharacter.element = ElementType.Hydro
-                Log.d("", "${currentCharacter.currentCharacter.element}")
+                globalConfig.currentCharacter.element = ElementType.Hydro
+                Log.d("", "${globalConfig.currentCharacter.element}")
             }
         ) {
             Text("Hydro")
@@ -47,8 +48,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.currentCharacter.element = ElementType.Geo
-                Log.d("", "${currentCharacter.currentCharacter.element}")
+                globalConfig.currentCharacter.element = ElementType.Geo
+                Log.d("", "${globalConfig.currentCharacter.element}")
             }
         ) {
             Text("Geo")
@@ -56,8 +57,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.currentCharacter.element = ElementType.Anemo
-                Log.d("", "${currentCharacter.currentCharacter.element}")
+                globalConfig.currentCharacter.element = ElementType.Anemo
+                Log.d("", "${globalConfig.currentCharacter.element}")
             }
         ) {
             Text("Anemo")
@@ -65,8 +66,8 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.currentCharacter.element = ElementType.Cryo
-                Log.d("", "${currentCharacter.currentCharacter.element}")
+                globalConfig.currentCharacter.element = ElementType.Cryo
+                Log.d("", "${globalConfig.currentCharacter.element}")
             }
         ) {
             Text("Cryo")
@@ -74,16 +75,16 @@ fun ChangeElementsBar(currentCharacter: GlobalViewModel) {
 
         Button(
             onClick = {
-                currentCharacter.currentCharacter.element = ElementType.Dendro
-                Log.d("", "${currentCharacter.currentCharacter.element}")
+                globalConfig.currentCharacter.element = ElementType.Dendro
+                Log.d("", "${globalConfig.currentCharacter.element}")
             }
         ) {
             Text("Dendro")
         }
         Button(
             onClick = {
-                currentCharacter.currentCharacter.element = ElementType.Elementless
-                Log.d("", "${currentCharacter.currentCharacter.element}")
+                globalConfig.currentCharacter.element = ElementType.Elementless
+                Log.d("", "${globalConfig.currentCharacter.element}")
             }
         ) {
             Text("Elementless")
@@ -97,7 +98,7 @@ fun ChangeCharacterBar(globalViewModel: GlobalViewModel) {
         modifier = Modifier.horizontalScroll(state = rememberScrollState())
     )
     {
-        for (character in GlobalViewModel.listCharacters) {
+        for (character in globalConfig.listCharacters) {
             Button(
                 onClick = {
                     globalViewModel.currentCharacter = character

@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterCard
 import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
@@ -35,7 +36,7 @@ fun CharacterSelection(onCloseRequest: () -> Unit, onClick: (Character) -> Unit)
                 columns = GridCells.Fixed(3)
             ) {
                 items(
-                    items = GlobalViewModel.listCharacters,
+                    items = globalConfig.listCharacters,
                     key = { it.name }
                 ) { character ->
                     CharacterCard(

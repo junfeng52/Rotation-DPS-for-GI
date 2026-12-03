@@ -11,7 +11,8 @@ import com.github.junfeng52.rotationdpsforgi.ui.prefab.MenuCardEquipo
 @Composable
 fun Team() {
     Column(
-        modifier = Modifier.verticalScroll(rememberScrollState())
+        modifier = Modifier
+            .verticalScroll(rememberScrollState())
     ) {
         MenuCardEquipo()
         MenuCardCharacter(0)

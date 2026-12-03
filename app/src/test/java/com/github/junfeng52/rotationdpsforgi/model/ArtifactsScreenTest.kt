@@ -4,7 +4,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
 import org.junit.Test
 
 
-class ArtifactsTest {
+class ArtifactsScreenTest {
     @Test
     fun getAllArtifactsStats() {
         val artifacts: Artifacts = Artifacts()

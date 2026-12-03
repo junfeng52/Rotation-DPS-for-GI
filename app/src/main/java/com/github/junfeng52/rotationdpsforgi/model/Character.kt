@@ -7,13 +7,15 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.weapons.sword.HojaDesafilada
+import kotlinx.serialization.Serializable
 
 abstract class Character(
     val name: String,
     val gender: Gender,
     element: ElementType,
     val weaponType: WeaponType,
-    val imageId: Int
+    val imageId: Int,
+    val splashArtId: Int = imageId
 ) {
     var element by mutableStateOf(element)
     var currentWeapon: Weapon by mutableStateOf(

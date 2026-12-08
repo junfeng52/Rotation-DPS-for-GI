@@ -19,10 +19,17 @@ data class FinalStats(
     val resShred: Float, val defReduction: Float, val reactionBonus: Float
 )
 
-data class HitResult(val name: String, val damage: Float)
+data class HitResult(
+    val name: String, val damage: Float, val kind: HitKind = HitKind.Other,
+    val nonCrit: Float = damage, val crit: Float = damage
+)
 
 data class RotationResult(val hits: List<HitResult>, val total: Float, val seconds: Float) {
     val dps: Float get() = if (seconds > 0f) total / seconds else 0f
+
+    /** Daño total agrupado por tipo de golpe. */
+    val byKind: Map<HitKind, Float>
+        get() = hits.groupBy { it.kind }.mapValues { (_, l) -> l.sumOf { it.damage.toDouble() }.toFloat() }
 }
 
 /** Efecto aplicable al personaje (cumple constelación/ascensión). */
@@ -152,7 +159,12 @@ object DamageCalculator {
 
     fun calculate(c: Character): RotationResult {
         val st = stats(c)
-        val hits = c.rotation.map { HitResult(it.name, hitDamage(c, st, it)) }
+        val avgFactor = 1f + st.critRate / 100f * st.critDmg / 100f
+        val hits = c.rotation.map {
+            val avg = hitDamage(c, st, it)
+            val non = avg / avgFactor
+            HitResult(it.name, avg, it.kind, non, non * (1f + st.critDmg / 100f))
+        }
         return RotationResult(hits, hits.sumOf { it.damage.toDouble() }.toFloat(), c.rotationSeconds)
     }
 }

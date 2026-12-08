@@ -47,7 +47,10 @@ fun SkillChip(
 
 /** Fila "nombre ........ 980,4K (63%)" con barra de progreso. */
 @Composable
-fun DamageBar(name: String, damage: String, fraction: Float, modifier: Modifier = Modifier) {
+fun DamageBar(
+    name: String, damage: String, fraction: Float,
+    modifier: Modifier = Modifier, color: Color? = null
+) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(name, fontSize = 12.sp)
@@ -63,7 +66,7 @@ fun DamageBar(name: String, damage: String, fraction: Float, modifier: Modifier 
                 .fillMaxWidth()
                 .heightIn(min = 8.dp)
                 .clip(RoundedCornerShape(4.dp)),
-            color = MaterialTheme.colorScheme.secondary,
+            color = color ?: MaterialTheme.colorScheme.secondary,
             trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
         )
     }

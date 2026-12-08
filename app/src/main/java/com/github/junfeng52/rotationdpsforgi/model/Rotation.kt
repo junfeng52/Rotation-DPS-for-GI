@@ -67,6 +67,17 @@ class Buffs {
         critDmg == 0f && reactionBonus == 0f && defReduction == 0f && resShred == 0f
 }
 
+/** Copia inmutable de un golpe, para guardar rotaciones. */
+data class HitSnapshot(
+    val name: String, val multiplier: Float, val scaling: ScalingStat, val element: ElementType,
+    val reaction: Reaction, val count: Float, val flat: Float, val kind: HitKind, val ref: String?
+)
+
+data class SavedRotation(val name: String, val seconds: Float, val hits: List<HitSnapshot>)
+
+fun RotationHit.snapshot() = HitSnapshot(name, multiplier, scaling, element, reaction, count, flat, kind, ref)
+fun HitSnapshot.toHit() = RotationHit(name, multiplier, scaling, element, reaction, count, flat, kind, ref)
+
 object EnemyConfig {
     var level by mutableFloatStateOf(90f)
     var res by mutableFloatStateOf(10f)

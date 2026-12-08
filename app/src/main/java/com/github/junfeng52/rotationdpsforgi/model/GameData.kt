@@ -99,7 +99,7 @@ private fun parseEffects(arr: JSONArray?): List<Effect> = arr.mapObjects { o ->
     )
 }
 
-/** Datos del juego cargados desde assets/data/*.json (ver GUIA_DE_DATOS.md). */
+// Datos del juego cargados desde assets/data/*.json (ver GUIA_DE_DATOS.md).
 object GameData {
     var characters: Map<String, CharacterData> = emptyMap(); private set
     var weapons: List<WeaponData> = emptyList(); private set

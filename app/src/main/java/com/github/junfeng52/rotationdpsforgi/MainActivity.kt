@@ -26,6 +26,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.model.GameData
+import com.github.junfeng52.rotationdpsforgi.ui.component.AppBottomBar
 import com.github.junfeng52.rotationdpsforgi.persistence.Persistence
 import com.github.junfeng52.rotationdpsforgi.persistence.PersistenceEffect
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
@@ -79,6 +80,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     Scaffold(
                         topBar = { RaidenTopAppBar(drawerState = drawerState) },
+                        bottomBar = { AppBottomBar() },
                         contentWindowInsets = WindowInsets.statusBars,
                         content = { innerpadding -> SetupNavController(innerpadding) }
                     )

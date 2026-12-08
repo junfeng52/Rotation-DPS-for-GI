@@ -12,6 +12,8 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.StatType
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Artifact
 import com.github.junfeng52.rotationdpsforgi.model.HitKind
+import com.github.junfeng52.rotationdpsforgi.model.HitSnapshot
+import com.github.junfeng52.rotationdpsforgi.model.SavedRotation
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.EnemyConfig
 import com.github.junfeng52.rotationdpsforgi.model.Reaction
@@ -48,7 +50,7 @@ object Persistence {
         currentWeapon.name == currentWeapon.defaultName && currentWeapon.baseAtk == 0f &&
         currentWeapon.secondaryType == null && currentWeapon.secondaryValue == 0f &&
         currentWeapon.catalogName == null && currentWeapon.level == 1 && currentWeapon.ascension == 0 &&
-        currentWeapon.refinement == 1 && talentLevels.isEmpty() && toggledEffects.isEmpty()
+        currentWeapon.refinement == 1 && talentLevels.isEmpty() && toggledEffects.isEmpty() && savedRotations.isEmpty()
 
     // ---------- encode ----------
     fun encode(): String {
@@ -74,6 +76,10 @@ object Persistence {
             .put("seconds", c.rotationSeconds.toDouble())
             .put("talents", JSONObject().also { o -> c.talentLevels.forEach { (k, v) -> o.put(k.name, v) } })
             .put("toggled", JSONArray(c.toggledEffects.toList()))
+            .put("saved", JSONArray(c.savedRotations.map { s ->
+                JSONObject().put("name", s.name).put("seconds", s.seconds.toDouble())
+                    .put("hits", JSONArray(s.hits.map { snapshotJson(it) }))
+            }))
             .put("weapon", JSONObject().put("name", w.name).put("baseAtk", w.baseAtk.toDouble())
                 .put("stat", w.secondaryType?.name ?: "").put("value", w.secondaryValue.toDouble()).put("catalog", w.catalogName ?: "")
                 .put("wlevel", w.level).put("wasc", w.ascension).put("refine", w.refinement))
@@ -91,7 +97,21 @@ object Persistence {
             }))
     }
 
+    private fun snapshotJson(h: HitSnapshot) = JSONObject().put("name", h.name).put("mult", h.multiplier.toDouble())
+        .put("scaling", h.scaling.name).put("element", h.element.name).put("reaction", h.reaction.name)
+        .put("count", h.count.toDouble()).put("flat", h.flat.toDouble()).put("kind", h.kind.name).put("ref", h.ref ?: "")
+
     // ---------- decode ----------
+
+    private fun snapshotFrom(h: JSONObject, c: Character) = HitSnapshot(
+        h.optString("name", "Golpe"), h.optDouble("mult", 100.0).toFloat(),
+        enumOrNull<ScalingStat>(h.optString("scaling")) ?: ScalingStat.Atk,
+        enumOrNull<ElementType>(h.optString("element")) ?: c.element,
+        enumOrNull<Reaction>(h.optString("reaction")) ?: Reaction.None,
+        h.optDouble("count", 1.0).toFloat(), h.optDouble("flat", 0.0).toFloat(),
+        enumOrNull<HitKind>(h.optString("kind")) ?: HitKind.Other,
+        h.optString("ref").takeIf { it.isNotEmpty() }
+    )
     private inline fun <reified T : Enum<T>> enumOrNull(s: String?): T? =
         s?.takeIf { it.isNotEmpty() }?.let { runCatching { enumValueOf<T>(it) }.getOrNull() }
 
@@ -128,6 +148,15 @@ object Persistence {
         }
         c.toggledEffects.clear()
         o.optJSONArray("toggled")?.let { arr -> for (i in 0 until arr.length()) c.toggledEffects.add(arr.getString(i)) }
+        c.savedRotations.clear()
+        o.optJSONArray("saved")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                val s = arr.getJSONObject(i)
+                val hs = s.optJSONArray("hits")
+                val hits = if (hs == null) emptyList() else (0 until hs.length()).map { snapshotFrom(hs.getJSONObject(it), c) }
+                c.savedRotations.add(SavedRotation(s.optString("name", "Rotación"), s.optDouble("seconds", 20.0).toFloat(), hits))
+            }
+        }
         o.optJSONObject("weapon")?.let { w ->
             c.currentWeapon.name = w.optString("name", c.currentWeapon.name)
             c.currentWeapon.baseAtk = w.optDouble("baseAtk", 0.0).toFloat()

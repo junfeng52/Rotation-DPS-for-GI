@@ -51,6 +51,9 @@ abstract class Character(
     /** Efectos cuyo estado se ha invertido respecto a su valor por defecto. */
     val toggledEffects = mutableStateListOf<String>()
 
+    /** Rotaciones guardadas con nombre. */
+    val savedRotations = mutableStateListOf<SavedRotation>()
+
     companion object {
         const val DEFAULT_HP = 12000f
         const val DEFAULT_ATK = 300f

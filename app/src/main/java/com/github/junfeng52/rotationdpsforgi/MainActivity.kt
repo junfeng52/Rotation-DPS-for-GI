@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -16,15 +17,20 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
+import com.github.junfeng52.rotationdpsforgi.model.GameData
+import com.github.junfeng52.rotationdpsforgi.persistence.Persistence
+import com.github.junfeng52.rotationdpsforgi.persistence.PersistenceEffect
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
 import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 lateinit var globalConfig: GlobalViewModel
@@ -33,9 +39,13 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        globalConfig = ViewModelProvider(this)[GlobalViewModel::class.java]
+        GameData.load(applicationContext)
+        Persistence.loadOnce(applicationContext)
+
         setContent {
-            globalConfig = viewModel()
             globalConfig.navController = rememberNavController()
+            PersistenceEffect()
 
             RotationDPSForGITheme(element = globalConfig.currentCharacter.element) {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -43,70 +53,42 @@ class MainActivity : ComponentActivity() {
                 ModalNavigationDrawer(
                     drawerState = drawerState,
                     drawerContent = {
-                        ModalDrawerSheet(
-                            drawerContainerColor = MaterialTheme.colorScheme.background,
-                        ) {
+                        ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.background) {
                             Text(
                                 text = "Menu",
                                 style = MaterialTheme.typography.titleLarge,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 12.dp)
                             )
                             HorizontalDivider()
-
-                            NavigationDrawerItem(
-                                label = {
-                                    Text("General", fontWeight = FontWeight.Bold)
-                                },
-                                selected = false,
-                                onClick = {
-                                    scope.launch {
-                                        drawerState.close()
-                                        globalConfig.navController.navigate(Screen.GeneralScreen)
-                                    }
-                                },
-                            )
-
-                            NavigationDrawerItem(
-                                label = {
-                                    Text("Character", fontWeight = FontWeight.Bold)
-                                },
-                                selected = false,
-                                onClick = {
-                                    scope.launch {
-                                        drawerState.close()
-                                        globalConfig.navController.navigate(Screen.CharactersScreen)
-                                    }
-                                },
-                            )
-
-                            NavigationDrawerItem(
-                                label = {
-                                    Text("Team", fontWeight = FontWeight.Bold)
-                                },
-                                selected = false,
-                                onClick = {
-                                    scope.launch {
-                                        drawerState.close()
-                                        globalConfig.navController.navigate(Screen.TeamScreen)
-                                    }
-                                },
-                            )
+                            @Composable
+                            fun DrawerItem(label: String, destination: () -> Unit) {
+                                NavigationDrawerItem(
+                                    label = { Text(label, fontWeight = FontWeight.Bold) },
+                                    selected = false,
+                                    onClick = { scope.launch { drawerState.close(); destination() } }
+                                )
+                            }
+                            DrawerItem("General") { globalConfig.navController.navigate(Screen.GeneralScreen) }
+                            DrawerItem("Character") { globalConfig.navController.navigate(Screen.CharactersScreen) }
+                            DrawerItem("Team") { globalConfig.navController.navigate(Screen.TeamScreen) }
+                            DrawerItem("Rotation") { globalConfig.navController.navigate(Screen.RotationScreen) }
+                            DrawerItem("Artifacts") { globalConfig.navController.navigate(Screen.ArtifactsScreen) }
+                            DrawerItem("Stats") { globalConfig.navController.navigate(Screen.StatsScreen) }
                         }
                     }
                 ) {
                     Scaffold(
-                        topBar = {
-                            RaidenTopAppBar(
-                                drawerState = drawerState,
-                            )
-                        },
+                        topBar = { RaidenTopAppBar(drawerState = drawerState) },
                         contentWindowInsets = WindowInsets.statusBars,
-                        content = { innerpadding ->
-                            SetupNavController(innerpadding)
-                        }
+                        content = { innerpadding -> SetupNavController(innerpadding) }
                     )
                 }
             }
         }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Persistence.write(applicationContext, Persistence.encode())
     }
 }

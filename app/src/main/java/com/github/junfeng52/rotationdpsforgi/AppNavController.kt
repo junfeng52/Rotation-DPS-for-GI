@@ -1,5 +1,9 @@
 package com.github.junfeng52.rotationdpsforgi
 
+import com.github.junfeng52.rotationdpsforgi.ui.screens.TeamStatsScreen
+import com.github.junfeng52.rotationdpsforgi.ui.screens.ArtifactsScreen
+import com.github.junfeng52.rotationdpsforgi.ui.screens.RotationScreen
+
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,11 +36,12 @@ fun SetupNavController(
     ) {
         composable<Screen.GeneralScreen> {
             globalConfig.screenName = "General"
-            GeneralScreen(modifier = Modifier.padding(padding))
+            GeneralScreen()
         }
 
         composable<Screen.StatsScreen> {
             globalConfig.screenName = "Stats"
+            TeamStatsScreen()
         }
 
         composable<Screen.CharactersScreen> {
@@ -59,6 +64,12 @@ fun SetupNavController(
 
         composable<Screen.ArtifactsScreen> {
             globalConfig.screenName = "Artifacts"
+            ArtifactsScreen()
+        }
+
+        composable<Screen.RotationScreen> {
+            globalConfig.screenName = "Rotation"
+            RotationScreen()
         }
 
     }

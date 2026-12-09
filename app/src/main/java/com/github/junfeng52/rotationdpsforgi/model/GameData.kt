@@ -36,7 +36,7 @@ class CharacterData(
     val name: String, val rarity: Int, val base: Triple<Float, Float, Float>?,
     val ascHp: List<Float>, val ascAtk: List<Float>, val ascDef: List<Float>,
     val levels: List<LevelStats>, val ascStat: StatType?, val ascValues: List<Float>,
-    val talents: List<Talent>, val effects: List<Effect>
+    val talents: List<Talent>, val effects: List<Effect>, val goodKey: String = ""
 ) {
     /**
      * Estadísticas base al nivel/ascensión dados: una fila explícita de "levels" si existe;
@@ -119,6 +119,7 @@ object GameData {
     }.getOrNull()
 
     fun load(ctx: Context) {
+        ArtifactTables.load(ctx)
         readObject(ctx, "weapon_curves.json")?.let { o ->
             weaponCurves = o.keys().asSequence().associateWith { k -> o.floats(k) }
         }
@@ -154,7 +155,8 @@ object GameData {
                             )
                         })
                     },
-                    effects = parseEffects(o.optJSONArray("effects"))
+                    effects = parseEffects(o.optJSONArray("effects")),
+                    goodKey = o.optString("goodKey")
                 )
             }.associateBy { it.name }
         }

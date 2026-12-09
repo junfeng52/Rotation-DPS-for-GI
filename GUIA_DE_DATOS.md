@@ -69,3 +69,14 @@ Para efectos, `stat` puede ser cualquier estadística (`Hp, HpPer, Atk, AtkPer, 
 1. **Character:** elige nivel, ascensión y niveles de talento; escoge el arma del catálogo y activa o desactiva efectos.
 2. **Rotation → "+ Desde talentos":** añade golpes con el multiplicador del talento al nivel elegido.
 3. **Artifacts:** valores de cada pieza y el conjunto al que pertenece.
+
+## Funciones inspiradas en Genshin Optimizer
+* **Inventario de artefactos** (menú → Inventory, o Artifacts → Inventario): guarda todos tus artefactos con conjunto, tipo, rareza, nivel, estadística principal (su valor sale de las tablas oficiales `artifact_main.json`) y hasta 4 subestadísticas. Filtros por tipo, búsqueda por conjunto y orden por nivel, valor crítico (2 × prob. crit. + daño crit.) o conjunto. "Equipar" lo pone en el personaje principal.
+* **Importar / exportar GOOD** (formato de Genshin Optimizer y de los escáneres): el archivo se lee desde el selector de archivos. Importa artefactos, y también nivel, constelación, talentos, arma y artefactos equipados de los personajes. Los nombres de conjuntos, armas y personajes se emparejan por su clave GOOD (`goodKey` en `characters.json`).
+* **Optimizador de builds** (menú → Optimizer → Builds): elige el conjunto de 4 piezas (o cualquiera), mínimos de recarga, prob. crítica y maestría, y la precisión. Devuelve las 5 mejores builds de tu inventario para la rotación actual y permite equiparlas.
+* **Subestadísticas ideales** (Optimizer → Subestadísticas): reparte N tiradas entre las subestadísticas para maximizar el DPS.
+* `app/src/main/assets/data/artifact_main.json` y `artifact_sub.json` proceden del datamine de Genshin Optimizer.
+
+### Límites del optimizador
+No es exacto como el de Genshin Optimizer. Para cada hueco evalúa solo las mejores piezas por puntuación individual (6, 9 o 14 según la precisión), por lo que puede pasar por alto una pieza mediocre que encaje muy bien en un conjunto. Los conjuntos de 2+2 solo aparecen si salen entre las mejores piezas de la búsqueda libre.
+El DPS que optimiza es el de la fórmula de la app (sin reacciones transformativas ni efectos de equipo específicos de cada personaje).

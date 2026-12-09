@@ -27,4 +27,10 @@ sealed class Screen {
 
     @Serializable
     data object RotationScreen : Screen()
+
+    @Serializable
+    data object InventoryScreen : Screen()
+
+    @Serializable
+    data object OptimizerScreen : Screen()
 }

@@ -75,6 +75,8 @@ class MainActivity : ComponentActivity() {
                             DrawerItem("Rotation") { globalConfig.navController.navigate(Screen.RotationScreen) }
                             DrawerItem("Artifacts") { globalConfig.navController.navigate(Screen.ArtifactsScreen) }
                             DrawerItem("Stats") { globalConfig.navController.navigate(Screen.StatsScreen) }
+                            DrawerItem("Inventory") { globalConfig.navController.navigate(Screen.InventoryScreen) }
+                            DrawerItem("Optimizer") { globalConfig.navController.navigate(Screen.OptimizerScreen) }
                         }
                     }
                 ) {

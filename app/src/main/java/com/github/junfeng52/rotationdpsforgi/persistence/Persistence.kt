@@ -11,6 +11,9 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.enumerator.StatType
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Artifact
+import com.github.junfeng52.rotationdpsforgi.model.ArtifactItem
+import com.github.junfeng52.rotationdpsforgi.model.Inventory
+import com.github.junfeng52.rotationdpsforgi.model.SubStat
 import com.github.junfeng52.rotationdpsforgi.model.HitKind
 import com.github.junfeng52.rotationdpsforgi.model.HitSnapshot
 import com.github.junfeng52.rotationdpsforgi.model.SavedRotation
@@ -59,6 +62,8 @@ object Persistence {
         root.put("team", JSONArray(globalConfig.currentTeam.map { it?.name ?: "" }))
         root.put("enemyLevel", EnemyConfig.level.toDouble())
         root.put("enemyRes", EnemyConfig.res.toDouble())
+        root.put("nextId", Inventory.nextId)
+        root.put("inventory", JSONArray(Inventory.items.map { itemJson(it) }))
         val chars = JSONObject()
         globalConfig.listCharacters.filterNot { it.isPristine() }.forEach { chars.put(it.name, encodeChar(it)) }
         root.put("characters", chars)
@@ -101,6 +106,23 @@ object Persistence {
         .put("scaling", h.scaling.name).put("element", h.element.name).put("reaction", h.reaction.name)
         .put("count", h.count.toDouble()).put("flat", h.flat.toDouble()).put("kind", h.kind.name).put("ref", h.ref ?: "")
 
+    private fun itemJson(a: ArtifactItem) = JSONObject().put("id", a.id).put("set", a.set).put("slot", a.slot.name)
+        .put("rarity", a.rarity).put("level", a.level).put("main", a.main.name)
+        .put("subs", JSONArray(a.subs.map { JSONObject().put("s", it.stat.name).put("v", it.value.toDouble()) }))
+        .put("loc", a.location).put("lock", a.lock)
+
+    private fun itemFrom(o: JSONObject): ArtifactItem? {
+        val slot = enumOrNull<ArtifactType>(o.optString("slot")) ?: return null
+        val main = enumOrNull<StatType>(o.optString("main")) ?: return null
+        val sa = o.optJSONArray("subs")
+        val subs = if (sa == null) emptyList() else (0 until sa.length()).mapNotNull {
+            val s = sa.getJSONObject(it)
+            enumOrNull<StatType>(s.optString("s"))?.let { st -> SubStat(st, s.optDouble("v", 0.0).toFloat()) }
+        }
+        return ArtifactItem(o.optInt("id"), o.optString("set"), slot, o.optInt("rarity", 5), o.optInt("level", 0),
+            main, subs, o.optString("loc"), o.optBoolean("lock", false))
+    }
+
     // ---------- decode ----------
 
     private fun snapshotFrom(h: JSONObject, c: Character) = HitSnapshot(
@@ -124,6 +146,11 @@ object Persistence {
     private fun decode(root: JSONObject) {
         EnemyConfig.level = root.optDouble("enemyLevel", 90.0).toFloat()
         EnemyConfig.res = root.optDouble("enemyRes", 10.0).toFloat()
+        Inventory.items.clear()
+        root.optJSONArray("inventory")?.let { arr ->
+            for (i in 0 until arr.length()) itemFrom(arr.getJSONObject(i))?.let { Inventory.items.add(it) }
+        }
+        Inventory.nextId = root.optInt("nextId", (Inventory.items.maxOfOrNull { it.id } ?: 0) + 1)
         val chars = root.optJSONObject("characters")
         chars?.keys()?.forEach { name -> globalConfig.getCharacterByName(name)?.let { decodeChar(it, chars.getJSONObject(name)) } }
         globalConfig.getCharacterByName(root.optString("current"))?.let { globalConfig.currentCharacter = it }

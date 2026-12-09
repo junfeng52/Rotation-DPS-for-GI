@@ -187,7 +187,8 @@ for entry in app:
             if s["stat"] in ups: ups[s["stat"]].append(r(s["value"], 4))
             elif s["stat"] in STAT:
                 asc_stat = STAT[s["stat"]][0]; asc_vals.append(r(s["value"] * STAT[s["stat"]][1], 3))
-    chars.append({"name": n, "rarity": d["star"], "baseHp": r(d["baseStats"]["hpBase"], 5), "baseAtk": r(d["baseStats"]["attackBase"], 5),
+    good_key = "Traveler" if n in TRAVELER else re.sub(r"[^A-Za-z0-9]", "", key)
+    chars.append({"name": n, "goodKey": good_key, "rarity": d["star"], "baseHp": r(d["baseStats"]["hpBase"], 5), "baseAtk": r(d["baseStats"]["attackBase"], 5),
                   "baseDef": r(d["baseStats"]["defenseBase"], 5), "ascHp": ups["Base HP"], "ascAtk": ups["Base ATK"], "ascDef": ups["Base DEF"],
                   "ascStat": asc_stat, "ascValues": asc_vals, "talents": [] if n in TRAVELER else build_talents(d), "effects": []})
 dump("characters.json", chars)

@@ -39,7 +39,7 @@ private val gray = Color(0xFF9CA3AF)
 @Composable
 fun GeneralScreen(modifier: Modifier = Modifier) {
     val c = globalConfig.currentCharacter
-    val result = DamageCalculator.calculate(c)
+    val result = DamageCalculator.calculateTeam(c, globalConfig.teamMembers())
     val st = DamageCalculator.stats(c)
     val kinds = result.byKind.filter { it.value > 0f }.toList().sortedByDescending { it.second }
     val bonus = c.element.damageBonusStat()

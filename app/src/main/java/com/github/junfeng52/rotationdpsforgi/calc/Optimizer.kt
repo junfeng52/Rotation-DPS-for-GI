@@ -19,7 +19,7 @@ class OptBuild(val items: List<ArtifactItem>, val dps: Float)
 class OptOutput(val builds: List<OptBuild>, val currentDps: Float, val evaluated: Long)
 
 class SubstatPlan(val rolls: List<Pair<StatType, Int>>, val dps: Float, val baseDps: Float)
-
+/**
 object Optimizer {
 
     private class Cand(val item: ArtifactItem?, val vec: FloatArray, val setIdx: Int)
@@ -222,3 +222,4 @@ object Optimizer {
         return SubstatPlan(result, dps(rolls), baseDps)
     }
 }
+*/

@@ -115,12 +115,12 @@ object GoodIO {
                 .put("talent", JSONObject().put("auto", c.talentLevels[HitKind.Normal] ?: 1)
                     .put("skill", c.talentLevels[HitKind.Skill] ?: 1).put("burst", c.talentLevels[HitKind.Burst] ?: 1))
         }))
-        root.put("weapons", JSONArray(chars.mapNotNull { c ->
-            val wd = c.currentWeapon.catalogName?.let { GameData.weapon(it) } ?: return@mapNotNull null
-            JSONObject().put("key", wd.name.filter { it.isLetterOrDigit() }).put("level", c.currentWeapon.level)
-                .put("ascension", c.currentWeapon.ascension).put("refinement", c.currentWeapon.refinement)
-                .put("location", goodKey(c.name))
-        }))
+//        root.put("weapons", JSONArray(chars.mapNotNull { c ->
+//            val wd = c.currentWeapon.catalogName?.let { GameData.weapon[it] } ?: return@mapNotNull null
+//            JSONObject().put("key", wd.name.filter { it.isLetterOrDigit() }).put("level", c.currentWeapon.level)
+//                .put("ascension", c.currentWeapon.ascension).put("refinement", c.currentWeapon.refinement)
+//                .put("location", goodKey(c.name))
+//        }))
         return root.toString(1)
     }
 }

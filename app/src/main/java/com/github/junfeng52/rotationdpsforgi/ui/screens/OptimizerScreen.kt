@@ -22,7 +22,7 @@ import com.github.junfeng52.rotationdpsforgi.calc.DamageCalculator
 import com.github.junfeng52.rotationdpsforgi.calc.OptBuild
 import com.github.junfeng52.rotationdpsforgi.calc.OptConfig
 import com.github.junfeng52.rotationdpsforgi.calc.OptOutput
-import com.github.junfeng52.rotationdpsforgi.calc.Optimizer
+//import com.github.junfeng52.rotationdpsforgi.calc.Optimizer
 import com.github.junfeng52.rotationdpsforgi.calc.SubstatPlan
 import com.github.junfeng52.rotationdpsforgi.model.ArtifactItem
 import com.github.junfeng52.rotationdpsforgi.model.GameData
@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private val gray = Color(0xFF9CA3AF)
-
+/**
 @Composable
 fun OptimizerScreen() {
     var tab by remember { mutableIntStateOf(0) }
@@ -198,3 +198,4 @@ private object ArtifactTablesProxy {
     fun max(s: com.github.junfeng52.rotationdpsforgi.enumerator.StatType) = com.github.junfeng52.rotationdpsforgi.model.ArtifactTables.maxSub(s)
     fun avg(s: com.github.junfeng52.rotationdpsforgi.enumerator.StatType) = com.github.junfeng52.rotationdpsforgi.model.ArtifactTables.avgSub(s)
 }
+*/

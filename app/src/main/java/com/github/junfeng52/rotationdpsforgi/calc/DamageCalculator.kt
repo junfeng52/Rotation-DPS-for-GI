@@ -15,30 +15,20 @@ import com.github.junfeng52.rotationdpsforgi.ui.component.damageBonusStat
 val NSTAT = StatType.entries.size
 val NKIND = HitKind.entries.size
 private val statByName: Map<String, StatType> = StatType.entries.associateBy { it.name }
+private val flatStats = setOf("Hp", "Atk", "Def", "EM")
 
-/** Acumulador de bonificaciones (estadísticas, bonos de daño por tipo y efectos especiales). */
+/** Acumulador de bonificaciones (estadísticas, bonos de daño por tipo, efectos especiales y derivados). */
 class Totals {
     val stat = FloatArray(NSTAT)
     val kind = FloatArray(NKIND)
     var resShred = 0f
     var defRed = 0f
     var reaction = 0f
-
-    fun copyFrom(o: Totals) {
-        System.arraycopy(o.stat, 0, stat, 0, NSTAT)
-        System.arraycopy(o.kind, 0, kind, 0, NKIND)
-        resShred = o.resShred; defRed = o.defRed; reaction = o.reaction
-    }
-
-    fun addVector(v: FloatArray) { for (i in 0 until NSTAT) stat[i] += v[i] }
-
-    fun addAll(o: Totals) {
-        for (i in 0 until NSTAT) stat[i] += o.stat[i]
-        for (i in 0 until NKIND) kind[i] += o.kind[i]
-        resShred += o.resShred; defRed += o.defRed; reaction += o.reaction
-    }
+    /** Efectos que dependen de otra estadística final (p. ej. ATQ según PV o Recarga). */
+    val derived = ArrayList<Pair<Effect, Int>>()
 
     fun apply(e: Effect, refine: Int) {
+        if (e.from.isNotEmpty()) { derived.add(e to refine); return }
         val v = e.valueAt(refine)
         when (e.stat) {
             "DmgBonus" -> kind[e.appliesTo.ordinal] += v
@@ -74,7 +64,7 @@ class FinalStats(
 
 data class HitResult(
     val name: String, val damage: Float, val kind: HitKind = HitKind.Other,
-    val nonCrit: Float = damage, val crit: Float = damage
+    val nonCrit: Float = damage, val crit: Float = damage, val owner: String = ""
 )
 
 data class RotationResult(val hits: List<HitResult>, val total: Float, val seconds: Float) {
@@ -83,6 +73,10 @@ data class RotationResult(val hits: List<HitResult>, val total: Float, val secon
     /** Daño total agrupado por tipo de golpe. */
     val byKind: Map<HitKind, Float>
         get() = hits.groupBy { it.kind }.mapValues { (_, l) -> l.sumOf { it.damage.toDouble() }.toFloat() }
+
+    /** Daño total de cada personaje del equipo. */
+    val byOwner: Map<String, Float>
+        get() = hits.groupBy { it.owner }.mapValues { (_, l) -> l.sumOf { it.damage.toDouble() }.toFloat() }
 }
 
 /** Efecto aplicable al personaje (cumple constelación/ascensión). */
@@ -105,12 +99,12 @@ object DamageCalculator {
         return ActiveEffect(key, source, e, refine, e.defaultOn != (key in c.toggledEffects))
     }
 
-    /** Efectos del personaje y de su arma. */
+    /** Efectos del personaje y de su arma (pasivas). */
     fun charWeaponEffects(c: Character): List<ActiveEffect> {
         val list = mutableListOf<ActiveEffect>()
         GameData.character(c.name)?.effects?.forEach { e -> mk(c, c.name, "char", e, 1)?.let(list::add) }
         val w = c.currentWeapon
-        w.catalogName?.let { GameData.weapon(it) }?.effects?.forEach { e -> mk(c, w.name, "weapon:${w.name}", e, w.refinement)?.let(list::add) }
+        w.effects.forEach { e -> mk(c, w.name, "weapon:${w.key}", e, w.refinement)?.let(list::add) }
         return list
     }
 
@@ -133,22 +127,15 @@ object DamageCalculator {
         charWeaponEffects(c) + activeSetEffects(c, arts)
 
     // ---------------- acumulación ----------------
-    private fun weaponAtk(c: Character): Float {
-        val w = c.currentWeapon
-        val wd = w.catalogName?.let { GameData.weapon(it) }
-        return wd?.levelFor(w.level, w.ascension)?.atk ?: wd?.baseAtk ?: w.baseAtk
-    }
-
-    private fun weaponStat(c: Character): Pair<StatType?, Float> {
-        val w = c.currentWeapon
-        val wd = w.catalogName?.let { GameData.weapon(it) } ?: return w.secondaryType to w.secondaryValue
-        val v = wd.levelFor(w.level, w.ascension)?.secondary ?: wd.secondaryValue
-        return wd.secondaryStat to v
+    /** Estadísticas base del personaje al nivel y ascensión actuales (sin arma ni artefactos). */
+    fun charBase(c: Character): Triple<Float, Float, Float> {
+        val row = GameData.character(c.name)?.statsFor(c.level, c.ascension)
+        return Triple(row?.hp ?: c.baseHp, row?.atk ?: c.baseAtk, row?.def ?: c.baseDef)
     }
 
     fun baseCtx(c: Character): BaseCtx {
-        val row = GameData.character(c.name)?.statsFor(c.level, c.ascension)
-        return BaseCtx(row?.hp ?: c.baseHp, (row?.atk ?: c.baseAtk) + weaponAtk(c), row?.def ?: c.baseDef)
+        val (hp, atk, def) = charBase(c)
+        return BaseCtx(hp, atk + c.currentWeapon.baseAtk, def)
     }
 
     /** Bonificaciones sin artefactos ni conjuntos: ascensión, arma, efectos y buffs manuales. */
@@ -158,8 +145,8 @@ object DamageCalculator {
         val data = GameData.character(c.name)
         val ascStat = data?.ascStat
         if (data != null && ascStat != null) t.stat[ascStat.ordinal] += data.ascValues.getOrElse(c.ascension) { 0f }
-        val (ws, wv) = weaponStat(c)
-        if (ws != null) t.stat[ws.ordinal] += wv
+        val w = c.currentWeapon
+        w.subStat?.let { t.stat[it.ordinal] += w.subValue }
         t.stat[StatType.AtkPer.ordinal] += b.atkPct
         t.stat[StatType.Atk.ordinal] += b.atkFlat
         t.stat[StatType.CritRate.ordinal] += b.critRate
@@ -167,13 +154,6 @@ object DamageCalculator {
         t.kind[HitKind.All.ordinal] += b.dmgBonus
         t.resShred += b.resShred; t.defRed += b.defReduction; t.reaction += b.reactionBonus
         charWeaponEffects(c).filter { it.enabled }.forEach { t.apply(it.effect, it.refine) }
-        return t
-    }
-
-    /** Suma de los efectos activados de los conjuntos para el recuento de piezas dado. */
-    fun setTotals(c: Character, setName: String, pieces: Int): Totals {
-        val t = Totals()
-        setEffects(c, setName, pieces).filter { it.enabled }.forEach { t.apply(it.effect, it.refine) }
         return t
     }
 
@@ -185,7 +165,26 @@ object DamageCalculator {
     }
 
     fun finalize(b: BaseCtx, t: Totals): FinalStats {
-        val s = t.stat
+        var s = t.stat
+        var kinds = t.kind
+        if (t.derived.isNotEmpty()) {
+            s = s.copyOf(); kinds = kinds.copyOf()
+            val hp0 = b.baseHp * (1f + s[StatType.HpPer.ordinal] / 100f) + s[StatType.Hp.ordinal]
+            val def0 = b.baseDef * (1f + s[StatType.DefPer.ordinal] / 100f) + s[StatType.Def.ordinal]
+            val em0 = s[StatType.EM.ordinal]
+            val er0 = 100f + s[StatType.ER.ordinal]
+            for ((e, refine) in t.derived) {
+                val srcPct = e.from == "ER"
+                val src = when (e.from) { "Hp" -> hp0; "Def" -> def0; "EM" -> em0; "ER" -> er0; else -> continue }
+                val adj = src + e.fromOffset * (if (srcPct) 100f else 1f)
+                val tgtPct = e.stat !in flatStats
+                val factor = when { srcPct == tgtPct -> 1f; !srcPct -> 100f; else -> 0.01f }
+                var v = (e.valueAt(refine) * adj * factor).coerceAtLeast(0f)
+                if (e.cap.isNotEmpty()) v = minOf(v, e.cap.getOrElse(refine - 1) { e.cap.last() } * (if (tgtPct) 100f else 1f))
+                if (e.stat == "DmgBonus") kinds[e.appliesTo.ordinal] += v
+                else statByName[e.stat]?.let { s[it.ordinal] += v }
+            }
+        }
         return FinalStats(
             hp = b.baseHp * (1f + s[StatType.HpPer.ordinal] / 100f) + s[StatType.Hp.ordinal],
             atk = b.baseAtk * (1f + s[StatType.AtkPer.ordinal] / 100f) + s[StatType.Atk.ordinal],
@@ -193,7 +192,7 @@ object DamageCalculator {
             em = s[StatType.EM.ordinal], er = 100f + s[StatType.ER.ordinal],
             critRate = (5f + s[StatType.CritRate.ordinal]).coerceIn(0f, 100f),
             critDmg = 50f + s[StatType.CritDMG.ordinal],
-            statArr = s, kindArr = t.kind,
+            statArr = s, kindArr = kinds,
             resShred = t.resShred, defReduction = t.defRed, reactionBonus = t.reaction
         )
     }
@@ -214,14 +213,13 @@ object DamageCalculator {
         return th.mult(c.talentLevel(th.kind))
     }
 
-    fun evalCtx(c: Character) = EvalCtx(c.level.toFloat() + 100f, EnemyConfig.level + 100f, EnemyConfig.res, c.rotationSeconds)
+    fun evalCtx(c: Character, seconds: Float = c.rotationSeconds) =
+        EvalCtx(c.level.toFloat() + 100f, EnemyConfig.level + 100f, EnemyConfig.res, seconds)
 
     fun hitParams(c: Character, hit: RotationHit) = HitParams(
         hit.name, hit.kind, hit.scaling, multiplier(c, hit), hit.flat, hit.count,
         hit.element.damageBonusStat(), hit.reaction.multiplier
     )
-
-    fun hitParams(c: Character): List<HitParams> = c.rotation.map { hitParams(c, it) }
 
     /** Daño medio (con crítico esperado) de un golpe. */
     fun damage(ctx: EvalCtx, st: FinalStats, p: HitParams): Float {
@@ -248,15 +246,25 @@ object DamageCalculator {
 
     fun hitDamage(c: Character, st: FinalStats, hit: RotationHit): Float = damage(evalCtx(c), st, hitParams(c, hit))
 
-    fun calculate(c: Character, arts: Artifacts = c.artifacts): RotationResult {
-        val st = stats(c, arts)
-        val ctx = evalCtx(c)
-        val avgFactor = 1f + st.critRate / 100f * st.critDmg / 100f
-        val hits = c.rotation.map {
-            val avg = damage(ctx, st, hitParams(c, it))
-            val non = avg / avgFactor
-            HitResult(it.name, avg, it.kind, non, non * (1f + st.critDmg / 100f))
+    /**
+     * Calcula la rotación de [main] con golpes de cualquier miembro del [team]: cada golpe usa
+     * las estadísticas, el arma y los talentos de quien lo realiza. Un golpe cuyo dueño ya no está
+     * en el equipo no hace daño.
+     */
+    fun calculateTeam(main: Character, team: List<Character>): RotationResult {
+        val cache = HashMap<String, Pair<FinalStats, EvalCtx>>()
+        val hits = main.rotation.map { hit ->
+            val ownerName = hit.owner.ifEmpty { main.name }
+            val owner = team.firstOrNull { it.name == ownerName }
+            if (owner == null) {
+                HitResult(hit.name, 0f, hit.kind, 0f, 0f, ownerName)
+            } else {
+                val (st, ctx) = cache.getOrPut(owner.name) { stats(owner) to evalCtx(owner, main.rotationSeconds) }
+                val avg = damage(ctx, st, hitParams(owner, hit))
+                val non = avg / (1f + st.critRate / 100f * st.critDmg / 100f)
+                HitResult(hit.name, avg, hit.kind, non, non * (1f + st.critDmg / 100f), owner.name)
+            }
         }
-        return RotationResult(hits, hits.sumOf { it.damage.toDouble() }.toFloat(), c.rotationSeconds)
+        return RotationResult(hits, hits.sumOf { it.damage.toDouble() }.toFloat(), main.rotationSeconds)
     }
 }

@@ -22,14 +22,15 @@ import com.github.junfeng52.rotationdpsforgi.calc.DamageCalculator
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.ui.component.*
 
-/** Resultado del equipo: DPS de cada miembro con su propia rotación. */
+/** Resultado del equipo: la rotación completa, con el daño que aporta cada miembro. */
 @Composable
 fun TeamStatsScreen() {
     val ctx = LocalContext.current
-    val team = (0..3).mapNotNull { globalConfig.getCharacterTeam(it) }.distinct()
-    val results = team.map { it to DamageCalculator.calculate(it) }
-    val teamDps = results.sumOf { it.second.dps.toDouble() }.toFloat()
+    val main = globalConfig.currentCharacter
+    val team = globalConfig.teamMembers()
+    val result = DamageCalculator.calculateTeam(main, team)
     val gray = Color(0xFF9CA3AF)
+    val seconds = result.seconds
 
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState()).padding(12.dp),
@@ -37,23 +38,28 @@ fun TeamStatsScreen() {
     ) {
         MenuCard("Team DPS") {
             Row(verticalAlignment = Alignment.Bottom) {
-                Text(formatDps(teamDps), fontSize = 34.sp, fontWeight = FontWeight.Bold)
-                Text("  DPS combinado", fontSize = 12.sp, color = gray, modifier = Modifier.padding(bottom = 6.dp))
+                Text(formatDps(result.dps), fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                Text("  DPS · ${fmtNum(seconds)} s · total ${formatDamage(result.total)}", fontSize = 12.sp, color = gray, modifier = Modifier.padding(bottom = 6.dp))
             }
-            results.forEach { (c, r) ->
-                DamageBar(c.name, formatDps(r.dps), if (teamDps > 0f) (r.dps / teamDps).coerceIn(0f, 1f) else 0f)
+            if (main.rotation.isEmpty()) Text("Define la rotación en la pestaña Rotation.", fontSize = 12.sp, color = gray)
+            team.forEach { m ->
+                val dmg = result.hits.filter { it.owner == m.name }.sumOf { it.damage.toDouble() }.toFloat()
+                DamageBar(m.name, formatDps(if (seconds > 0f) dmg / seconds else 0f), if (result.total > 0f) (dmg / result.total).coerceIn(0f, 1f) else 0f)
             }
         }
 
-        results.forEach { (c, r) ->
-            MenuCard(c.name) {
-                Text("${formatDps(r.dps)} DPS · ${fmtNum(r.seconds)} s · total ${formatDamage(r.total)}", fontWeight = FontWeight.Bold)
-                val kinds = r.byKind.filter { it.value > 0f }.toList().sortedByDescending { it.second }
-                if (kinds.isEmpty()) Text("Sin rotación definida.", fontSize = 12.sp, color = gray)
+        team.forEach { m ->
+            val hits = result.hits.filter { it.owner == m.name }
+            val total = hits.sumOf { it.damage.toDouble() }.toFloat()
+            MenuCard(m.name) {
+                Text("${formatDps(if (seconds > 0f) total / seconds else 0f)} DPS · ${hits.size} golpes · total ${formatDamage(total)}", fontWeight = FontWeight.Bold)
+                val kinds = hits.groupBy { it.kind }.mapValues { (_, l) -> l.sumOf { it.damage.toDouble() }.toFloat() }
+                    .filter { it.value > 0f }.toList().sortedByDescending { it.second }
+                if (kinds.isEmpty()) Text("No participa en la rotación.", fontSize = 12.sp, color = gray)
                 kinds.forEach { (k, d) ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         KindBadge(k, 26.dp)
-                        DamageBar(k.shortName(), formatDamage(d), if (r.total > 0f) (d / r.total).coerceIn(0f, 1f) else 0f, Modifier.weight(1f), k.color())
+                        DamageBar(k.shortName(), formatDamage(d), if (total > 0f) (d / total).coerceIn(0f, 1f) else 0f, Modifier.weight(1f), k.color())
                     }
                 }
             }
@@ -63,13 +69,13 @@ fun TeamStatsScreen() {
             modifier = Modifier.fillMaxWidth(),
             onClick = {
                 val text = buildString {
-                    appendLine("Team DPS: ${formatDps(teamDps)}")
-                    results.forEach { (c, r) -> appendLine("• ${c.name}: ${formatDps(r.dps)} DPS (${fmtNum(r.seconds)} s)") }
+                    appendLine("Team DPS: ${formatDps(result.dps)} (${fmtNum(seconds)} s)")
+                    team.forEach { m ->
+                        val dmg = result.hits.filter { it.owner == m.name }.sumOf { it.damage.toDouble() }.toFloat()
+                        appendLine("• ${m.name}: ${formatDps(if (seconds > 0f) dmg / seconds else 0f)} DPS")
+                    }
                 }
-                val send = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, text)
-                }
+                val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }
                 ctx.startActivity(Intent.createChooser(send, "Compartir resultado"))
             }
         ) { Text("Compartir resultado") }

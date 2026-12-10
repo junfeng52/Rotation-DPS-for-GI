@@ -29,7 +29,10 @@ curves = {str(s): {"hp": [r(v, 5) for v in cc[f"Regular HP/DEF {s}*"]],
                    "atk": [r(v, 5) for v in cc[f"Regular ATK {s}*"]],
                    "def": [r(v, 5) for v in cc[f"Regular HP/DEF {s}*"]]} for s in (4, 5)}
 dump("level_curves.json", curves)
-dump("weapon_curves.json", {k: [r(v, 5) for v in vs] for k, vs in load("weapon_curves.json").items()})
+# las curvas de armas ya no van en la app (están en model/weapons/WeaponCurves.kt); se guardan para tools/gen_weapons.py
+os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"), exist_ok=True)
+json.dump({k: [r(v, 5) for v in vs] for k, vs in load("weapon_curves.json").items()},
+          open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "weapon_curves.json"), "w"), separators=(",", ":"))
 
 # ---------------- talentos ----------------
 STATWORD = r"(?:ATK|DEF|Max HP|HP|Elemental Mastery|EM)"
@@ -206,7 +209,7 @@ for t in ("Sword", "Claymore", "Catalyst", "Bow", "Polearm"):
         ref = x.get("refinements")
         w["effects"] = parse_effects(ref["desc"], ref["name"], five=True) if ref else []
         wparsed += bool(w["effects"]); weapons.append(w)
-dump("weapons.json", weapons)
+# (las armas ahora son clases Kotlin: ver tools/gen_weapons.py)
 
 # ---------------- conjuntos de artefactos ----------------
 sets = []

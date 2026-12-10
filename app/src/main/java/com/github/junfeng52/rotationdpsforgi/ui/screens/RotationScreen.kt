@@ -2,6 +2,7 @@ package com.github.junfeng52.rotationdpsforgi.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +43,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -69,8 +71,11 @@ private val gray = Color(0xFF9CA3AF)
 
 @Composable
 fun RotationScreen() {
-    val c = globalConfig.currentCharacter
-    val result = DamageCalculator.calculate(c)
+    val main = globalConfig.currentCharacter
+    val team = globalConfig.teamMembers()
+    val result = DamageCalculator.calculateTeam(main, team)
+    var actorName by remember { mutableStateOf(main.name) }
+    val actor = team.firstOrNull { it.name == actorName } ?: main
     var picker by remember { mutableStateOf<HitKind?>(null) }
     var expanded by remember { mutableStateOf<RotationHit?>(null) }
 
@@ -78,54 +83,67 @@ fun RotationScreen() {
         modifier = Modifier.verticalScroll(rememberScrollState()).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        SummaryCard(c, result)
+        SummaryCard(main, team, result)
 
         MenuCard("Añadir a la rotación") {
-            Text("Elige qué ataque de ${c.name} usar:", fontSize = 12.sp, color = gray)
+            Text("¿Quién ataca?", fontSize = 12.sp, color = gray)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                team.forEach { m ->
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.clickable { actorName = m.name }.alpha(if (m.name == actor.name) 1f else 0.45f)
+                    ) {
+                        CharacterIcon(m, Modifier.size(52.dp))
+                        Text(m.name, fontSize = 10.sp, maxLines = 1, fontWeight = if (m.name == actor.name) FontWeight.Bold else FontWeight.Normal)
+                    }
+                }
+            }
+            Text("Ataque de ${actor.name}:", fontSize = 12.sp, color = gray)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(HitKind.Normal, HitKind.Charged, HitKind.Plunge, HitKind.Skill, HitKind.Burst, HitKind.Other).forEach { kind ->
                     PaletteButton(kind, Modifier.weight(1f)) {
                         if (kind == HitKind.Other) {
-                            val h = RotationHit(name = "Pasiva", element = c.element, kind = HitKind.Other)
-                            c.rotation.add(h)
+                            val h = RotationHit(name = "Pasiva", element = actor.element, kind = HitKind.Other, owner = actor.name)
+                            main.rotation.add(h)
                             expanded = h
                         } else picker = kind
                     }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
-                    onClick = { c.rotation.clear(); c.rotation.addAll(RotationBuilder.quick(c)) },
-                    modifier = Modifier.weight(1f)
-                ) { Text("Plantilla E → Q → N", maxLines = 1, fontSize = 12.sp) }
-                OutlinedButton(onClick = { c.rotation.add(RotationHit(element = c.element)) }, modifier = Modifier.weight(1f)) {
-                    Text("Golpe manual", maxLines = 1, fontSize = 12.sp)
+                OutlinedButton(onClick = { main.rotation.addAll(RotationBuilder.quick(actor)) }, modifier = Modifier.weight(1f)) {
+                    Text("+ Plantilla E → Q → N", maxLines = 1, fontSize = 12.sp)
                 }
+                OutlinedButton(
+                    onClick = { main.rotation.add(RotationHit(element = actor.element, owner = actor.name)) },
+                    modifier = Modifier.weight(1f)
+                ) { Text("+ Golpe manual", maxLines = 1, fontSize = 12.sp) }
             }
         }
 
-        MenuCard("Secuencia (${c.rotation.size})") {
-            if (c.rotation.isEmpty()) {
-                Text("La rotación está vacía. Usa los botones de arriba para añadir ataques.", fontSize = 12.sp, color = gray)
+        MenuCard("Secuencia (${main.rotation.size})") {
+            if (main.rotation.isEmpty()) {
+                Text("La rotación está vacía. Elige quién ataca y pulsa un tipo de ataque.", fontSize = 12.sp, color = gray)
             }
-            c.rotation.toList().forEachIndexed { index, hit ->
+            main.rotation.toList().forEachIndexed { index, hit ->
                 key(hit) {
-                    StepRow(c, hit, result.hits.getOrNull(index), result.total, expanded == hit) {
+                    val owner = team.firstOrNull { it.name == hit.owner.ifEmpty { main.name } }
+                    StepRow(main, owner, hit, result.hits.getOrNull(index), result.total, expanded == hit) {
                         expanded = if (expanded == hit) null else hit
                     }
                 }
             }
-            if (c.rotation.isNotEmpty()) {
-                TextButton(onClick = { c.rotation.clear() }) {
+            if (main.rotation.isNotEmpty()) {
+                TextButton(onClick = { main.rotation.clear() }) {
                     Text("Vaciar rotación", color = MaterialTheme.colorScheme.error)
                 }
             }
         }
 
-        SavedRotationsCard(c)
+        SavedRotationsCard(main)
 
-        MenuCard("Buffs manuales del equipo") {
-            val b = c.buffs
+        MenuCard("Buffs manuales · ${actor.name}") {
+            val b = actor.buffs
             PairRow("ATQ %", b.atkPct, { b.atkPct = it }, "ATQ plano", b.atkFlat, { b.atkFlat = it })
             PairRow("Bono daño %", b.dmgBonus, { b.dmgBonus = it }, "Bono reacción %", b.reactionBonus, { b.reactionBonus = it })
             PairRow("Prob. crit. %", b.critRate, { b.critRate = it }, "Daño crit. %", b.critDmg, { b.critDmg = it })
@@ -137,15 +155,13 @@ fun RotationScreen() {
         }
     }
 
-    picker?.let { kind ->
-        HitPickerDialog(c, kind, onDismiss = { picker = null })
-    }
+    picker?.let { kind -> HitPickerDialog(main, actor, kind, onDismiss = { picker = null }) }
 }
 
 // ---------------- resumen ----------------
 @Composable
-private fun SummaryCard(c: Character, result: RotationResult) {
-    MenuCard("Rotation · ${c.name}") {
+private fun SummaryCard(main: Character, team: List<Character>, result: RotationResult) {
+    MenuCard("Rotation · equipo de ${main.name}") {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(formatDps(result.dps), fontSize = 34.sp, fontWeight = FontWeight.Bold)
             Text("  DPS · total ${formatDamage(result.total)}", fontSize = 12.sp, color = gray, modifier = Modifier.padding(bottom = 6.dp))
@@ -155,13 +171,20 @@ private fun SummaryCard(c: Character, result: RotationResult) {
             Row(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp))) {
                 kinds.forEach { (k, v) -> Box(Modifier.weight(v).fillMaxHeight().background(k.color())) }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 kinds.forEach { (k, v) ->
                     Text("${k.glyph()} ${(v / result.total * 100).toInt()}%", fontSize = 12.sp, color = k.color(), fontWeight = FontWeight.Bold)
                 }
             }
+            val owners = result.byOwner.filter { it.value > 0f && team.any { m -> m.name == it.key } }
+            if (owners.size > 1) {
+                Text(
+                    owners.entries.sortedByDescending { it.value }.joinToString(" · ") { "${it.key} ${(it.value / result.total * 100).toInt()}%" },
+                    fontSize = 12.sp, color = gray
+                )
+            }
         }
-        NumberField("Duración (s)", c.rotationSeconds, Modifier.fillMaxWidth()) { c.rotationSeconds = it.coerceAtLeast(0.1f) }
+        NumberField("Duración (s)", main.rotationSeconds, Modifier.fillMaxWidth()) { main.rotationSeconds = it.coerceAtLeast(0.1f) }
     }
 }
 
@@ -184,23 +207,23 @@ private fun PaletteButton(kind: HitKind, modifier: Modifier, onClick: () -> Unit
 
 // ---------------- selector de ataques ----------------
 @Composable
-private fun HitPickerDialog(c: Character, kind: HitKind, onDismiss: () -> Unit) {
-    val options = RotationBuilder.options(c, kind)
-    val level = c.talentLevel(kind)
+private fun HitPickerDialog(main: Character, actor: Character, kind: HitKind, onDismiss: () -> Unit) {
+    val options = RotationBuilder.options(actor, kind)
+    val level = actor.talentLevel(kind)
     var added by remember { mutableIntStateOf(0) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (added > 0) "${kind.title()} · $added añadidos" else kind.title()) },
+        title = { Text((if (added > 0) "${actor.name} · ${kind.title()} · $added añadidos" else "${actor.name} · ${kind.title()}")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (options.isEmpty()) {
-                    Text("No hay datos de talentos para ${c.name}. Usa «Golpe manual».", fontSize = 13.sp, color = gray)
+                    Text("No hay datos de talentos para ${actor.name}. Usa «Golpe manual».", fontSize = 13.sp, color = gray)
                 } else {
                     Text("Nivel de talento $level", fontSize = 12.sp, color = gray)
                 }
                 options.forEach { (talent, h) ->
                     Surface(
-                        onClick = { c.rotation.add(RotationBuilder.toHit(c, talent, h)); added++ },
+                        onClick = { main.rotation.add(RotationBuilder.toHit(actor, talent, h)); added++ },
                         shape = RoundedCornerShape(12.dp), color = kind.color().copy(alpha = 0.14f)
                     ) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -218,7 +241,7 @@ private fun HitPickerDialog(c: Character, kind: HitKind, onDismiss: () -> Unit) 
         dismissButton = if (options.isNotEmpty()) {
             {
                 TextButton(onClick = {
-                    options.forEach { (t, h) -> c.rotation.add(RotationBuilder.toHit(c, t, h)) }
+                    options.forEach { (t, h) -> main.rotation.add(RotationBuilder.toHit(actor, t, h)) }
                     onDismiss()
                 }) { Text("Añadir todos") }
             }
@@ -228,8 +251,8 @@ private fun HitPickerDialog(c: Character, kind: HitKind, onDismiss: () -> Unit) 
 
 // ---------------- fila de la secuencia ----------------
 @Composable
-private fun StepRow(c: Character, hit: RotationHit, res: HitResult?, total: Float, expanded: Boolean, onToggle: () -> Unit) {
-    val index = c.rotation.indexOf(hit)
+private fun StepRow(main: Character, owner: Character?, hit: RotationHit, res: HitResult?, total: Float, expanded: Boolean, onToggle: () -> Unit) {
+    val index = main.rotation.indexOf(hit)
     Surface(shape = RoundedCornerShape(14.dp), color = hit.kind.color().copy(alpha = 0.10f)) {
         Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(
@@ -239,7 +262,11 @@ private fun StepRow(c: Character, hit: RotationHit, res: HitResult?, total: Floa
                 KindBadge(hit.kind, 34.dp)
                 Column(Modifier.weight(1f)) {
                     Text("${index + 1}. ${hit.name.ifBlank { "Golpe" }}", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (res != null) {
+                    Text(
+                        owner?.name ?: "${hit.owner} (fuera del equipo, sin daño)",
+                        fontSize = 11.sp, color = if (owner == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary
+                    )
+                    if (res != null && owner != null) {
                         Text("Prom. ${formatDamage(res.damage)} · Crít. ${formatDamage(res.crit)} · Sin crít. ${formatDamage(res.nonCrit)}", fontSize = 11.sp, color = gray)
                     }
                 }
@@ -249,10 +276,10 @@ private fun StepRow(c: Character, hit: RotationHit, res: HitResult?, total: Floa
                 Text("×${fmtNum(hit.count)}", fontWeight = FontWeight.Bold)
                 IconButton(onClick = { hit.count += 1f }, modifier = Modifier.size(40.dp)) { Icon(Icons.Default.Add, "Más") }
                 Spacer(Modifier.weight(1f))
-                IconButton(onClick = { move(c, hit, -1) }, enabled = index > 0, modifier = Modifier.size(40.dp)) { Icon(Icons.Default.KeyboardArrowUp, "Subir") }
-                IconButton(onClick = { move(c, hit, 1) }, enabled = index < c.rotation.size - 1, modifier = Modifier.size(40.dp)) { Icon(Icons.Default.KeyboardArrowDown, "Bajar") }
+                IconButton(onClick = { move(main, hit, -1) }, enabled = index > 0, modifier = Modifier.size(40.dp)) { Icon(Icons.Default.KeyboardArrowUp, "Subir") }
+                IconButton(onClick = { move(main, hit, 1) }, enabled = index < main.rotation.size - 1, modifier = Modifier.size(40.dp)) { Icon(Icons.Default.KeyboardArrowDown, "Bajar") }
                 IconButton(onClick = onToggle, modifier = Modifier.size(40.dp)) { Icon(Icons.Default.Edit, "Editar") }
-                IconButton(onClick = { c.rotation.remove(hit) }, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = { main.rotation.remove(hit) }, modifier = Modifier.size(40.dp)) {
                     Icon(Icons.Default.Delete, "Eliminar", tint = MaterialTheme.colorScheme.error)
                 }
             }
@@ -263,30 +290,30 @@ private fun StepRow(c: Character, hit: RotationHit, res: HitResult?, total: Floa
                     color = hit.kind.color(), trackColor = hit.kind.color().copy(alpha = 0.2f)
                 )
             }
-            if (expanded) HitEditor(c, hit)
+            if (expanded) HitEditor(owner ?: main, hit)
         }
     }
 }
 
-private fun move(c: Character, hit: RotationHit, delta: Int) {
-    val i = c.rotation.indexOf(hit)
+private fun move(main: Character, hit: RotationHit, delta: Int) {
+    val i = main.rotation.indexOf(hit)
     val j = i + delta
-    if (i < 0 || j !in c.rotation.indices) return
-    c.rotation.removeAt(i)
-    c.rotation.add(j, hit)
+    if (i < 0 || j !in main.rotation.indices) return
+    main.rotation.removeAt(i)
+    main.rotation.add(j, hit)
 }
 
 // ---------------- editor avanzado de un golpe ----------------
 @Composable
-private fun HitEditor(c: Character, hit: RotationHit) {
-    val linked = hit.ref?.let { DamageCalculator.findTalentHit(c, it) }
+private fun HitEditor(owner: Character, hit: RotationHit) {
+    val linked = hit.ref?.let { DamageCalculator.findTalentHit(owner, it) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             value = hit.name, onValueChange = { hit.name = it },
             label = { Text("Nombre") }, singleLine = true, modifier = Modifier.fillMaxWidth()
         )
         if (linked != null) {
-            val level = c.talentLevel(linked.kind)
+            val level = owner.talentLevel(linked.kind)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text("Multiplicador: ${fmtNum(linked.mult(level))} % (talento Nv. $level)", modifier = Modifier.weight(1f), fontSize = 13.sp)
                 TextButton(onClick = { hit.multiplier = linked.mult(level); hit.ref = null }) { Text("Desvincular") }
@@ -308,7 +335,7 @@ private fun HitEditor(c: Character, hit: RotationHit) {
 
 // ---------------- rotaciones guardadas ----------------
 @Composable
-private fun SavedRotationsCard(c: Character) {
+private fun SavedRotationsCard(main: Character) {
     var name by remember { mutableStateOf("") }
     MenuCard("Rotaciones guardadas") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -317,29 +344,29 @@ private fun SavedRotationsCard(c: Character) {
                 singleLine = true, modifier = Modifier.weight(1f)
             )
             Button(
-                enabled = name.isNotBlank() && c.rotation.isNotEmpty(),
+                enabled = name.isNotBlank() && main.rotation.isNotEmpty(),
                 onClick = {
-                    c.savedRotations.removeAll { it.name == name.trim() }
-                    c.savedRotations.add(SavedRotation(name.trim(), c.rotationSeconds, c.rotation.map { it.snapshot() }))
+                    main.savedRotations.removeAll { it.name == name.trim() }
+                    main.savedRotations.add(SavedRotation(name.trim(), main.rotationSeconds, main.rotation.map { it.snapshot() }))
                     name = ""
                 }
             ) { Text("Guardar") }
         }
-        if (c.savedRotations.isEmpty()) {
+        if (main.savedRotations.isEmpty()) {
             Text("Guarda la rotación actual para cargarla más tarde.", fontSize = 12.sp, color = gray)
         }
-        c.savedRotations.toList().forEach { saved ->
+        main.savedRotations.toList().forEach { saved ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(saved.name, fontWeight = FontWeight.Bold)
                     Text("${saved.hits.size} golpes · ${fmtNum(saved.seconds)} s", fontSize = 11.sp, color = gray)
                 }
                 TextButton(onClick = {
-                    c.rotation.clear()
-                    c.rotation.addAll(saved.hits.map { it.toHit() })
-                    c.rotationSeconds = saved.seconds
+                    main.rotation.clear()
+                    main.rotation.addAll(saved.hits.map { it.toHit() })
+                    main.rotationSeconds = saved.seconds
                 }) { Text("Cargar") }
-                IconButton(onClick = { c.savedRotations.remove(saved) }) {
+                IconButton(onClick = { main.savedRotations.remove(saved) }) {
                     Icon(Icons.Default.Close, "Borrar", tint = MaterialTheme.colorScheme.error)
                 }
             }

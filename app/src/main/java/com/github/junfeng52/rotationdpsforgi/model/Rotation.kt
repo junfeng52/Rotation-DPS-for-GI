@@ -37,7 +37,8 @@ class RotationHit(
     count: Float = 1f,
     flat: Float = 0f,
     kind: HitKind = HitKind.Other,
-    ref: String? = null
+    ref: String? = null,
+    owner: String = ""
 ) {
     var name by mutableStateOf(name)
     var multiplier by mutableFloatStateOf(multiplier)
@@ -50,6 +51,9 @@ class RotationHit(
 
     /** "Talento||Golpe": si no es null, el multiplicador sale de los datos del talento. */
     var ref by mutableStateOf(ref)
+
+    /** Personaje que realiza el golpe (vacío = el principal). */
+    var owner by mutableStateOf(owner)
 }
 
 /** Mejoras que el equipo aporta a un personaje (todo en % salvo [atkFlat]). */
@@ -70,13 +74,14 @@ class Buffs {
 /** Copia inmutable de un golpe, para guardar rotaciones. */
 data class HitSnapshot(
     val name: String, val multiplier: Float, val scaling: ScalingStat, val element: ElementType,
-    val reaction: Reaction, val count: Float, val flat: Float, val kind: HitKind, val ref: String?
+    val reaction: Reaction, val count: Float, val flat: Float, val kind: HitKind, val ref: String?,
+    val owner: String = ""
 )
 
 data class SavedRotation(val name: String, val seconds: Float, val hits: List<HitSnapshot>)
 
-fun RotationHit.snapshot() = HitSnapshot(name, multiplier, scaling, element, reaction, count, flat, kind, ref)
-fun HitSnapshot.toHit() = RotationHit(name, multiplier, scaling, element, reaction, count, flat, kind, ref)
+fun RotationHit.snapshot() = HitSnapshot(name, multiplier, scaling, element, reaction, count, flat, kind, ref, owner)
+fun HitSnapshot.toHit() = RotationHit(name, multiplier, scaling, element, reaction, count, flat, kind, ref, owner)
 
 object EnemyConfig {
     var level by mutableFloatStateOf(90f)

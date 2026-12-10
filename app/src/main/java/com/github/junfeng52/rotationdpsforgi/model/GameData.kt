@@ -8,7 +8,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 class LevelStats(val level: Int, val asc: Int, val hp: Float, val atk: Float, val def: Float)
-class WeaponLevel(val level: Int, val asc: Int, val atk: Float, val secondary: Float)
 
 class TalentHit(
     val name: String, val scaling: ScalingStat, val element: ElementType?, val kind: HitKind,
@@ -24,7 +23,9 @@ class Talent(val name: String, val hits: List<TalentHit>)
 class Effect(
     val name: String, val stat: String, val values: List<Float>,
     val appliesTo: HitKind = HitKind.All, val minConst: Int = 0, val minAsc: Int = 0,
-    val defaultOn: Boolean = true
+    val defaultOn: Boolean = true,
+    /** Efecto derivado: suma [values] × (estadística [from] + [fromOffset]), con tope [cap]. */
+    val from: String = "", val fromOffset: Float = 0f, val cap: List<Float> = emptyList()
 ) {
     fun valueAt(refine: Int): Float = values.getOrElse(refine - 1) { values.lastOrNull() ?: 0f }
 }
@@ -58,24 +59,6 @@ class CharacterData(
     }
 }
 
-class WeaponData(
-    val name: String, val type: WeaponType?, val baseAtk: Float, val secondaryStat: StatType?,
-    val secondaryValue: Float, val levels: List<WeaponLevel>, val effects: List<Effect>,
-    val rarity: Int = 0, val atkInit: Float = 0f, val atkCurve: String = "",
-    val ascAtk: List<Float> = emptyList(), val statInit: Float = 0f, val statCurve: String = ""
-) {
-    val maxAsc: Int get() = (ascAtk.size - 1).coerceAtLeast(0)
-    val maxLevel: Int get() = listOf(20, 40, 50, 60, 70, 80, 90).getOrElse(maxAsc) { 90 }
-
-    /** Fila explícita de "levels" si existe; si no, valor inicial × curva del nivel + bono de ascensión. */
-    fun levelFor(level: Int, asc: Int): WeaponLevel? {
-        levels.firstOrNull { it.level == level && it.asc == asc }?.let { return it }
-        val m = GameData.weaponCurves[atkCurve]?.getOrNull(level - 1) ?: return null
-        val sec = GameData.weaponCurves[statCurve]?.getOrNull(level - 1)?.let { statInit * it } ?: secondaryValue
-        return WeaponLevel(level, asc, atkInit * m + ascAtk.getOrElse(asc) { 0f }, sec)
-    }
-}
-
 class ArtifactSetData(val name: String, val twoPiece: List<Effect>, val fourPiece: List<Effect>)
 
 private inline fun <reified T : Enum<T>> enumOf(s: String?): T? =
@@ -95,20 +78,19 @@ private fun parseEffects(arr: JSONArray?): List<Effect> = arr.mapObjects { o ->
         name = o.optString("name"), stat = o.optString("stat"), values = o.floats("value"),
         appliesTo = enumOf<HitKind>(o.optString("appliesTo")) ?: HitKind.All,
         minConst = o.optInt("minConst", 0), minAsc = o.optInt("minAsc", 0),
-        defaultOn = o.optBoolean("defaultOn", true)
+        defaultOn = o.optBoolean("defaultOn", true),
+        from = o.optString("from"), fromOffset = o.optDouble("fromOffset", 0.0).toFloat(), cap = o.floats("cap")
     )
 }
 
-// Datos del juego cargados desde assets/data/*.json (ver GUIA_DE_DATOS.md).
+//Datos del juego cargados desde assets/data/*.json (ver GUIA_DE_DATOS.md).
 object GameData {
+    val weapons: List<Weapon> = emptyList()
     var characters: Map<String, CharacterData> = emptyMap(); private set
-    var weapons: List<WeaponData> = emptyList(); private set
     var sets: List<ArtifactSetData> = emptyList(); private set
     var curves: Map<Int, LevelCurve> = emptyMap(); private set
-    var weaponCurves: Map<String, List<Float>> = emptyMap(); private set
 
     fun character(name: String): CharacterData? = characters[name]
-    fun weapon(name: String): WeaponData? = weapons.firstOrNull { it.name == name }
 
     private fun readArray(ctx: Context, file: String): JSONArray? = runCatching {
         JSONArray(ctx.assets.open("data/$file").bufferedReader().use { it.readText() })
@@ -119,10 +101,6 @@ object GameData {
     }.getOrNull()
 
     fun load(ctx: Context) {
-        ArtifactTables.load(ctx)
-        readObject(ctx, "weapon_curves.json")?.let { o ->
-            weaponCurves = o.keys().asSequence().associateWith { k -> o.floats(k) }
-        }
         readObject(ctx, "level_curves.json")?.let { o ->
             curves = listOf(4, 5).mapNotNull { r ->
                 o.optJSONObject("$r")?.let { c -> r to LevelCurve(c.floats("hp"), c.floats("atk"), c.floats("def")) }
@@ -159,25 +137,6 @@ object GameData {
                     goodKey = o.optString("goodKey")
                 )
             }.associateBy { it.name }
-        }
-        readArray(ctx, "weapons.json")?.let { arr ->
-            weapons = arr.mapObjects { o ->
-                WeaponData(
-                    name = o.getString("name"), type = enumOf<WeaponType>(o.optString("type")),
-                    baseAtk = o.optDouble("baseAtk", 0.0).toFloat(),
-                    secondaryStat = enumOf<StatType>(o.optString("stat")),
-                    secondaryValue = o.optDouble("value", 0.0).toFloat(),
-                    rarity = o.optInt("rarity", 0),
-                    atkInit = o.optDouble("atkInit", 0.0).toFloat(), atkCurve = o.optString("atkCurve"),
-                    ascAtk = o.floats("ascAtk"),
-                    statInit = o.optDouble("statInit", 0.0).toFloat(), statCurve = o.optString("statCurve"),
-                    levels = o.optJSONArray("levels").mapObjects {
-                        WeaponLevel(it.optInt("level"), it.optInt("asc"), it.optDouble("atk", 0.0).toFloat(),
-                            it.optDouble("secondary", 0.0).toFloat())
-                    },
-                    effects = parseEffects(o.optJSONArray("effects"))
-                )
-            }
         }
         readArray(ctx, "artifact_sets.json")?.let { arr ->
             sets = arr.mapObjects { o ->

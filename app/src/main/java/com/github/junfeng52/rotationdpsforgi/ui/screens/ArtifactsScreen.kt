@@ -99,17 +99,6 @@ fun ArtifactsScreen() {
                 fontSize = 12.sp, color = Color(0xFF9CA3AF)
             )
         }
-        MenuCard("Inventario y optimización") {
-            Text("Guarda todos tus artefactos, importa un archivo GOOD y encuentra la mejor build.", fontSize = 12.sp, color = Color(0xFF9CA3AF))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = { globalConfig.navController.navigate(com.github.junfeng52.rotationdpsforgi.enumerator.Screen.InventoryScreen) }) {
-                    Text("Inventario", color = MaterialTheme.colorScheme.secondary)
-                }
-                TextButton(onClick = { globalConfig.navController.navigate(com.github.junfeng52.rotationdpsforgi.enumerator.Screen.OptimizerScreen) }) {
-                    Text("Optimizador", color = MaterialTheme.colorScheme.secondary)
-                }
-            }
-        }
         ArtifactType.entries.forEach { type -> ArtifactSlot(character, type) }
     }
 }

@@ -18,7 +18,7 @@ object RotationBuilder {
 
     fun toHit(c: Character, talent: Talent, h: TalentHit) = RotationHit(
         name = h.name, multiplier = 0f, scaling = h.scaling, element = h.element ?: c.element,
-        reaction = h.reaction, kind = h.kind, ref = "${talent.name}||${h.name}"
+        reaction = h.reaction, kind = h.kind, ref = "${talent.name}||${h.name}", owner = c.name
     )
 
     /** Cadena de ataques normales (1-Hit, 2-Hit, ...). */

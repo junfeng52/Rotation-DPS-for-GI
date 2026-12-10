@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.enumerator.Gender
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
-import com.github.junfeng52.rotationdpsforgi.model.weapons.sword.HojaDesafilada
+import com.github.junfeng52.rotationdpsforgi.model.weapons.WeaponCatalog
 
 abstract class Character(
     val name: String,
@@ -20,27 +20,27 @@ abstract class Character(
     val splashArtId: Int = imageId
 ) {
     var element by mutableStateOf(element)
-    var currentWeapon: Weapon by mutableStateOf(
-        when (weaponType) {
-            WeaponType.Sword -> HojaDesafilada()
-            WeaponType.Claymore -> HojaDesafilada()
-            WeaponType.Catalyst -> HojaDesafilada()
-            WeaponType.Bow -> HojaDesafilada()
-            WeaponType.Polearm -> HojaDesafilada()
-        }
-    )
+
+    /** Todo personaje empieza con el arma de 1 estrella de su tipo. */
+    var currentWeapon: Weapon by mutableStateOf(WeaponCatalog.default(weaponType))
     val artifacts: Artifacts = Artifacts()
 
-    var level by mutableStateOf(1)
-    var ascension by mutableStateOf(1)
+    var level by mutableStateOf(90)
+
+    /** Solo importa en los niveles límite (20, 40, 50, 60, 70, 80): indica si ya ascendió. */
+    var promoted by mutableStateOf(false)
+    var ascension: Int = 0
+        get() = Ascension.of(level, promoted)
     var constelacion by mutableStateOf(0)
 
-    // Estadísticas base: no hay base de datos del juego, se introducen a mano.
+    // Valores de reserva si no hubiera datos del personaje en characters.json.
     var baseHp by mutableFloatStateOf(DEFAULT_HP)
     var baseAtk by mutableFloatStateOf(DEFAULT_ATK)
     var baseDef by mutableFloatStateOf(DEFAULT_DEF)
 
     var rotationSeconds by mutableFloatStateOf(20f)
+
+    /** Rotación del equipo (cuando este personaje es el principal). Cada golpe indica quién lo realiza. */
     val rotation = mutableStateListOf<RotationHit>()
     val buffs = Buffs()
 

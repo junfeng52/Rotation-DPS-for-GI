@@ -1,7 +1,5 @@
 package com.github.junfeng52.rotationdpsforgi
 
-import com.github.junfeng52.rotationdpsforgi.ui.screens.InventoryScreen
-import com.github.junfeng52.rotationdpsforgi.ui.screens.OptimizerScreen
 
 import com.github.junfeng52.rotationdpsforgi.ui.screens.TeamStatsScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.ArtifactsScreen
@@ -73,16 +71,6 @@ fun SetupNavController(
         composable<Screen.RotationScreen> {
             globalConfig.screenName = "Rotation"
             RotationScreen()
-        }
-
-        composable<Screen.InventoryScreen> {
-            globalConfig.screenName = "Inventory"
-            InventoryScreen()
-        }
-
-        composable<Screen.OptimizerScreen> {
-            globalConfig.screenName = "Optimizer"
-            OptimizerScreen()
         }
 
     }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -22,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -32,24 +34,43 @@ import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterCard
 
 @Composable
 fun CharactersScreen() {
-    var query by remember { mutableStateOf("") }
-    var element by remember { mutableStateOf<ElementType?>(null) }
-    val list = globalConfig.listCharacters.filter {
-        (element == null || it.element == element) && it.name.contains(query.trim(), ignoreCase = true)
+    // rememberSaveable conserva la búsqueda y el filtro si el usuario navega a otro personaje y vuelve
+    var query by rememberSaveable { mutableStateOf("") }
+    var element by rememberSaveable { mutableStateOf<ElementType?>(null) }
+
+    val filteredList = remember(query, element) {
+        val trimmedQuery = query.trim()
+        globalConfig.listCharacters.filter { character ->
+            (element == null || character.element == element) &&
+                    character.name.contains(trimmedQuery, ignoreCase = true)
+        }
     }
 
     Column(
-        modifier = Modifier.padding(horizontal = 12.dp).padding(top = 8.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 12.dp)
+            .padding(top = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         OutlinedTextField(
-            value = query, onValueChange = { query = it }, singleLine = true,
+            value = query,
+            onValueChange = { query = it },
+            singleLine = true,
             placeholder = { Text("Buscar personaje") },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             modifier = Modifier.fillMaxWidth()
         )
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(selected = element == null, onClick = { element = null }, label = { Text("Todos") })
+
+        Row(
+            modifier = Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            FilterChip(
+                selected = element == null,
+                onClick = { element = null },
+                label = { Text("Todos") }
+            )
             ElementType.entries.forEach { e ->
                 FilterChip(
                     selected = element == e,
@@ -58,20 +79,31 @@ fun CharactersScreen() {
                 )
             }
         }
+
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
+            modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(bottom = 12.dp)
         ) {
-            items(items = list, key = { it.name }) { character ->
-                CharacterCard(
-                    character,
-                    modifier = Modifier.fillMaxWidth().clickable {
+            items(
+                items = filteredList,
+                key = { it.name },
+                contentType = { "character_card" }
+            ) { character ->
+                val onClick = remember(character.name) {
+                    {
                         globalConfig.navController.navigate(Screen.CharacterScreen(character.name)) {
                             launchSingleTop = true
                         }
                     }
+                }
+                CharacterCard(
+                    character = character,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onClick)
                 )
             }
         }

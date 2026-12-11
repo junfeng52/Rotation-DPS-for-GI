@@ -35,10 +35,6 @@ fun SetupNavController(
             .padding(padding)
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        enterTransition = { EnterTransition.None },
-        exitTransition = { ExitTransition.None },
-        popEnterTransition = { EnterTransition.None },
-        popExitTransition = { ExitTransition.None }
     ) {
         composable<Screen.GeneralScreen> {
             globalConfig.screenName = "General"

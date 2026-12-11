@@ -114,19 +114,6 @@ class MainActivity : ComponentActivity() {
                                 }
                             )
                             NavigationDrawerItem(
-                                label = { Text("Artifacts", fontWeight = FontWeight.Bold) },
-                                selected = false,
-                                onClick = {
-                                    scope.launch {
-                                        globalConfig.navController.navigate(Screen.ArtifactsScreen) {
-                                            popUpTo(globalConfig.navController.graph.findStartDestination().id)
-                                            launchSingleTop = true
-                                        }
-                                        drawerState.close()
-                                    }
-                                }
-                            )
-                            NavigationDrawerItem(
                                 label = { Text("Stats", fontWeight = FontWeight.Bold) },
                                 selected = false,
                                 onClick = {

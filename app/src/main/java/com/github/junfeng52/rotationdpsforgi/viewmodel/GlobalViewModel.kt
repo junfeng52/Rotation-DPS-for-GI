@@ -133,7 +133,7 @@ import com.github.junfeng52.rotationdpsforgi.model.characters.Zibai
 
 class GlobalViewModel : ViewModel() {
     val listCharacters = listOf(
-        Aether,
+//        Aether,
         Aino,
         Albedo,
         Alhaitham,
@@ -199,7 +199,7 @@ class GlobalViewModel : ViewModel() {
         Linnea,
         Lisa,
         Lohen,
-        Lumine,
+//        Lumine,
         Lynette,
         Lyney,
         Mavuika,

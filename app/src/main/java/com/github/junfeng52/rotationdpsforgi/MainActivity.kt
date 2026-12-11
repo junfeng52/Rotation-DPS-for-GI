@@ -28,6 +28,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.model.GameData
 import com.github.junfeng52.rotationdpsforgi.persistence.Persistence
 import com.github.junfeng52.rotationdpsforgi.persistence.PersistenceEffect
+import com.github.junfeng52.rotationdpsforgi.persistence.rememberBackupActions
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
 import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -49,6 +50,7 @@ class MainActivity : ComponentActivity() {
 
             RotationDPSForGITheme(element = globalConfig.currentCharacter.element) {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
+                val backup = rememberBackupActions()
                 val scope = rememberCoroutineScope()
                 ModalNavigationDrawer(
                     drawerState = drawerState,
@@ -74,6 +76,9 @@ class MainActivity : ComponentActivity() {
                             DrawerItem("Rotation") { globalConfig.navController.navigate(Screen.RotationScreen) }
                             DrawerItem("Artifacts") { globalConfig.navController.navigate(Screen.ArtifactsScreen) }
                             DrawerItem("Stats") { globalConfig.navController.navigate(Screen.StatsScreen) }
+                            HorizontalDivider()
+                            DrawerItem("Exportar datos") { backup.exportData() }
+                            DrawerItem("Importar datos") { backup.importData() }
                         }
                     }
                 ) {

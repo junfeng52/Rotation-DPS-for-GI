@@ -28,6 +28,11 @@ import kotlinx.coroutines.flow.drop
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** Replace: borra los datos actuales y deja los del archivo. Merge: actualiza solo los personajes del archivo. */
+enum class ImportMode { Replace, Merge }
+
+class ImportResult(val ok: Boolean, val message: String)
+
 /** Guarda y restaura todo el estado en SharedPreferences como JSON. */
 object Persistence {
     private const val PREFS = "rotation_dps"
@@ -49,6 +54,73 @@ object Persistence {
         rotation.isEmpty() && artifacts.artifactsMap.isEmpty() && buffs.isDefault() &&
         currentWeapon.rarity == 1 && currentWeapon.level == currentWeapon.maxLevel && !currentWeapon.promoted &&
         currentWeapon.refinement == 1 && talentLevels.isEmpty() && toggledEffects.isEmpty() && savedRotations.isEmpty()
+
+    // ---------- exportar / importar ----------
+    private const val FORMAT = "rotation-dps-for-gi"
+    private const val FORMAT_VERSION = 1
+
+    /** Todo el estado en un JSON legible, con marca de formato y versión para poder validarlo al importar. */
+    fun exportJson(): String {
+        val root = JSONObject(encode())
+        root.put("format", FORMAT).put("version", FORMAT_VERSION).put("exportedAt", System.currentTimeMillis())
+        return root.toString(2)
+    }
+
+    /** Devuelve a un personaje a su estado inicial (el mismo que [isPristine]). */
+    private fun resetChar(c: Character) {
+        c.level = 90
+        c.promoted = false
+        c.constelacion = 0
+        c.rotationSeconds = 20f
+        c.talentLevels.clear()
+        c.toggledEffects.clear()
+        c.savedRotations.clear()
+        c.rotation.clear()
+        c.artifacts.artifactsMap.clear()
+        c.currentWeapon = WeaponCatalog.default(c.weaponType)
+        c.buffs.atkPct = 0f; c.buffs.atkFlat = 0f; c.buffs.dmgBonus = 0f; c.buffs.critRate = 0f
+        c.buffs.critDmg = 0f; c.buffs.reactionBonus = 0f; c.buffs.defReduction = 0f; c.buffs.resShred = 0f
+    }
+
+    private fun applyState(root: JSONObject, mode: ImportMode) {
+        if (mode == ImportMode.Replace) {
+            globalConfig.listCharacters.forEach { resetChar(it) }
+            for (i in 1..3) globalConfig.currentTeam[i] = null
+        }
+        decode(root, includeGlobals = mode == ImportMode.Replace)
+    }
+
+    /**
+     * Importa un JSON exportado con [exportJson] (también acepta el guardado interno antiguo, sin marca de formato).
+     * Se valida antes de tocar nada; si algo falla a mitad, se restaura el estado anterior.
+     */
+    fun importFrom(ctx: Context, text: String, mode: ImportMode): ImportResult {
+        val root = runCatching { JSONObject(text) }.getOrNull()
+            ?: return ImportResult(false, "El archivo no es un JSON válido.")
+        if (root.has("format") && root.optString("format") != FORMAT)
+            return ImportResult(false, "El archivo no pertenece a esta aplicación.")
+        if (root.optInt("version", FORMAT_VERSION) > FORMAT_VERSION)
+            return ImportResult(false, "El archivo se creó con una versión más nueva de la app.")
+        val chars = root.optJSONObject("characters")
+            ?: return ImportResult(false, "El archivo no contiene datos de personajes.")
+
+        val total = chars.length()
+        val known = chars.keys().asSequence().count { globalConfig.getCharacterByName(it) != null }
+        val backup = encode()
+        return try {
+            applyState(root, mode)
+            write(ctx, encode())
+            val skipped = total - known
+            ImportResult(
+                true,
+                "Importación completada: $known personaje(s)" +
+                    if (skipped > 0) " (se ignoraron $skipped que ya no existen en la app)." else "."
+            )
+        } catch (e: Exception) {
+            runCatching { applyState(JSONObject(backup), ImportMode.Replace) }
+            ImportResult(false, "El archivo está dañado; no se ha aplicado ningún cambio.")
+        }
+    }
 
     // ---------- encode ----------
     fun encode(): String {
@@ -113,11 +185,15 @@ object Persistence {
         h.optString("ref").takeIf { it.isNotEmpty() }, h.optString("owner")
     )
 
-    private fun decode(root: JSONObject) {
-        EnemyConfig.level = root.optDouble("enemyLevel", 90.0).toFloat()
-        EnemyConfig.res = root.optDouble("enemyRes", 10.0).toFloat()
+    /** [includeGlobals] = false aplica solo los personajes (no el enemigo, ni el principal, ni el equipo). */
+    private fun decode(root: JSONObject, includeGlobals: Boolean = true) {
+        if (includeGlobals) {
+            EnemyConfig.level = root.optDouble("enemyLevel", 90.0).toFloat()
+            EnemyConfig.res = root.optDouble("enemyRes", 10.0).toFloat()
+        }
         val chars = root.optJSONObject("characters")
         chars?.keys()?.forEach { name -> globalConfig.getCharacterByName(name)?.let { decodeChar(it, chars.getJSONObject(name)) } }
+        if (!includeGlobals) return
         globalConfig.getCharacterByName(root.optString("current"))?.let { globalConfig.currentCharacter = it }
         root.optJSONArray("team")?.let { arr ->
             for (i in 1..3) {

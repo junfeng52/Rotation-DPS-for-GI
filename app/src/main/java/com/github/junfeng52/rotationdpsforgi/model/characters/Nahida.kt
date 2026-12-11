@@ -11,5 +11,6 @@ object Nahida : Character(
     gender = Gender.Female,
     element = ElementType.Dendro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.nahida
+    imageId = R.drawable.nahida,
+    splashArtId = R.drawable.splash_nahida
 )

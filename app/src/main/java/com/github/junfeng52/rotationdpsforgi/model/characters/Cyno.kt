@@ -11,5 +11,6 @@ object Cyno : Character(
     gender = Gender.Male,
     element = ElementType.Electro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.cyno
+    imageId = R.drawable.cyno,
+    splashArtId = R.drawable.splash_cyno
 )

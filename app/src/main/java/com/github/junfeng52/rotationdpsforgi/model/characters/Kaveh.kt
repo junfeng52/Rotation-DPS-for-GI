@@ -11,5 +11,6 @@ object Kaveh : Character(
     gender = Gender.Male,
     element = ElementType.Dendro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.kaveh
+    imageId = R.drawable.kaveh,
+    splashArtId = R.drawable.splash_kaveh
 )

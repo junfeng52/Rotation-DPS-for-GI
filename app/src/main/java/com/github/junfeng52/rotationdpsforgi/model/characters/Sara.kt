@@ -11,5 +11,6 @@ object Sara : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.sara
+    imageId = R.drawable.sara,
+    splashArtId = R.drawable.splash_sara
 )

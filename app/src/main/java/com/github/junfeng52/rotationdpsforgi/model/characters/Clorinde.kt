@@ -11,5 +11,6 @@ object Clorinde : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.clorinde
+    imageId = R.drawable.clorinde,
+    splashArtId = R.drawable.splash_clorinde
 )

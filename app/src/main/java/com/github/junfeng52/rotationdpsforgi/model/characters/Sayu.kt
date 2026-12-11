@@ -11,5 +11,6 @@ object Sayu : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.sayu
+    imageId = R.drawable.sayu,
+    splashArtId = R.drawable.splash_sayu
 )

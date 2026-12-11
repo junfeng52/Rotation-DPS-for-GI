@@ -11,5 +11,6 @@ object Itto : Character(
     gender = Gender.Male,
     element = ElementType.Geo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.itto
+    imageId = R.drawable.itto,
+    splashArtId = R.drawable.splash_itto
 )

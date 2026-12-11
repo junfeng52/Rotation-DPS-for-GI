@@ -11,5 +11,6 @@ object Mualani : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.mualani
+    imageId = R.drawable.mualani,
+    splashArtId = R.drawable.splash_mualani
 )

@@ -11,5 +11,6 @@ object Yanfei : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.yanfei
+    imageId = R.drawable.yanfei,
+    splashArtId = R.drawable.splash_yanfei
 )

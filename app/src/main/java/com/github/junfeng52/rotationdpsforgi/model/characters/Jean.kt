@@ -11,5 +11,6 @@ object Jean : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.jean
+    imageId = R.drawable.jean,
+    splashArtId = R.drawable.splash_jean
 )

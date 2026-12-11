@@ -1,5 +1,7 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
+import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -99,7 +101,10 @@ private fun HeroCard(c: Character, result: RotationResult) {
         }
         Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
             Text(c.name, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text("${c.currentWeapon.name} · R${c.currentWeapon.refinement}", fontSize = 12.sp, color = Color(0xFFE5E7EB))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                WeaponIcon(c.currentWeapon, Modifier.size(28.dp))
+                Text("${c.currentWeapon.name} · R${c.currentWeapon.refinement}", fontSize = 12.sp, color = Color(0xFFE5E7EB))
+            }
         }
         Column(Modifier.align(Alignment.BottomEnd).padding(16.dp), horizontalAlignment = Alignment.End) {
             Text(formatDps(result.dps), fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color.White)
@@ -145,6 +150,7 @@ private fun TeamSection(main: Character, result: RotationResult) {
                         color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
                     )
                 }
+                WeaponIcon(m.currentWeapon, Modifier.size(36.dp))
             }
         }
     }
@@ -204,6 +210,11 @@ private fun ArtifactsSection(team: List<Character>) {
                     if (sets.isEmpty()) "Sin bonos de conjunto" else sets.entries.joinToString(" · ") { "${it.key} (${it.value})" },
                     fontSize = 11.sp, color = gray, maxLines = 1, overflow = TextOverflow.Ellipsis
                 )
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
+                    ArtifactType.entries.forEach { slot ->
+                        ArtifactPieceIcon(arts.artifactsMap[slot]?.set, slot, Modifier.size(28.dp))
+                    }
+                }
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text("${arts.artifactsMap.size}/5", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)

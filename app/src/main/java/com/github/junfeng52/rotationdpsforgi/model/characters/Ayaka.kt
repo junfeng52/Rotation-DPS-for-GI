@@ -11,5 +11,6 @@ object Ayaka : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.ayaka
+    imageId = R.drawable.ayaka,
+    splashArtId = R.drawable.splash_ayaka
 )

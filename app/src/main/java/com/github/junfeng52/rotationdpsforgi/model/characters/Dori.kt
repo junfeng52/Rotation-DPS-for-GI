@@ -11,5 +11,6 @@ object Dori : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.dori
+    imageId = R.drawable.dori,
+    splashArtId = R.drawable.splash_dori
 )

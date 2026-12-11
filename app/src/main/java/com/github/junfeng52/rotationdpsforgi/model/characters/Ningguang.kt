@@ -11,5 +11,6 @@ object Ningguang : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.ningguang
+    imageId = R.drawable.ningguang,
+    splashArtId = R.drawable.splash_ningguang
 )

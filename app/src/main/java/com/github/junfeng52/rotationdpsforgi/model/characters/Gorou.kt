@@ -11,5 +11,6 @@ object Gorou : Character(
     gender = Gender.Male,
     element = ElementType.Geo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.gorou
+    imageId = R.drawable.gorou,
+    splashArtId = R.drawable.splash_gorou
 )

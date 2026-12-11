@@ -11,5 +11,6 @@ object Zibai : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.zibai
+    imageId = R.drawable.zibai,
+    splashArtId = R.drawable.splash_zibai
 )

@@ -11,5 +11,6 @@ object Ayato : Character(
     gender = Gender.Male,
     element = ElementType.Hydro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.ayato
+    imageId = R.drawable.ayato,
+    splashArtId = R.drawable.splash_ayato
 )

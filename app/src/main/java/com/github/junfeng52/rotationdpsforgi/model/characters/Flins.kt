@@ -11,5 +11,6 @@ object Flins : Character(
     gender = Gender.Male,
     element = ElementType.Electro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.flins
+    imageId = R.drawable.flins,
+    splashArtId = R.drawable.splash_flins
 )

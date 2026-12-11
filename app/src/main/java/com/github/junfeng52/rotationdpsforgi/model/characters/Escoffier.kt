@@ -11,5 +11,6 @@ object Escoffier : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.escoffier
+    imageId = R.drawable.escoffier,
+    splashArtId = R.drawable.splash_escoffier
 )

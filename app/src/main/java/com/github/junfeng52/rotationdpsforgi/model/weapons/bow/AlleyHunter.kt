@@ -1,5 +1,6 @@
 package com.github.junfeng52.rotationdpsforgi.model.weapons.bow
 
+import com.github.junfeng52.rotationdpsforgi.R
 import com.github.junfeng52.rotationdpsforgi.enumerator.StatType
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.model.Effect
@@ -8,6 +9,8 @@ import com.github.junfeng52.rotationdpsforgi.model.Weapon
 
 /** Emboscada */
 class AlleyHunter : Weapon(
+    iconId = R.drawable.weapon_alley_hunter_icon,
+    awakenIconId = R.drawable.weapon_alley_hunter_awaken_icon,
     key = "AlleyHunter", name = "Cazador del Callejón", type = WeaponType.Bow, rarity = 4,
     atkInit = 43.7349f, atkCurve = "GROW_CURVE_ATTACK_202",
     ascAtk = listOf(0.0f, 25.9f, 51.9f, 77.8f, 103.7f, 129.7f, 155.6f),

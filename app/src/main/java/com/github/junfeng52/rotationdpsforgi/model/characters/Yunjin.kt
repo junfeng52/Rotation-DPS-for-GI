@@ -11,5 +11,6 @@ object Yunjin : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.yunjin
+    imageId = R.drawable.yunjin,
+    splashArtId = R.drawable.splash_yunjin
 )

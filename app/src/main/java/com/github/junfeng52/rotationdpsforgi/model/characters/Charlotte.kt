@@ -11,5 +11,6 @@ object Charlotte : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.charlotte
+    imageId = R.drawable.charlotte,
+    splashArtId = R.drawable.splash_charlotte
 )

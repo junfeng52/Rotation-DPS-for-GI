@@ -11,5 +11,6 @@ object Yumemizuki : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.yumemizuki
+    imageId = R.drawable.yumemizuki,
+    splashArtId = R.drawable.splash_yumemizuki
 )

@@ -11,5 +11,6 @@ object Layla : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.layla
+    imageId = R.drawable.layla,
+    splashArtId = R.drawable.splash_layla
 )

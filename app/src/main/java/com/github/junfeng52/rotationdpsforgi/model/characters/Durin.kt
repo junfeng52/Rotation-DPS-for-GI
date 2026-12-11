@@ -11,5 +11,6 @@ object Durin : Character(
     gender = Gender.Male,
     element = ElementType.Pyro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.durin
+    imageId = R.drawable.durin,
+    splashArtId = R.drawable.splash_durin
 )

@@ -11,5 +11,6 @@ object Chevreuse : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.chevreuse
+    imageId = R.drawable.chevreuse,
+    splashArtId = R.drawable.splash_chevreuse
 )

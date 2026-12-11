@@ -11,5 +11,6 @@ object Rosaria : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.rosaria
+    imageId = R.drawable.rosaria,
+    splashArtId = R.drawable.splash_rosaria
 )

@@ -11,5 +11,6 @@ object Xilonen : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.xilonen
+    imageId = R.drawable.xilonen,
+    splashArtId = R.drawable.splash_xilonen
 )

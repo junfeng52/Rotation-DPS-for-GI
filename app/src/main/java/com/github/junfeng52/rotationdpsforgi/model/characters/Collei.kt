@@ -11,5 +11,6 @@ object Collei : Character(
     gender = Gender.Female,
     element = ElementType.Dendro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.collei
+    imageId = R.drawable.collei,
+    splashArtId = R.drawable.splash_collei
 )

@@ -11,5 +11,6 @@ object Nilou : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.nilou
+    imageId = R.drawable.nilou,
+    splashArtId = R.drawable.splash_nilou
 )

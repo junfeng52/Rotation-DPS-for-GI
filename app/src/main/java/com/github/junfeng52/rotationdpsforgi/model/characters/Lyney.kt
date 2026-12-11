@@ -11,5 +11,6 @@ object Lyney : Character(
     gender = Gender.Male,
     element = ElementType.Pyro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.lyney
+    imageId = R.drawable.lyney,
+    splashArtId = R.drawable.splash_lyney
 )

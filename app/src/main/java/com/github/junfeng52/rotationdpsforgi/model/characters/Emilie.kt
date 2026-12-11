@@ -11,5 +11,6 @@ object Emilie : Character(
     gender = Gender.Female,
     element = ElementType.Dendro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.emilie
+    imageId = R.drawable.emilie,
+    splashArtId = R.drawable.splash_emilie
 )

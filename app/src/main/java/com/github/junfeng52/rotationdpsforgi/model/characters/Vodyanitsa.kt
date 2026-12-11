@@ -11,5 +11,6 @@ object Vodyanitsa : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.vodyanitsa
+    imageId = R.drawable.vodyanitsa,
+    splashArtId = R.drawable.splash_vodyanitsa
 )

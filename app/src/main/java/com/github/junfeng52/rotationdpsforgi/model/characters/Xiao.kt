@@ -11,5 +11,6 @@ object Xiao : Character(
     gender = Gender.Male,
     element = ElementType.Anemo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.xiao
+    imageId = R.drawable.xiao,
+    splashArtId = R.drawable.splash_xiao
 )

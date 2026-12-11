@@ -11,5 +11,6 @@ object Lohen : Character(
     gender = Gender.Male,
     element = ElementType.Cryo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.lohen
+    imageId = R.drawable.lohen,
+    splashArtId = R.drawable.splash_lohen
 )

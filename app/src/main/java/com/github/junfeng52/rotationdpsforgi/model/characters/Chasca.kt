@@ -11,5 +11,6 @@ object Chasca : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.chasca
+    imageId = R.drawable.chasca,
+    splashArtId = R.drawable.splash_chasca
 )

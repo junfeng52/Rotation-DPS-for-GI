@@ -11,5 +11,6 @@ object Aether : Character(
     gender = Gender.Male,
     element = ElementType.Elementless,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.aether
+    imageId = R.drawable.aether,
+    splashArtId = R.drawable.splash_aether
 )

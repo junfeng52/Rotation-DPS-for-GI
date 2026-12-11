@@ -11,5 +11,6 @@ object Raiden : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.raiden
+    imageId = R.drawable.raiden,
+    splashArtId = R.drawable.splash_raiden
 )

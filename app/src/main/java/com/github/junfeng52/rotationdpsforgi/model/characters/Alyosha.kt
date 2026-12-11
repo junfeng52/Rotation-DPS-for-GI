@@ -11,5 +11,6 @@ object Alyosha : Character(
     gender = Gender.Male,
     element = ElementType.Electro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.alyosha
+    imageId = R.drawable.alyosha,
+    splashArtId = R.drawable.splash_alyosha
 )

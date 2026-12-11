@@ -256,7 +256,10 @@ import com.github.junfeng52.rotationdpsforgi.model.weapons.sword.WhitelakeFrostf
 import com.github.junfeng52.rotationdpsforgi.model.weapons.sword.WolfFang
 import com.github.junfeng52.rotationdpsforgi.model.weapons.sword.XiphosMoonlight
 
-class WeaponEntry(val key: String, val name: String, val type: WeaponType, val rarity: Int, val create: () -> Weapon)
+class WeaponEntry(val key: String, val name: String, val type: WeaponType, val rarity: Int, val create: () -> Weapon) {
+    /** Icono base del arma, para listas y selectores sin tener que crear una instancia cada vez. */
+    val iconId: Int by lazy { create().iconId }
+}
 
 /** Catálogo con todas las armas (una clase hija de Weapon por arma). */
 object WeaponCatalog {

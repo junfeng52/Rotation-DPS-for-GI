@@ -11,5 +11,6 @@ object Jahoda : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.jahoda
+    imageId = R.drawable.jahoda,
+    splashArtId = R.drawable.splash_jahoda
 )

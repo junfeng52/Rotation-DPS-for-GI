@@ -11,5 +11,6 @@ object Kinich : Character(
     gender = Gender.Male,
     element = ElementType.Dendro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.kinich
+    imageId = R.drawable.kinich,
+    splashArtId = R.drawable.splash_kinich
 )

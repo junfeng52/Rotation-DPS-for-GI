@@ -11,5 +11,6 @@ object Kachina : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.kachina
+    imageId = R.drawable.kachina,
+    splashArtId = R.drawable.splash_kachina
 )

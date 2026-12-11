@@ -11,5 +11,6 @@ object Navia : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.navia
+    imageId = R.drawable.navia,
+    splashArtId = R.drawable.splash_navia
 )

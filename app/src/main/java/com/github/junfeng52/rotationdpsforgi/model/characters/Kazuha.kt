@@ -11,5 +11,6 @@ object Kazuha : Character(
     gender = Gender.Male,
     element = ElementType.Anemo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.kazuha
+    imageId = R.drawable.kazuha,
+    splashArtId = R.drawable.splash_kazuha
 )

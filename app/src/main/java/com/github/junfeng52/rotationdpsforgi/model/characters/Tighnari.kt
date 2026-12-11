@@ -11,5 +11,6 @@ object Tighnari : Character(
     gender = Gender.Male,
     element = ElementType.Dendro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.tighnari
+    imageId = R.drawable.tighnari,
+    splashArtId = R.drawable.splash_tighnari
 )

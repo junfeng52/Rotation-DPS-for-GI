@@ -11,5 +11,6 @@ object Lynette : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.lynette
+    imageId = R.drawable.lynette,
+    splashArtId = R.drawable.splash_lynette
 )

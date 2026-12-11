@@ -11,5 +11,6 @@ object Furina : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.furina
+    imageId = R.drawable.furina,
+    splashArtId = R.drawable.splash_furina
 )

@@ -11,5 +11,6 @@ object Columbina : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.columbina
+    imageId = R.drawable.columbina,
+    splashArtId = R.drawable.splash_columbina
 )

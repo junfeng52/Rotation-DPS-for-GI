@@ -11,5 +11,6 @@ object Odette : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.odette
+    imageId = R.drawable.odette,
+    splashArtId = R.drawable.splash_odette
 )

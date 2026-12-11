@@ -11,5 +11,6 @@ object Nefer : Character(
     gender = Gender.Female,
     element = ElementType.Dendro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.nefer
+    imageId = R.drawable.nefer,
+    splashArtId = R.drawable.splash_nefer
 )

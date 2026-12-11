@@ -11,5 +11,6 @@ object Albedo : Character(
     gender = Gender.Male,
     element = ElementType.Geo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.albedo
+    imageId = R.drawable.albedo,
+    splashArtId = R.drawable.splash_albedo
 )

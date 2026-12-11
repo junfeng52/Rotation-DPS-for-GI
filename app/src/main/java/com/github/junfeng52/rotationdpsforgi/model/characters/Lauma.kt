@@ -11,5 +11,6 @@ object Lauma : Character(
     gender = Gender.Female,
     element = ElementType.Dendro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.lauma
+    imageId = R.drawable.lauma,
+    splashArtId = R.drawable.splash_lauma
 )

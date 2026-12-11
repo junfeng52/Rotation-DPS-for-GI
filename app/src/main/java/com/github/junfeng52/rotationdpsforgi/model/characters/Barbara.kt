@@ -11,5 +11,6 @@ object Barbara : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.barbara
+    imageId = R.drawable.barbara,
+    splashArtId = R.drawable.splash_barbara
 )

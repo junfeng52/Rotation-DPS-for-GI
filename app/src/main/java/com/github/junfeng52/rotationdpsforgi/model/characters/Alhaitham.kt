@@ -11,5 +11,6 @@ object Alhaitham : Character(
     gender = Gender.Male,
     element = ElementType.Dendro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.alhaitham
+    imageId = R.drawable.alhaitham,
+    splashArtId = R.drawable.splash_alhaitham
 )

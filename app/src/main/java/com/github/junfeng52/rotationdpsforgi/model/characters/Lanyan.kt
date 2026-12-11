@@ -11,5 +11,6 @@ object Lanyan : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.lanyan
+    imageId = R.drawable.lanyan,
+    splashArtId = R.drawable.splash_lanyan
 )

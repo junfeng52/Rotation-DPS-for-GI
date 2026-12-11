@@ -11,5 +11,6 @@ object Mona : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.mona
+    imageId = R.drawable.mona,
+    splashArtId = R.drawable.splash_mona
 )

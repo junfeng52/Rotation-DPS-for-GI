@@ -11,5 +11,6 @@ object Ifa : Character(
     gender = Gender.Male,
     element = ElementType.Anemo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.ifa
+    imageId = R.drawable.ifa,
+    splashArtId = R.drawable.splash_ifa
 )

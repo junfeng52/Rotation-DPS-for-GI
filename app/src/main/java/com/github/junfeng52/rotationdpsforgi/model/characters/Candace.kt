@@ -11,5 +11,6 @@ object Candace : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.candace
+    imageId = R.drawable.candace,
+    splashArtId = R.drawable.splash_candace
 )

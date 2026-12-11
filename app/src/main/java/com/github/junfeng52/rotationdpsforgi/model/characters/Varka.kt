@@ -11,5 +11,6 @@ object Varka : Character(
     gender = Gender.Male,
     element = ElementType.Anemo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.varka
+    imageId = R.drawable.varka,
+    splashArtId = R.drawable.splash_varka
 )

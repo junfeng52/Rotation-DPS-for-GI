@@ -11,5 +11,6 @@ object Sandrone : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.sandrone
+    imageId = R.drawable.sandrone,
+    splashArtId = R.drawable.splash_sandrone
 )

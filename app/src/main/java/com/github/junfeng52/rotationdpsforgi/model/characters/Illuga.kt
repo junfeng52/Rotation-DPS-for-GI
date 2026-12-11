@@ -11,5 +11,6 @@ object Illuga : Character(
     gender = Gender.Male,
     element = ElementType.Geo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.illuga
+    imageId = R.drawable.illuga,
+    splashArtId = R.drawable.splash_illuga
 )

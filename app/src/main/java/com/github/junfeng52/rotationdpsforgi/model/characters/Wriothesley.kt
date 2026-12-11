@@ -11,5 +11,6 @@ object Wriothesley : Character(
     gender = Gender.Male,
     element = ElementType.Cryo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.wriothesley
+    imageId = R.drawable.wriothesley,
+    splashArtId = R.drawable.splash_wriothesley
 )

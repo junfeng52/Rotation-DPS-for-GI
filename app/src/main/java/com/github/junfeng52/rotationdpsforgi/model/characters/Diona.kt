@@ -11,5 +11,6 @@ object Diona : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.diona
+    imageId = R.drawable.diona,
+    splashArtId = R.drawable.splash_diona
 )

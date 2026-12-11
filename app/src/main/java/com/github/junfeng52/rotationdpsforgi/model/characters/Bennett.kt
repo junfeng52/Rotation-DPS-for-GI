@@ -11,5 +11,6 @@ object Bennett : Character(
     gender = Gender.Male,
     element = ElementType.Pyro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.bennett
+    imageId = R.drawable.bennett,
+    splashArtId = R.drawable.splash_bennett
 )

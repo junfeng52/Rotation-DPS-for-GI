@@ -84,11 +84,10 @@ fun GeneralScreen(modifier: Modifier = Modifier) {
             Metric("Golpes", "${main.rotation.size}", Modifier.weight(0.8f))
             Metric("Duración", "${fmtNum(result.seconds)} s", Modifier.weight(0.9f))
         }
-        SummaryCard("Equipo", onOpen = { nav.navigate(Screen.TeamScreen) }) {         MenuCardEquipo() }
-        SummaryCard("Daño del equipo", onOpen = { nav.navigate(Screen.TeamScreen) }) { TeamSection(main, result) }
+        SummaryCard("Equipo", onOpen = { nav.navigate(Screen.TeamScreen) }) { MenuCardEquipo() }
+        SummaryCard("Daño del equipo") { TeamSection(main, result) }
         SummaryCard("Rotación", onOpen = { nav.navigate(Screen.RotationScreen) }) { RotationSection(main, result) }
         SummaryCard("Daño por tipo de ataque", onOpen = { nav.navigate(Screen.StatsScreen) }) { KindSection(result) }
-        SummaryCard("Artefactos", onOpen = { nav.navigate(Screen.ArtifactsScreen) }) { ArtifactsSection(team) }
         SummaryCard("Estadísticas de ${main.name}", onOpen = { nav.navigate(Screen.CharacterScreen(main.name)) }) { StatsSection(main) }
         SummaryCard("Efectos activos") { EffectsSection(team) }
 
@@ -168,9 +167,7 @@ private fun Badge(text: String) {
 private fun TeamSection(main: Character, result: RotationResult) {
     (0..3).forEach { slot ->
         val m = globalConfig.getCharacterTeam(slot)
-        if (m == null) {
-            Text("Hueco ${slot + 1} libre", fontSize = 12.sp, color = gray)
-        } else {
+        if (m != null) {
             val dmg = result.hits.filter { it.owner == m.name }.sumOf { it.damage.toDouble() }.toFloat()
             val dps = if (result.seconds > 0f) dmg / result.seconds else 0f
             Row(
@@ -184,6 +181,11 @@ private fun TeamSection(main: Character, result: RotationResult) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(m.name + if (slot == 0) " ★" else "", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1)
                         Text(formatDps(dps), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
+                        ArtifactType.entries.forEach { slot ->
+                            ArtifactPieceIcon(m.artifacts.artifactsMap[slot]?.set, slot, Modifier.size(28.dp))
+                        }
                     }
                     Text(
                         "Nv. ${m.level} · C${m.constelacion} · ${m.currentWeapon.name} R${m.currentWeapon.refinement}",
@@ -200,6 +202,8 @@ private fun TeamSection(main: Character, result: RotationResult) {
                 }
                 WeaponIcon(m.currentWeapon, Modifier.size(36.dp))
             }
+        } else {
+//            Text("Hueco ${slot + 1} libre", fontSize = 12.sp, color = gray)
         }
     }
 }
@@ -238,36 +242,6 @@ private fun KindSection(result: RotationResult) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             KindBadge(kind, 28.dp)
             DamageBar(kind.shortName(), formatDamage(damage), (damage / result.total).coerceIn(0f, 1f), Modifier.weight(1f), kind.color())
-        }
-    }
-}
-
-// ---------------- artefactos ----------------
-@Composable
-private fun ArtifactsSection(team: List<Character>) {
-    team.forEach { m ->
-        val arts = m.artifacts
-        val sets = arts.artifactsMap.values.groupingBy { it.set }.eachCount().filter { it.key.isNotBlank() && it.value >= 2 }
-        val stats = arts.stats
-        val cv = 2f * stats[StatType.CritRate] + stats[StatType.CritDMG]
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            CharacterIcon(m, Modifier.size(34.dp))
-            Column(Modifier.weight(1f)) {
-                Text(m.name, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
-                Text(
-                    if (sets.isEmpty()) "Sin bonos de conjunto" else sets.entries.joinToString(" · ") { "${it.key} (${it.value})" },
-                    fontSize = 11.sp, color = gray, maxLines = 1, overflow = TextOverflow.Ellipsis
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
-                    ArtifactType.entries.forEach { slot ->
-                        ArtifactPieceIcon(arts.artifactsMap[slot]?.set, slot, Modifier.size(28.dp))
-                    }
-                }
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                Text("${arts.artifactsMap.size}/5", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)
-                Text("VC ${"%.0f".format(cv)}", fontSize = 11.sp, color = gray)
-            }
         }
     }
 }

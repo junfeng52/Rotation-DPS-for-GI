@@ -11,5 +11,6 @@ object Neuvillette : Character(
     gender = Gender.Male,
     element = ElementType.Hydro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.neuvillette
+    imageId = R.drawable.neuvillette,
+    splashArtId = R.drawable.splash_neuvillette
 )

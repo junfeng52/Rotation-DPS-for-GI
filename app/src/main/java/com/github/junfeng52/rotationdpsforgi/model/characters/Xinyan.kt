@@ -11,5 +11,6 @@ object Xinyan : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.xinyan
+    imageId = R.drawable.xinyan,
+    splashArtId = R.drawable.splash_xinyan
 )

@@ -11,5 +11,6 @@ object Noelle : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.noelle
+    imageId = R.drawable.noelle,
+    splashArtId = R.drawable.splash_noelle
 )

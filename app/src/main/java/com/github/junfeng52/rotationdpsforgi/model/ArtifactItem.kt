@@ -24,6 +24,9 @@ data class ArtifactItem(
 ) {
     val mainValue: Float get() = ArtifactTables.mainValue(rarity, main, level)
 
+    /** Imagen de la pieza según su conjunto (null si no existe esa pieza en el conjunto). */
+    val imageId: Int? get() = ArtifactSetImages.of(set, slot)
+
     /** Valor crítico: 2 × prob. crit. + daño crit. */
     val critValue: Float
         get() = subs.sumOf { s ->

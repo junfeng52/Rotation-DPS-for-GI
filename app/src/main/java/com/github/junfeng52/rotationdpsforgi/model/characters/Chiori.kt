@@ -11,5 +11,6 @@ object Chiori : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.chiori
+    imageId = R.drawable.chiori,
+    splashArtId = R.drawable.splash_chiori
 )

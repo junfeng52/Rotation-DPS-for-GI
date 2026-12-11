@@ -11,5 +11,6 @@ object Lisa : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.lisa
+    imageId = R.drawable.lisa,
+    splashArtId = R.drawable.splash_lisa
 )

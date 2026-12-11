@@ -11,5 +11,6 @@ object Sethos : Character(
     gender = Gender.Male,
     element = ElementType.Electro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.sethos
+    imageId = R.drawable.sethos,
+    splashArtId = R.drawable.splash_sethos
 )

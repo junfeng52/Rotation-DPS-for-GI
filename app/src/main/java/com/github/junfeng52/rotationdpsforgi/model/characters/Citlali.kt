@@ -11,5 +11,6 @@ object Citlali : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.citlali
+    imageId = R.drawable.citlali,
+    splashArtId = R.drawable.splash_citlali
 )

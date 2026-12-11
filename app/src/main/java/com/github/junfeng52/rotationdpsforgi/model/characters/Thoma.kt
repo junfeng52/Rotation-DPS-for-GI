@@ -11,5 +11,6 @@ object Thoma : Character(
     gender = Gender.Male,
     element = ElementType.Pyro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.thoma
+    imageId = R.drawable.thoma,
+    splashArtId = R.drawable.splash_thoma
 )

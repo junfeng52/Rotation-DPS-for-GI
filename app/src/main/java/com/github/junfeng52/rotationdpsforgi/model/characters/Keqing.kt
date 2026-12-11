@@ -11,5 +11,6 @@ object Keqing : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.keqing
+    imageId = R.drawable.keqing,
+    splashArtId = R.drawable.splash_keqing
 )

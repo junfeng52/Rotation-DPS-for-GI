@@ -11,5 +11,6 @@ object Prune : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.prune
+    imageId = R.drawable.prune,
+    splashArtId = R.drawable.splash_prune
 )

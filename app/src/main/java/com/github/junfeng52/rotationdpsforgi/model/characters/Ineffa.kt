@@ -11,5 +11,6 @@ object Ineffa : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.ineffa
+    imageId = R.drawable.ineffa,
+    splashArtId = R.drawable.splash_ineffa
 )

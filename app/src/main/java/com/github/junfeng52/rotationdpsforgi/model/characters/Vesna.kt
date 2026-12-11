@@ -11,5 +11,6 @@ object Vesna : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.vesna
+    imageId = R.drawable.vesna,
+    splashArtId = R.drawable.splash_vesna
 )

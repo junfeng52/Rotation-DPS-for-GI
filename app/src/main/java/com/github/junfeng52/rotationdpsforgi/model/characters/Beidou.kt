@@ -11,5 +11,6 @@ object Beidou : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.beidou
+    imageId = R.drawable.beidou,
+    splashArtId = R.drawable.splash_beidou
 )

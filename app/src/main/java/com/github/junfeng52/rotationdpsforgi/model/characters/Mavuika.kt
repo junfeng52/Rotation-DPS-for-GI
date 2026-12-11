@@ -11,5 +11,6 @@ object Mavuika : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.mavuika
+    imageId = R.drawable.mavuika,
+    splashArtId = R.drawable.splash_mavuika
 )

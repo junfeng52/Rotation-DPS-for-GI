@@ -11,5 +11,6 @@ object Gaming : Character(
     gender = Gender.Male,
     element = ElementType.Pyro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.gaming
+    imageId = R.drawable.gaming,
+    splashArtId = R.drawable.splash_gaming
 )

@@ -11,5 +11,6 @@ object Linnea : Character(
     gender = Gender.Female,
     element = ElementType.Geo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.linnea
+    imageId = R.drawable.linnea,
+    splashArtId = R.drawable.splash_linnea
 )

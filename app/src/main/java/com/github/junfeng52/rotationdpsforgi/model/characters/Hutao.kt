@@ -11,5 +11,6 @@ object Hutao : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.hutao
+    imageId = R.drawable.hutao,
+    splashArtId = R.drawable.splash_hutao
 )

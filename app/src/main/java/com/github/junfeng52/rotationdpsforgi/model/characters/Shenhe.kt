@@ -11,5 +11,6 @@ object Shenhe : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.shenhe
+    imageId = R.drawable.shenhe,
+    splashArtId = R.drawable.splash_shenhe
 )

@@ -11,5 +11,6 @@ object Eula : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.eula
+    imageId = R.drawable.eula,
+    splashArtId = R.drawable.splash_eula
 )

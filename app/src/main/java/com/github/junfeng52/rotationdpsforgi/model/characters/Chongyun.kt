@@ -11,5 +11,6 @@ object Chongyun : Character(
     gender = Gender.Male,
     element = ElementType.Cryo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.chongyun
+    imageId = R.drawable.chongyun,
+    splashArtId = R.drawable.splash_chongyun
 )

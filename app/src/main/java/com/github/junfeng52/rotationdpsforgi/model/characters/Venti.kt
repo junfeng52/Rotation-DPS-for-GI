@@ -11,5 +11,6 @@ object Venti : Character(
     gender = Gender.Male,
     element = ElementType.Anemo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.venti
+    imageId = R.drawable.venti,
+    splashArtId = R.drawable.splash_venti
 )

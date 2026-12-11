@@ -11,5 +11,6 @@ object Skirk : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.skirk
+    imageId = R.drawable.skirk,
+    splashArtId = R.drawable.splash_skirk
 )

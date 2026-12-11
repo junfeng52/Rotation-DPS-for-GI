@@ -11,5 +11,6 @@ object Razor : Character(
     gender = Gender.Male,
     element = ElementType.Electro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.razor
+    imageId = R.drawable.razor,
+    splashArtId = R.drawable.splash_razor
 )

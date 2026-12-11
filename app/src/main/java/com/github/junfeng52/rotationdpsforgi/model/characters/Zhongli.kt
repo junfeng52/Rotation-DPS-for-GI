@@ -11,5 +11,6 @@ object Zhongli : Character(
     gender = Gender.Male,
     element = ElementType.Geo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.zhongli
+    imageId = R.drawable.zhongli,
+    splashArtId = R.drawable.splash_zhongli
 )

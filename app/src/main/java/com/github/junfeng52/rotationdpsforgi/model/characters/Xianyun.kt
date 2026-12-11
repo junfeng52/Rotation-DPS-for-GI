@@ -11,5 +11,6 @@ object Xianyun : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.xianyun
+    imageId = R.drawable.xianyun,
+    splashArtId = R.drawable.splash_xianyun
 )

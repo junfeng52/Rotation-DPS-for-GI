@@ -11,5 +11,6 @@ object Qiqi : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.qiqi
+    imageId = R.drawable.qiqi,
+    splashArtId = R.drawable.splash_qiqi
 )

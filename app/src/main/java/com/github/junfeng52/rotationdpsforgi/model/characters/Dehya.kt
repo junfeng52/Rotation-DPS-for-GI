@@ -11,5 +11,6 @@ object Dehya : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.dehya
+    imageId = R.drawable.dehya,
+    splashArtId = R.drawable.splash_dehya
 )

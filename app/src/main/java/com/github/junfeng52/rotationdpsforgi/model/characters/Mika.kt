@@ -11,5 +11,6 @@ object Mika : Character(
     gender = Gender.Male,
     element = ElementType.Cryo,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.mika
+    imageId = R.drawable.mika,
+    splashArtId = R.drawable.splash_mika
 )

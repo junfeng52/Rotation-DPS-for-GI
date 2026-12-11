@@ -11,5 +11,6 @@ object Ganyu : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.ganyu
+    imageId = R.drawable.ganyu,
+    splashArtId = R.drawable.splash_ganyu
 )

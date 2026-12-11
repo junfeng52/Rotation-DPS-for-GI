@@ -11,5 +11,6 @@ object Ororon : Character(
     gender = Gender.Male,
     element = ElementType.Electro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.ororon
+    imageId = R.drawable.ororon,
+    splashArtId = R.drawable.splash_ororon
 )

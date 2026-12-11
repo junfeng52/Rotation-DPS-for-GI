@@ -11,5 +11,6 @@ object Iansan : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.iansan
+    imageId = R.drawable.iansan,
+    splashArtId = R.drawable.splash_iansan
 )

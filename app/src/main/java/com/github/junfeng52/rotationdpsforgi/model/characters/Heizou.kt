@@ -11,5 +11,6 @@ object Heizou : Character(
     gender = Gender.Male,
     element = ElementType.Anemo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.heizou
+    imageId = R.drawable.heizou,
+    splashArtId = R.drawable.splash_heizou
 )

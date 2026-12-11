@@ -11,5 +11,6 @@ object Amber : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.amber
+    imageId = R.drawable.amber,
+    splashArtId = R.drawable.splash_amber
 )

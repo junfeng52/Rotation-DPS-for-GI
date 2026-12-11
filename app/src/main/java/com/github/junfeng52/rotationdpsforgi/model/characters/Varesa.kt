@@ -11,5 +11,6 @@ object Varesa : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.varesa
+    imageId = R.drawable.varesa,
+    splashArtId = R.drawable.splash_varesa
 )

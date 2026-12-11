@@ -11,5 +11,6 @@ object Kirara : Character(
     gender = Gender.Female,
     element = ElementType.Dendro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.kirara
+    imageId = R.drawable.kirara,
+    splashArtId = R.drawable.splash_kirara
 )

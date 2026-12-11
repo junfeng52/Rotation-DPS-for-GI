@@ -11,5 +11,6 @@ object Yelan : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.yelan
+    imageId = R.drawable.yelan,
+    splashArtId = R.drawable.splash_yelan
 )

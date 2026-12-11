@@ -1,5 +1,10 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
+import com.github.junfeng52.rotationdpsforgi.model.GameIcons
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -59,7 +64,15 @@ fun CharacterScreen(character: Character) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column {
                 Text(character.name, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-                Text("${character.element.name} · ${character.weaponType.name}", color = gray)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        painter = painterResource(character.weaponType.iconId),
+                        contentDescription = character.weaponType.name,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text("${character.element.name} · ${character.weaponType.name}", color = gray)
+                }
             }
 
             Button(
@@ -67,7 +80,7 @@ fun CharacterScreen(character: Character) {
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Usar como personaje principal") }
 
-            MenuCard("Nivel y constelación") {
+            MenuCard("Nivel y constelación", icon = GameIcons.herosWit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberField("Nivel", character.level.toFloat(), Modifier.weight(1f)) { character.level = it.toInt().coerceIn(1, 90) }
                     NumberField("Constelación", character.constelacion.toFloat(), Modifier.weight(1f)) { character.constelacion = it.toInt().coerceIn(0, 6) }
@@ -103,10 +116,18 @@ fun CharacterScreen(character: Character) {
                 }
             }
 
-            MenuCard("Arma") {
+            MenuCard("Arma", icon = character.weaponType.iconId) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    WeaponIcon(weapon, Modifier.size(64.dp))
+                    Column {
+                        Text(weapon.name, fontWeight = FontWeight.Bold)
+                        Text("${weapon.rarity}★ · ${weapon.type.name}", fontSize = 12.sp, color = gray)
+                    }
+                }
                 DropdownField(
                     label = "Arma", options = entries, selected = entries.firstOrNull { it.key == weapon.key } ?: entries.first(),
-                    text = { "${it.rarity}★ ${it.name}" }, modifier = Modifier.fillMaxWidth()
+                    text = { "${it.rarity}★ ${it.name}" }, modifier = Modifier.fillMaxWidth(),
+                    icon = { it.iconId }
                 ) { character.currentWeapon = it.create() }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberField("Nivel", weapon.level.toFloat(), Modifier.weight(1f)) { weapon.level = it.toInt().coerceIn(1, weapon.maxLevel) }

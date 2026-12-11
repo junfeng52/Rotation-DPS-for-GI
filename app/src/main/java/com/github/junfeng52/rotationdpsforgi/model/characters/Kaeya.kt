@@ -11,5 +11,6 @@ object Kaeya : Character(
     gender = Gender.Male,
     element = ElementType.Cryo,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.kaeya
+    imageId = R.drawable.kaeya,
+    splashArtId = R.drawable.splash_kaeya
 )

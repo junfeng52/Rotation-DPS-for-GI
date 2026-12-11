@@ -11,5 +11,6 @@ object Kokomi : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.kokomi
+    imageId = R.drawable.kokomi,
+    splashArtId = R.drawable.splash_kokomi
 )

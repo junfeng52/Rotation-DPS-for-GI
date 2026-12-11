@@ -1,5 +1,9 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
+import com.github.junfeng52.rotationdpsforgi.ui.component.WeaponIcon
+import com.github.junfeng52.rotationdpsforgi.model.GameIcons
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,7 +73,16 @@ private fun TeamSlot(slot: Int) {
                     )
                 },
             contentAlignment = Alignment.Center
-        ) { Text("+ Añadir personaje", color = color, fontWeight = FontWeight.SemiBold) }
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Image(
+                    painter = painterResource(GameIcons.teamSlot(slot)),
+                    contentDescription = "Hueco ${slot + 1}",
+                    modifier = Modifier.size(28.dp)
+                )
+                Text("+ Añadir personaje", color = color, fontWeight = FontWeight.SemiBold)
+            }
+        }
     } else {
         MemberCard(character, slot) { selecting = true }
     }
@@ -91,7 +104,10 @@ private fun MemberCard(c: Character, slot: Int, onChange: () -> Unit) {
     val entries = WeaponCatalog.ofType(c.weaponType)
     val gray = Color(0xFF9CA3AF)
 
-    MenuCard(if (slot == 0) "Principal" else "Miembro $slot") {
+    MenuCard(
+        if (slot == 0) "Principal" else "Miembro $slot",
+        icon = GameIcons.teamSlot(slot, main = slot == 0)
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             CharacterIcon(c, Modifier.size(56.dp).clickable { onChange() })
             Column(Modifier.weight(1f)) {
@@ -115,9 +131,11 @@ private fun MemberCard(c: Character, slot: Int, onChange: () -> Unit) {
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
+            WeaponIcon(weapon, Modifier.size(44.dp))
             DropdownField(
                 label = "Arma", options = entries, selected = entries.firstOrNull { it.key == weapon.key } ?: entries.first(),
-                text = { "${it.rarity}★ ${it.name}" }, modifier = Modifier.weight(2.4f)
+                text = { "${it.rarity}★ ${it.name}" }, modifier = Modifier.weight(2.4f),
+                icon = { it.iconId }, iconOnSelected = false
             ) { c.currentWeapon = it.create() }
             CompactField("Nv", weapon.level.toFloat(), Modifier.weight(0.9f)) { weapon.level = it.toInt().coerceIn(1, weapon.maxLevel) }
             CompactField("R", weapon.refinement.toFloat(), Modifier.weight(0.7f)) { weapon.refinement = it.toInt().coerceIn(1, 5) }

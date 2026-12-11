@@ -11,5 +11,6 @@ object Aloy : Character(
     gender = Gender.Female,
     element = ElementType.Cryo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.aloy
+    imageId = R.drawable.aloy,
+    splashArtId = R.drawable.splash_aloy
 )

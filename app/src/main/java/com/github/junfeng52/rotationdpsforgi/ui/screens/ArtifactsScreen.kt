@@ -1,5 +1,10 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
+import com.github.junfeng52.rotationdpsforgi.model.GameIcons
+import com.github.junfeng52.rotationdpsforgi.model.ArtifactSetImages
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -89,11 +94,16 @@ fun ArtifactsScreen() {
         modifier = Modifier.verticalScroll(rememberScrollState()).padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        MenuCard("Artefactos · ${character.name}") {
+        MenuCard("Artefactos · ${character.name}", icon = GameIcons.condensedResin) {
             Text("Piezas equipadas: $equipped/5", fontWeight = FontWeight.Bold)
             character.artifacts.artifactsMap.values.groupingBy { it.set }.eachCount()
                 .filter { it.key.isNotEmpty() }
-                .forEach { (set, n) -> Text("$set ($n)", fontSize = 12.sp, color = Color(0xFF9CA3AF)) }
+                .forEach { (set, n) ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        ArtifactSetImages.icon(set)?.let { Image(painterResource(it), contentDescription = null, modifier = Modifier.size(24.dp)) }
+                        Text("$set ($n)", fontSize = 12.sp, color = Color(0xFF9CA3AF))
+                    }
+                }
             Text(
                 "Los valores se aplican directamente al cálculo de DPS.",
                 fontSize = 12.sp, color = Color(0xFF9CA3AF)
@@ -109,18 +119,21 @@ private fun ArtifactSlot(character: com.github.junfeng52.rotationdpsforgi.model.
     val mainStat = artifact?.mainStats?.values?.keys?.firstOrNull()
     var showSubs by remember { mutableStateOf(false) }
 
-    MenuCard(type.displayName()) {
-        DropdownField(
-            label = "Principal",
-            options = listOf<StatType?>(null) + mainOptions(type),
-            selected = mainStat,
-            text = { it?.label() ?: "Sin equipar" },
-            modifier = Modifier.fillMaxWidth()
-        ) { choice ->
-            if (choice == null) character.artifacts.remove(type)
-            else character.artifacts.add(
-                Artifact(type, statsOf(choice to defaultMain(choice)), artifact?.subStats ?: Stats(), artifact?.set ?: "")
-            )
+    MenuCard(type.displayName(), icon = type.iconId, iconTint = MaterialTheme.colorScheme.secondary) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            ArtifactPieceIcon(artifact?.set, type, Modifier.size(64.dp))
+            DropdownField(
+                label = "Principal",
+                options = listOf<StatType?>(null) + mainOptions(type),
+                selected = mainStat,
+                text = { it?.label() ?: "Sin equipar" },
+                modifier = Modifier.weight(1f)
+            ) { choice ->
+                if (choice == null) character.artifacts.remove(type)
+                else character.artifacts.add(
+                    Artifact(type, statsOf(choice to defaultMain(choice)), artifact?.subStats ?: Stats(), artifact?.set ?: "")
+                )
+            }
         }
 
         if (artifact != null && mainStat != null) {
@@ -130,7 +143,8 @@ private fun ArtifactSlot(character: com.github.junfeng52.rotationdpsforgi.model.
                     options = listOf("") + GameData.sets.map { it.name },
                     selected = artifact.set,
                     text = { it.ifEmpty { "Sin conjunto" } },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    icon = { ArtifactSetImages.icon(it) }
                 ) { character.artifacts.add(artifact.copy(set = it)) }
             }
             NumberField("Valor principal", artifact.mainStats[mainStat], Modifier.fillMaxWidth()) { v ->

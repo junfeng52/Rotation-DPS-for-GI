@@ -11,5 +11,6 @@ object Aino : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.aino
+    imageId = R.drawable.aino,
+    splashArtId = R.drawable.splash_aino
 )

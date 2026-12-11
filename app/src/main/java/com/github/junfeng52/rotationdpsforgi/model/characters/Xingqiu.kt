@@ -11,5 +11,6 @@ object Xingqiu : Character(
     gender = Gender.Male,
     element = ElementType.Hydro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.xingqiu
+    imageId = R.drawable.xingqiu,
+    splashArtId = R.drawable.splash_xingqiu
 )

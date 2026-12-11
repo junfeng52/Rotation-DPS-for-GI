@@ -11,5 +11,6 @@ object Arlecchino : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.arlecchino
+    imageId = R.drawable.arlecchino,
+    splashArtId = R.drawable.splash_arlecchino
 )

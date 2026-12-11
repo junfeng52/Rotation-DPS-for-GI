@@ -11,5 +11,6 @@ object Nicole : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.nicole
+    imageId = R.drawable.nicole,
+    splashArtId = R.drawable.splash_nicole
 )

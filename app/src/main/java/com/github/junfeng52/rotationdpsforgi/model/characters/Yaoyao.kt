@@ -11,5 +11,6 @@ object Yaoyao : Character(
     gender = Gender.Female,
     element = ElementType.Dendro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.yaoyao
+    imageId = R.drawable.yaoyao,
+    splashArtId = R.drawable.splash_yaoyao
 )

@@ -11,5 +11,6 @@ object Kuki : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.kuki
+    imageId = R.drawable.kuki,
+    splashArtId = R.drawable.splash_kuki
 )

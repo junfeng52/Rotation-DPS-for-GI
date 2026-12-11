@@ -11,5 +11,6 @@ object Faruzan : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.faruzan
+    imageId = R.drawable.faruzan,
+    splashArtId = R.drawable.splash_faruzan
 )

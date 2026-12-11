@@ -11,5 +11,6 @@ object Xiangling : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Polearm,
-    imageId = R.drawable.xiangling
+    imageId = R.drawable.xiangling,
+    splashArtId = R.drawable.splash_xiangling
 )

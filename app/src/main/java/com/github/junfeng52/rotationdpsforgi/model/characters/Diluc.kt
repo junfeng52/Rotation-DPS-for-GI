@@ -11,5 +11,6 @@ object Diluc : Character(
     gender = Gender.Male,
     element = ElementType.Pyro,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.diluc
+    imageId = R.drawable.diluc,
+    splashArtId = R.drawable.splash_diluc
 )

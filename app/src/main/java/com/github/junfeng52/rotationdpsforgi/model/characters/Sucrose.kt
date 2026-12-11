@@ -11,5 +11,6 @@ object Sucrose : Character(
     gender = Gender.Female,
     element = ElementType.Anemo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.sucrose
+    imageId = R.drawable.sucrose,
+    splashArtId = R.drawable.splash_sucrose
 )

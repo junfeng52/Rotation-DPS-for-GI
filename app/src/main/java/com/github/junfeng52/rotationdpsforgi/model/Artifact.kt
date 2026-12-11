@@ -10,4 +10,8 @@ data class Artifact(
 ) {
     val stats: Stats
         get() = mainStats + subStats
+
+    /** Imagen de la pieza según su conjunto (null si no hay conjunto o no existe esa pieza). */
+    val imageId: Int?
+        get() = ArtifactSetImages.of(set, type)
 }

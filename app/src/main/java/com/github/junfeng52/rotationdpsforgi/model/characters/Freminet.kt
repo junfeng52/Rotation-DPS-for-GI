@@ -11,5 +11,6 @@ object Freminet : Character(
     gender = Gender.Male,
     element = ElementType.Cryo,
     weaponType = WeaponType.Claymore,
-    imageId = R.drawable.freminet
+    imageId = R.drawable.freminet,
+    splashArtId = R.drawable.splash_freminet
 )

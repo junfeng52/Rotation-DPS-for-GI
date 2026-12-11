@@ -11,5 +11,6 @@ object Tartaglia : Character(
     gender = Gender.Male,
     element = ElementType.Hydro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.tartaglia
+    imageId = R.drawable.tartaglia,
+    splashArtId = R.drawable.splash_tartaglia
 )

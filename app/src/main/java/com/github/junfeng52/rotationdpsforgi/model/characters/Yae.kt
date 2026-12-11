@@ -11,5 +11,6 @@ object Yae : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.yae
+    imageId = R.drawable.yae,
+    splashArtId = R.drawable.splash_yae
 )

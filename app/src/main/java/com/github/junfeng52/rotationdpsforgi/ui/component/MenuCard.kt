@@ -1,6 +1,8 @@
 package com.github.junfeng52.rotationdpsforgi.ui.component
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -20,6 +23,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,6 +35,9 @@ import androidx.compose.ui.unit.sp
 fun MenuCard(
     title: String,
     modifier: Modifier = Modifier,
+    /** Icono opcional a la izquierda del título. Con [iconTint] se tiñe (útil para siluetas blancas). */
+    @DrawableRes icon: Int? = null,
+    iconTint: Color? = null,
     content: @Composable () -> Unit
 ) {
     val primary = MaterialTheme.colorScheme.primary
@@ -46,6 +55,15 @@ fun MenuCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.width(4.dp).height(16.dp).clip(RoundedCornerShape(2.dp)).background(primary))
                 Spacer(Modifier.width(8.dp))
+                if (icon != null) {
+                    Image(
+                        painter = painterResource(icon),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                        colorFilter = iconTint?.let { ColorFilter.tint(it) }
+                    )
+                    Spacer(Modifier.width(6.dp))
+                }
                 Text(title, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             }
             content()

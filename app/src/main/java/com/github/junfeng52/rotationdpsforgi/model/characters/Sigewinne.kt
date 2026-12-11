@@ -11,5 +11,6 @@ object Sigewinne : Character(
     gender = Gender.Female,
     element = ElementType.Hydro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.sigewinne
+    imageId = R.drawable.sigewinne,
+    splashArtId = R.drawable.splash_sigewinne
 )

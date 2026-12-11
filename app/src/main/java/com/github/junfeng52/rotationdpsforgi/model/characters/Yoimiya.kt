@@ -11,5 +11,6 @@ object Yoimiya : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.yoimiya
+    imageId = R.drawable.yoimiya,
+    splashArtId = R.drawable.splash_yoimiya
 )

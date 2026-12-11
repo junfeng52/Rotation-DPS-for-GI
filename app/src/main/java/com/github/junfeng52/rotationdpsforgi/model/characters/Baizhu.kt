@@ -11,5 +11,6 @@ object Baizhu : Character(
     gender = Gender.Male,
     element = ElementType.Dendro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.baizhu
+    imageId = R.drawable.baizhu,
+    splashArtId = R.drawable.splash_baizhu
 )

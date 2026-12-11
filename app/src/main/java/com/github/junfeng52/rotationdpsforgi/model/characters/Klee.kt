@@ -11,5 +11,6 @@ object Klee : Character(
     gender = Gender.Female,
     element = ElementType.Pyro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.klee
+    imageId = R.drawable.klee,
+    splashArtId = R.drawable.splash_klee
 )

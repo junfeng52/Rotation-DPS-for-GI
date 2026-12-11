@@ -11,5 +11,6 @@ object Wanderer : Character(
     gender = Gender.Male,
     element = ElementType.Anemo,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.wanderer
+    imageId = R.drawable.wanderer,
+    splashArtId = R.drawable.splash_wanderer
 )

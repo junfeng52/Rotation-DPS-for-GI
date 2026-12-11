@@ -11,5 +11,6 @@ object Lumine : Character(
     gender = Gender.Female,
     element = ElementType.Elementless,
     weaponType = WeaponType.Sword,
-    imageId = R.drawable.lumine
+    imageId = R.drawable.lumine,
+    splashArtId = R.drawable.splash_lumine
 )

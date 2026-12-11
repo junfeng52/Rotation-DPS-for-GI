@@ -11,5 +11,6 @@ object Dahlia : Character(
     gender = Gender.Male,
     element = ElementType.Hydro,
     weaponType = WeaponType.Catalyst,
-    imageId = R.drawable.dahlia
+    imageId = R.drawable.dahlia,
+    splashArtId = R.drawable.splash_dahlia
 )

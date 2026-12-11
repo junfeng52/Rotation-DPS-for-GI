@@ -11,5 +11,6 @@ object Fischl : Character(
     gender = Gender.Female,
     element = ElementType.Electro,
     weaponType = WeaponType.Bow,
-    imageId = R.drawable.fischl
+    imageId = R.drawable.fischl,
+    splashArtId = R.drawable.splash_fischl
 )

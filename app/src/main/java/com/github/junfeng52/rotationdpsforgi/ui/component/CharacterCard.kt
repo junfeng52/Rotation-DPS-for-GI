@@ -3,6 +3,7 @@ package com.github.junfeng52.rotationdpsforgi.ui.component
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -46,6 +47,7 @@ fun CharacterCard(character: Character, modifier: Modifier = Modifier) {
                 contentDescription = character.name,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
+                    .aspectRatio((7.0/9.0).toFloat())
                     .fillMaxWidth()
             )
             Text(

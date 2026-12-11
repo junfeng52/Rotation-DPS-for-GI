@@ -29,8 +29,7 @@ abstract class Character(
 
     /** Solo importa en los niveles límite (20, 40, 50, 60, 70, 80): indica si ya ascendió. */
     var promoted by mutableStateOf(false)
-    var ascension: Int = 0
-        get() = Ascension.of(level, promoted)
+    val ascension: Int get() = Ascension.of(level, promoted)
     var constelacion by mutableStateOf(0)
 
     // Valores de reserva si no hubiera datos del personaje en characters.json.

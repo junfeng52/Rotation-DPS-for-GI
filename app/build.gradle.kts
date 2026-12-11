@@ -38,7 +38,11 @@ android {
             res.directories.addAll(
                 listOf(
                     "src/main/res",
-                    "src/main/res-icons"
+                    "src/main/res-icon",
+                    "src/main/res-char-image",
+                    "src/main/res-art-image",
+                    "src/main/res-weapon-image",
+                    "src/main/res-splash-art"
                 )
             )
         }

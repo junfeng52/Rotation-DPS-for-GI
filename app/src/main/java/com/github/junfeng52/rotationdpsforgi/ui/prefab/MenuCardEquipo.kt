@@ -21,62 +21,28 @@ import com.github.junfeng52.rotationdpsforgi.ui.screens.CharacterSelection
 fun MenuCardEquipo() {
     var showCharacterSelection by remember { mutableStateOf(false) }
     var selectedSlot: Int by remember { mutableIntStateOf(0) }
+
     MenuCard("Equipo") {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            CharacterIcon(
-                character = globalConfig.currentCharacter,
-                modifier = Modifier
-                    .weight(1f)
-                    .aspectRatio(1f)
-                    .clickable(onClick = {
-                        selectedSlot = 0
-                        showCharacterSelection = true
-                    })
-            )
-            CharacterIcon(
-                character = globalConfig.currentTeam[1],
-                modifier = Modifier
-                    .weight(1f)
-                    .aspectRatio(1f)
-                    .clickable(onClick = {
-                        selectedSlot = 1
-                        showCharacterSelection = true
-                    })
-            )
-            CharacterIcon(
-                character = globalConfig.currentTeam[2],
-                modifier = Modifier
-                    .weight(1f)
-                    .aspectRatio(1f)
-                    .clickable(onClick = {
-                        selectedSlot = 2
-                        showCharacterSelection = true
-                    })
-            )
-            CharacterIcon(
-                character = globalConfig.currentTeam[3],
-                modifier = Modifier
-                    .weight(1f)
-                    .aspectRatio(1f)
-                    .clickable(onClick = {
-                        selectedSlot = 3
-                        showCharacterSelection = true
-                    })
-            )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            (0..3).forEach { slot ->
+                CharacterIcon(
+                    character = globalConfig.getCharacterTeam(slot),
+                    modifier = Modifier
+                        .weight(1f)
+                        .aspectRatio(1f)
+                        .clickable { selectedSlot = slot; showCharacterSelection = true }
+                )
+            }
         }
     }
     if (showCharacterSelection) {
+        val slot = selectedSlot
         CharacterSelection(
             onCloseRequest = { showCharacterSelection = false },
-            onClick = { character ->
-                if (selectedSlot == 0) {
-                    globalConfig.currentCharacter = character
-                } else {
-                    globalConfig.currentTeam[selectedSlot] = character
-                }
-            }
+            onClick = { globalConfig.setCharacterTeam(slot, it) },
+            // un personaje que ya está en otro hueco no se puede elegir (no hay repetidos)
+            excluded = (0..3).filter { it != slot }.mapNotNull { globalConfig.getCharacterTeam(it)?.name }.toSet(),
+            onClear = if (slot > 0 && globalConfig.getCharacterTeam(slot) != null) ({ globalConfig.setCharacterTeam(slot, null) }) else null
         )
     }
 }

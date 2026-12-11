@@ -1,0 +1,19 @@
+package com.github.junfeng52.rotationdpsforgi.model.weapons.bow
+
+import com.github.junfeng52.rotationdpsforgi.enumerator.StatType
+import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
+import com.github.junfeng52.rotationdpsforgi.model.Effect
+import com.github.junfeng52.rotationdpsforgi.model.HitKind
+import com.github.junfeng52.rotationdpsforgi.model.Weapon
+
+/** Disparo rápido */
+class Rust : Weapon(
+    key = "Rust", name = "Herrumbre", type = WeaponType.Bow, rarity = 4,
+    atkInit = 42.401f, atkCurve = "GROW_CURVE_ATTACK_201",
+    ascAtk = listOf(0.0f, 25.9f, 51.9f, 77.8f, 103.7f, 129.7f, 155.6f),
+    subStat = StatType.AtkPer, subInit = 9.0f, subCurve = "GROW_CURVE_CRITICAL_201",
+    effects = listOf(
+        Effect(name = "Disparo rápido · Daño", stat = "DmgBonus", values = listOf(40.0f, 50.0f, 60.0f, 70.0f, 80.0f), appliesTo = HitKind.Normal),
+        Effect(name = "Disparo rápido · Daño", stat = "DmgBonus", values = listOf(-10.0f, -10.0f, -10.0f, -10.0f, -10.0f), appliesTo = HitKind.Charged)
+    )
+)

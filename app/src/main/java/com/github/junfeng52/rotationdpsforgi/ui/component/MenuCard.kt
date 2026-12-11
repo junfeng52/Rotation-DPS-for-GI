@@ -1,41 +1,54 @@
 package com.github.junfeng52.rotationdpsforgi.ui.component
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.material3.Text
+import androidx.compose.ui.unit.sp
 
+/** Tarjeta base de la app: esquinas redondeadas, borde suave del color del elemento y título con acento. */
 @Composable
 fun MenuCard(
     title: String,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
-    OutlinedCard(
-        modifier = modifier,
-        border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+    val primary = MaterialTheme.colorScheme.primary
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, primary.copy(alpha = 0.45f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
-        Surface(
-            modifier = Modifier
-                .padding(start = 15.dp, top = 5.dp, end = 15.dp, bottom = 15.dp),
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = title,
-                    fontWeight = FontWeight.Bold
-                )
-                content()
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.width(4.dp).height(16.dp).clip(RoundedCornerShape(2.dp)).background(primary))
+                Spacer(Modifier.width(8.dp))
+                Text(title, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             }
+            content()
         }
     }
 }

@@ -1,0 +1,7461 @@
+[
+  {
+    "name": "Dull Blade",
+    "type": "Sword",
+    "rarity": 1,
+    "atkInit": 23.245,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Silver Sword",
+    "type": "Sword",
+    "rarity": 2,
+    "atkInit": 32.93,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Cool Steel",
+    "type": "Sword",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 7.66,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Dark Iron Sword",
+    "type": "Sword",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "EM",
+    "statInit": 30.6,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Overloaded",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Fillet Blade",
+    "type": "Sword",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 7.66,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Harbinger of Dawn",
+    "type": "Sword",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 10.2,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Vigorous",
+        "stat": "CritRate",
+        "value": [
+          14.0,
+          17.5,
+          21.0,
+          24.5,
+          28.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Skyrider Sword",
+    "type": "Sword",
+    "rarity": 3,
+    "atkInit": 37.6075,
+    "atkCurve": "ATK 1.4",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "ER",
+    "statInit": 11.3333,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Traveler's Handy Sword",
+    "type": "Sword",
+    "rarity": 3,
+    "atkInit": 39.8751,
+    "atkCurve": "ATK 1.2",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "DefPer",
+    "statInit": 6.3733,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Amenoma Kageuchi",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Blackcliff Longsword",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 8.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Press the Advantage (máx. 3 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          36.0,
+          45.0,
+          54.0,
+          63.0,
+          72.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Calamity of Eshu",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Diffusing Boundary",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      },
+      {
+        "name": "Diffusing Boundary",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Charged",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Cinnabar Spindle",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "DefPer",
+    "statInit": 15.0133,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Emberwell",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Starfire Upon the Snowplains",
+        "stat": "AtkPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Favonius Sword",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 13.3333,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Festering Desire",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Undying Admiration",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Skill"
+      }
+    ]
+  },
+  {
+    "name": "Finale of the Deep",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "An End Sublime",
+        "stat": "AtkPer",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Fleuve Cendre Ferryman",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Ironbone",
+        "stat": "CritRate",
+        "value": [
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0
+        ]
+      },
+      {
+        "name": "Ironbone",
+        "stat": "ER",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Flute of Ezpitzal",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "DefPer",
+    "statInit": 15.0133,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Smoke-and-Mirror Mystery",
+        "stat": "DefPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Heretic's Molten Blade",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Iron Sting",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Infusion Stinger (máx. 2 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Kagotsurube Isshin",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Lion's Roar",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Moonweaver's Dawn",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Secret Silver's Testament",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Burst"
+      }
+    ]
+  },
+  {
+    "name": "New Bough",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Wildgrowth",
+        "stat": "AtkPer",
+        "value": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Wildgrowth",
+        "stat": "AtkPer",
+        "value": [
+          6.0,
+          7.5,
+          9.0,
+          10.5,
+          12.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Prototype Rancour",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 7.5067,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Smashed Stone (máx. 4 acumulaciones)",
+        "stat": "DefPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Royal Longsword",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Focus (máx. 5 acumulaciones)",
+        "stat": "CritRate",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Sacrificial Sword",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 13.3333,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Sapwood Blade",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Serenity's Call",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 13.3333,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Solemn Silence",
+        "stat": "HpPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Silver Light",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Radiance on the Water (máx. 2 acumulaciones)",
+        "stat": "EM",
+        "value": [
+          104.0,
+          130.0,
+          156.0,
+          182.0,
+          208.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Sturdy Bone",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Sword of Descension",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 7.66,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Descension",
+        "stat": "Atk",
+        "value": [
+          66.0,
+          66.0,
+          66.0,
+          66.0,
+          66.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Sword of Narzissenkreuz",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "The Alley Flash",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 45.0687,
+    "atkCurve": "ATK 2.3",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "The Black Sword",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Justice",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Normal"
+      },
+      {
+        "name": "Justice",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Charged"
+      }
+    ]
+  },
+  {
+    "name": "The Dockhand's Assistant",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "The Flute",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Toukabou Shigure",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Wolf-Fang",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Northwind Wolf",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Skill"
+      },
+      {
+        "name": "Northwind Wolf",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Burst"
+      },
+      {
+        "name": "Northwind Wolf",
+        "stat": "CritRate",
+        "value": [
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Xiphos' Moonlight",
+    "type": "Sword",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Absolution",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Deathly Pact",
+        "stat": "CritDMG",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Aquila Favonia",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 9.0,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Falcon's Defiance",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Athame Artis",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Day King's Splendor Solis",
+        "stat": "CritDMG",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ]
+      },
+      {
+        "name": "Day King's Splendor Solis",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Azurelight",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Whitehill's Bestowal",
+        "stat": "AtkPer",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Beyond the Chrysalis",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Dance of Wings Unbound",
+        "stat": "CritDMG",
+        "value": [
+          56.0,
+          72.0,
+          88.0,
+          104.0,
+          120.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Exaiphanes Blade",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Freedom-Sworn",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "EM",
+    "statInit": 43.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Revolutionary Chorale",
+        "stat": "DmgBonus",
+        "value": [
+          10.0,
+          12.5,
+          15.0,
+          17.5,
+          20.0
+        ]
+      },
+      {
+        "name": "Revolutionary Chorale",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Haran Geppaku Futsu",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Honed Flow (máx. 2 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Key of Khaj-Nisut",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "HpPer",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Sunken Song of the Sands",
+        "stat": "HpPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Light of Foliar Incision",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Whitemoon Bristle",
+        "stat": "CritRate",
+        "value": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lightbearing Moonshard",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Legacy of Lang-Gan",
+        "stat": "DefPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mistsplitter Reforged",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Peak Patrol Song",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "DefPer",
+    "statInit": 18.0,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Primordial Jade Cutter",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Protector's Virtue",
+        "stat": "HpPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Skyward Blade",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "ER",
+    "statInit": 12.0,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Sky-Piercing Fang",
+        "stat": "CritRate",
+        "value": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Splendor of Tranquil Waters",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Dawn and Dusk by the Lake (máx. 3 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "appliesTo": "Skill",
+        "defaultOn": false
+      },
+      {
+        "name": "Dawn and Dusk by the Lake (máx. 3 acumulaciones)",
+        "stat": "HpPer",
+        "value": [
+          42.0,
+          52.5,
+          63.0,
+          73.5,
+          84.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Summit Shaper",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 10.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Golden Majesty (máx. 5 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Golden Majesty",
+        "stat": "AtkPer",
+        "value": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Uraku Misugiri",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Brocade Bloom, Shrine Sword",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Normal"
+      },
+      {
+        "name": "Brocade Bloom, Shrine Sword",
+        "stat": "DefPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Whitelake Frostfeather",
+    "type": "Sword",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Waster Greatsword",
+    "type": "Claymore",
+    "rarity": 1,
+    "atkInit": 23.245,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Old Merc's Pal",
+    "type": "Claymore",
+    "rarity": 2,
+    "atkInit": 32.93,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Bloodtainted Greatsword",
+    "type": "Claymore",
+    "rarity": 3,
+    "atkInit": 37.6075,
+    "atkCurve": "ATK 1.4",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "EM",
+    "statInit": 40.8,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Debate Club",
+    "type": "Claymore",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 7.66,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Ferrous Shadow",
+    "type": "Claymore",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "HpPer",
+    "statInit": 7.66,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Unbending",
+        "stat": "DmgBonus",
+        "value": [
+          30.0,
+          35.0,
+          40.0,
+          45.0,
+          50.0
+        ],
+        "appliesTo": "Charged",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Skyrider Greatsword",
+    "type": "Claymore",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 9.56,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Courage (máx. 4 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          24.0,
+          28.0,
+          32.0,
+          36.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "White Iron Greatsword",
+    "type": "Claymore",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "DefPer",
+    "statInit": 9.56,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Akuoumaru",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Watatsumi Wavewalker",
+        "stat": "DmgBonus",
+        "value": [
+          0.12,
+          0.15,
+          0.18,
+          0.21,
+          0.24
+        ],
+        "appliesTo": "Burst",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Blackcliff Slasher",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Press the Advantage (máx. 3 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          36.0,
+          45.0,
+          54.0,
+          63.0,
+          72.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Blade of Atonement",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Repentance and Redemption",
+        "stat": "EM",
+        "value": [
+          64.0,
+          80.0,
+          96.0,
+          112.0,
+          128.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Earth Shaker",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Oath of Qhapaq Nan",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Skill",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Favonius Greatsword",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 13.3333,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Flame-Forged Insight",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Mind in Bloom",
+        "stat": "EM",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Forest Regalia",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Forged by the Golden Melody",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Fruitful Hook",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "The Weight of Falling Branches",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Plunge",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Katsuragikiri Nagamasa",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Samurai Conduct",
+        "stat": "DmgBonus",
+        "value": [
+          6.0,
+          7.5,
+          9.0,
+          10.5,
+          12.0
+        ],
+        "appliesTo": "Skill"
+      }
+    ]
+  },
+  {
+    "name": "Lithic Blade",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Luxurious Sea-Lord",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Oceanic Victory",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "appliesTo": "Burst"
+      }
+    ]
+  },
+  {
+    "name": "Mailed Flower",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 24.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Whispers of Wind and Flower",
+        "stat": "EM",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Makhaira Aquamarine",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Master Key",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 13.3333,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Fall Into Place",
+        "stat": "EM",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Portable Power Saw",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Prototype Archaic",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Rainslasher",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Royal Greatsword",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Focus (máx. 5 acumulaciones)",
+        "stat": "CritRate",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Sacrificial Greatsword",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Serpent Spine",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Snow-Tombed Starsilver",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 7.5067,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Talking Stick",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 4.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "\"The Silver Tongue\"",
+        "stat": "AtkPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "The Bell",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Tidal Shadow",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "White Cruising Wave",
+        "stat": "AtkPer",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "\"Ultimate Overlord's Mega Magic Sword\"",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Melussistance!",
+        "stat": "AtkPer",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Whiteblind",
+    "type": "Claymore",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "DefPer",
+    "statInit": 11.26,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Infusion Blade (máx. 4 acumulaciones)",
+        "stat": "DefPer",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "A Teaspoon of Transcendence",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "White Fairy's Queening",
+        "stat": "AtkPer",
+        "value": [
+          28.0,
+          35.0,
+          42.0,
+          49.0,
+          56.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "A Thousand Blazing Suns",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 49.1377,
+    "atkCurve": "ATK 3.3",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 2.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Sunset Reignites the Dawn",
+        "stat": "CritDMG",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Beacon of the Reed Sea",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Desert Watch",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Desert Watch",
+        "stat": "HpPer",
+        "value": [
+          32.0,
+          40.0,
+          48.0,
+          56.0,
+          64.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Fang of the Mountain King",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 49.1377,
+    "atkCurve": "ATK 3.3",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 2.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Turquoise Hunt (máx. 6 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ],
+        "appliesTo": "Skill",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Gest of the Mighty Wolf",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Indomitable Chivalry",
+        "stat": "DmgBonus",
+        "value": [
+          7.5,
+          9.5,
+          11.5,
+          13.5,
+          15.5
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Indomitable Chivalry (máx. 4 acumulaciones)",
+        "stat": "CritDMG",
+        "value": [
+          30.0,
+          38.0,
+          46.0,
+          54.0,
+          62.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Redhorn Stonethresher",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Gokadaiou Otogibanashi",
+        "stat": "DefPer",
+        "value": [
+          28.0,
+          35.0,
+          42.0,
+          49.0,
+          56.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Skyward Pride",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "ER",
+    "statInit": 8.0,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Sky-ripping Dragon Spine",
+        "stat": "DmgBonus",
+        "value": [
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Song of Broken Pines",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 49.1377,
+    "atkCurve": "ATK 3.3",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 4.5,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Rebel's Banner-Hymn",
+        "stat": "AtkPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "The Unforged",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 10.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Golden Majesty (máx. 5 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Golden Majesty",
+        "stat": "AtkPer",
+        "value": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Verdict",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Many Oaths of Dawn and Dusk",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wolf's Gravestone",
+    "type": "Claymore",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 10.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Wolfish Tracker",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Apprentice's Notes",
+    "type": "Catalyst",
+    "rarity": 1,
+    "atkInit": 23.245,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Pocket Grimoire",
+    "type": "Catalyst",
+    "rarity": 2,
+    "atkInit": 32.93,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Emerald Orb",
+    "type": "Catalyst",
+    "rarity": 3,
+    "atkInit": 39.8751,
+    "atkCurve": "ATK 1.2",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "EM",
+    "statInit": 20.4,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Rapids",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Magic Guide",
+    "type": "Catalyst",
+    "rarity": 3,
+    "atkInit": 37.6075,
+    "atkCurve": "ATK 1.4",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "EM",
+    "statInit": 40.8,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Otherworldly Story",
+    "type": "Catalyst",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "ER",
+    "statInit": 8.5,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Thrilling Tales of Dragon Slayers",
+    "type": "Catalyst",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "HpPer",
+    "statInit": 7.66,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Heritage",
+        "stat": "AtkPer",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Twin Nephrite",
+    "type": "Catalyst",
+    "rarity": 3,
+    "atkInit": 39.8751,
+    "atkCurve": "ATK 1.2",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "CritRate",
+    "statInit": 3.4,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Ash-Graven Drinking Horn",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Ballad of the Boundless Blue",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Azure Skies (máx. 3 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Blackcliff Agate",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Press the Advantage (máx. 3 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          36.0,
+          45.0,
+          54.0,
+          63.0,
+          72.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Blackmarrow Lantern",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 48.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Clash of Kings",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Without Heed for Day nor Night",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Dawning Frost",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Nocturnal Dreams",
+        "stat": "EM",
+        "value": [
+          72.0,
+          90.0,
+          108.0,
+          126.0,
+          144.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Nocturnal Dreams",
+        "stat": "EM",
+        "value": [
+          48.0,
+          60.0,
+          72.0,
+          84.0,
+          96.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Dodoco Tales",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Dodoventure!",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Charged",
+        "defaultOn": false
+      },
+      {
+        "name": "Dodoventure!",
+        "stat": "AtkPer",
+        "value": [
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Echoes of the Heart",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Echo of a Vow",
+        "stat": "EM",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Etherlight Spindlelute",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Last Singer",
+        "stat": "EM",
+        "value": [
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Eye of Perception",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Favonius Codex",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Flowing Purity",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Frostbearer",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Fruit of Fulfillment",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Hakushin Ring",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Mappa Mare",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 24.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Oathsworn Eye",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "People of the Faltering Light",
+        "stat": "ER",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Prototype Amber",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Ring of Yaxche",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Echoes of the Plentiful Land",
+        "stat": "DmgBonus",
+        "value": [
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Royal Grimoire",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Focus (máx. 5 acumulaciones)",
+        "stat": "CritRate",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Sacrificial Fragments",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 48.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Sacrificial Jade",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 8.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Jade Circulation",
+        "stat": "HpPer",
+        "value": [
+          32.0,
+          40.0,
+          48.0,
+          56.0,
+          64.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Solar Pearl",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Solar Shine",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Skill",
+        "defaultOn": false
+      },
+      {
+        "name": "Solar Shine",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Burst",
+        "defaultOn": false
+      },
+      {
+        "name": "Solar Shine",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "The Widsith",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Debut",
+        "stat": "AtkPer",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ]
+      },
+      {
+        "name": "Debut",
+        "stat": "EM",
+        "value": [
+          240.0,
+          300.0,
+          360.0,
+          420.0,
+          480.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Wandering Evenstar",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Waveriding Whirl",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 13.3333,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Fangs Flying To and Fro",
+        "stat": "HpPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Wine and Song",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Ever-Changing",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Winter's Heavy Heart",
+    "type": "Catalyst",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Secrets of Frost",
+        "stat": "EM",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Secrets of Frost",
+        "stat": "AtkPer",
+        "value": [
+          4.8,
+          6.0,
+          7.2,
+          8.4,
+          9.6
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "A Thousand Floating Dreams",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "EM",
+    "statInit": 57.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "A Thousand Nights' Dawnsong",
+        "stat": "EM",
+        "value": [
+          32.0,
+          40.0,
+          48.0,
+          56.0,
+          64.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Angelos' Heptades",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 49.1377,
+    "atkCurve": "ATK 3.3",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 3.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Crown of the Final Scion",
+        "stat": "AtkPer",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cashflow Supervision",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Golden Blood-Tide",
+        "stat": "AtkPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ]
+      },
+      {
+        "name": "Golden Blood-Tide (máx. 3 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          48.0,
+          60.0,
+          72.0,
+          84.0,
+          96.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Crane's Echoing Call",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 49.1377,
+    "atkCurve": "ATK 3.3",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 3.6,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Everlasting Moonglow",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "HpPer",
+    "statInit": 10.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Byakuya Kougetsu",
+        "stat": "HealingBonus",
+        "value": [
+          10.0,
+          12.5,
+          15.0,
+          17.5,
+          20.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hymn of the Maelstrom",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "HpPer",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Rondo of Slumber",
+        "stat": "HealingBonus",
+        "value": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ]
+      },
+      {
+        "name": "Rondo of Slumber",
+        "stat": "HpPer",
+        "value": [
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Rondo of Slumber",
+        "stat": "AtkPer",
+        "value": [
+          75.0,
+          75.0,
+          75.0,
+          75.0,
+          75.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Jadefall's Splendor",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "HpPer",
+    "statInit": 10.8,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Kagura's Verity",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Lost Prayer to the Sacred Winds",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Memory of Dust",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 10.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Golden Majesty (máx. 5 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Golden Majesty",
+        "stat": "AtkPer",
+        "value": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Nightweaver's Looking Glass",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "EM",
+    "statInit": 57.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Millennial Hymn",
+        "stat": "EM",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Nocturne's Curtain Call",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Reliquary of Truth",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Essence of Falsity",
+        "stat": "CritRate",
+        "value": [
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0
+        ]
+      },
+      {
+        "name": "Essence of Falsity",
+        "stat": "EM",
+        "value": [
+          80.0,
+          100.0,
+          120.0,
+          140.0,
+          160.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Essence of Falsity",
+        "stat": "CritDMG",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Skyward Atlas",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Starcaller's Watch",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "EM",
+    "statInit": 57.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Offering Unto Wind and Sun",
+        "stat": "EM",
+        "value": [
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Starsealed Edict",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Dawnstar's Flowing Trail",
+        "stat": "CritDMG",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sunny Morning Sleep-In",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "EM",
+    "statInit": 57.6,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Surf's Up",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Aqua Remembrance",
+        "stat": "HpPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      },
+      {
+        "name": "Aqua Remembrance",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Tome of the Eternal Flow",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Aeon Wave",
+        "stat": "HpPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ]
+      },
+      {
+        "name": "Aeon Wave (máx. 3 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          42.0,
+          54.0,
+          66.0,
+          78.0,
+          90.0
+        ],
+        "appliesTo": "Charged",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Tulaytullah's Remembrance",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Bygone Azure Teardrop",
+        "stat": "DmgBonus",
+        "value": [
+          9.6,
+          12.0,
+          14.4,
+          16.8,
+          19.2
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Vivid Notions",
+    "type": "Catalyst",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Falling Rainbow's Wish",
+        "stat": "AtkPer",
+        "value": [
+          28.0,
+          35.0,
+          42.0,
+          49.0,
+          56.0
+        ]
+      },
+      {
+        "name": "Falling Rainbow's Wish",
+        "stat": "CritDMG",
+        "value": [
+          28.0,
+          35.0,
+          42.0,
+          49.0,
+          56.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Falling Rainbow's Wish",
+        "stat": "CritDMG",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Hunter's Bow",
+    "type": "Bow",
+    "rarity": 1,
+    "atkInit": 23.245,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Seasoned Hunter's Bow",
+    "type": "Bow",
+    "rarity": 2,
+    "atkInit": 32.93,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Messenger",
+    "type": "Bow",
+    "rarity": 3,
+    "atkInit": 39.8751,
+    "atkCurve": "ATK 1.2",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 6.8,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Raven Bow",
+    "type": "Bow",
+    "rarity": 3,
+    "atkInit": 39.8751,
+    "atkCurve": "ATK 1.2",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "EM",
+    "statInit": 20.4,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Recurve Bow",
+    "type": "Bow",
+    "rarity": 3,
+    "atkInit": 37.6075,
+    "atkCurve": "ATK 1.4",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "HpPer",
+    "statInit": 10.2133,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Sharpshooter's Oath",
+    "type": "Bow",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 10.2,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Slingshot",
+    "type": "Bow",
+    "rarity": 3,
+    "atkInit": 37.6075,
+    "atkCurve": "ATK 1.4",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "CritRate",
+    "statInit": 6.8,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Slingshot",
+        "stat": "DmgBonus",
+        "value": [
+          36.0,
+          42.0,
+          48.0,
+          54.0,
+          60.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Alley Hunter",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Blackcliff Warbow",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 8.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Press the Advantage (máx. 3 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          36.0,
+          45.0,
+          54.0,
+          63.0,
+          72.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Breezeborne Refrain",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Viper's Ballad (máx. 3 acumulaciones)",
+        "stat": "ER",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chain Breaker",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Cloudforged",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Compound Bow",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 15.0133,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Infusion Arrow (máx. 4 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Covenant of Frost and Snow",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "DefPer",
+    "statInit": 11.26,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "The Law's Equilibrium",
+        "stat": "EM",
+        "value": [
+          120.0,
+          150.0,
+          180.0,
+          210.0,
+          240.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "End of the Line",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Fading Twilight",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Radiance of the Deeps",
+        "stat": "DmgBonus",
+        "value": [
+          6.0,
+          10.0,
+          14.0,
+          7.5,
+          12.5
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Favonius Warbow",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 13.3333,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Flower-Wreathed Feathers",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Hamayumi",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Full Draw",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Normal"
+      }
+    ]
+  },
+  {
+    "name": "Ibis Piercer",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Jade Vista",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "A Candle Woven From the Night (máx. 3 acumulaciones)",
+        "stat": "EM",
+        "value": [
+          192.0,
+          240.0,
+          288.0,
+          336.0,
+          384.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "King's Squire",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Mitternachts Waltz",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 11.26,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Evernight Duet",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Skill",
+        "defaultOn": false
+      },
+      {
+        "name": "Evernight Duet",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Mouun's Moon",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Watatsumi Wavewalker",
+        "stat": "DmgBonus",
+        "value": [
+          0.12,
+          0.15,
+          0.18,
+          0.21,
+          0.24
+        ],
+        "appliesTo": "Burst",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Predator",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Strong Strike (máx. 2 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      },
+      {
+        "name": "Strong Strike (máx. 2 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          20.0,
+          20.0,
+          20.0,
+          20.0
+        ],
+        "appliesTo": "Charged",
+        "defaultOn": false
+      },
+      {
+        "name": "Strong Strike",
+        "stat": "Atk",
+        "value": [
+          66.0,
+          66.0,
+          66.0,
+          66.0,
+          66.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Prototype Crescent",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Rainbow Serpent's Rain Bow",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Astral Whispers Beyond the Sacred Throne",
+        "stat": "AtkPer",
+        "value": [
+          28.0,
+          35.0,
+          42.0,
+          49.0,
+          56.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Range Gauge",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Royal Bow",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Focus (máx. 5 acumulaciones)",
+        "stat": "CritRate",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Rust",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Rapid Firing",
+        "stat": "DmgBonus",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "appliesTo": "Normal"
+      }
+    ]
+  },
+  {
+    "name": "Sacrificial Bow",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Scion of the Blazing Sun",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 4.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Sequence of Solitude",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Snare Hook",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 13.3333,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Phantom Flash",
+        "stat": "EM",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Song of Stillness",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "The Stringless",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Arrowless Song",
+        "stat": "DmgBonus",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "appliesTo": "Skill"
+      },
+      {
+        "name": "Arrowless Song",
+        "stat": "DmgBonus",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "appliesTo": "Burst"
+      }
+    ]
+  },
+  {
+    "name": "The Viridescent Hunt",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Windblume Ode",
+    "type": "Bow",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 36.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Amos' Bow",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 10.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Strong-Willed",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "appliesTo": "Normal"
+      },
+      {
+        "name": "Strong-Willed",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "appliesTo": "Charged"
+      }
+    ]
+  },
+  {
+    "name": "Aqua Simulacra",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "The Cleansing Form",
+        "stat": "HpPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Astral Vulture's Crimson Plumage",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "The Moonring Sighted",
+        "stat": "DmgBonus",
+        "value": [
+          20.0,
+          48.0,
+          25.0,
+          60.0,
+          30.0
+        ],
+        "appliesTo": "Charged",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Elegy for the End",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "ER",
+    "statInit": 12.0,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "The Parting Refrain",
+        "stat": "EM",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ]
+      },
+      {
+        "name": "The Parting Refrain",
+        "stat": "EM",
+        "value": [
+          100.0,
+          125.0,
+          150.0,
+          175.0,
+          200.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Golden Frostbound Oath",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 19.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Dawn's Salutation Returned",
+        "stat": "DefPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hunter's Path",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Polar Star",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Daylight's Augury",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "appliesTo": "Skill"
+      },
+      {
+        "name": "Daylight's Augury",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "appliesTo": "Burst"
+      },
+      {
+        "name": "Daylight's Augury",
+        "stat": "Atk",
+        "value": [
+          10.0,
+          20.0,
+          30.0,
+          48.0,
+          12.5
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Silvershower Heartstrings",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "HpPer",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Dryas's Nocturne",
+        "stat": "CritRate",
+        "value": [
+          28.0,
+          35.0,
+          42.0,
+          49.0,
+          56.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Skyward Harp",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Echoing Ballad",
+        "stat": "CritDMG",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "The Daybreak Chronicles",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Ode Beyond Time",
+        "stat": "DmgBonus",
+        "value": [
+          60.0,
+          75.0,
+          90.0,
+          105.0,
+          120.0
+        ],
+        "appliesTo": "Burst",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "The First Great Magic",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Parsifal the Great",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Charged"
+      },
+      {
+        "name": "Parsifal the Great",
+        "stat": "AtkPer",
+        "value": [
+          16.0,
+          32.0,
+          48.0,
+          20.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Thundering Pulse",
+    "type": "Bow",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Rule by Thunder",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      },
+      {
+        "name": "Rule by Thunder",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          24.0,
+          40.0,
+          15.0,
+          30.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Beginner's Protector",
+    "type": "Polearm",
+    "rarity": 1,
+    "atkInit": 23.245,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Iron Point",
+    "type": "Polearm",
+    "rarity": 2,
+    "atkInit": 32.93,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      11.7,
+      23.3,
+      35.0,
+      46.7
+    ],
+    "effects": []
+  },
+  {
+    "name": "Black Tassel",
+    "type": "Polearm",
+    "rarity": 3,
+    "atkInit": 37.6075,
+    "atkCurve": "ATK 1.4",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "HpPer",
+    "statInit": 10.2133,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "Halberd",
+    "type": "Polearm",
+    "rarity": 3,
+    "atkInit": 39.8751,
+    "atkCurve": "ATK 1.2",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 5.1067,
+    "statCurve": "C1",
+    "effects": []
+  },
+  {
+    "name": "White Tassel",
+    "type": "Polearm",
+    "rarity": 3,
+    "atkInit": 38.7413,
+    "atkCurve": "ATK 1.1",
+    "ascAtk": [
+      0.0,
+      19.5,
+      38.9,
+      58.4,
+      77.8,
+      97.3,
+      116.7
+    ],
+    "stat": "CritRate",
+    "statInit": 5.1,
+    "statCurve": "C1",
+    "effects": [
+      {
+        "name": "Sharp",
+        "stat": "DmgBonus",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "appliesTo": "Normal"
+      }
+    ]
+  },
+  {
+    "name": "Ballad of the Fjords",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Tales of the Tundra",
+        "stat": "EM",
+        "value": [
+          120.0,
+          120.0,
+          120.0,
+          120.0,
+          120.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Blackcliff Pole",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritDMG",
+    "statInit": 12.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Press the Advantage (máx. 3 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          36.0,
+          45.0,
+          54.0,
+          63.0,
+          72.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Crescent Pike",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 7.5067,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Deathmatch",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 8.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Gladiator",
+        "stat": "AtkPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Gladiator",
+        "stat": "AtkPer",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Dialogues of the Desert Sages",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Dragon's Bane",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 48.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Dragonspine Spear",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 41.0671,
+    "atkCurve": "ATK 2.4",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "PhysicalDMG",
+    "statInit": 15.0133,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Favonius Lance",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Footprint of the Rainbow",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "DefPer",
+    "statInit": 11.26,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Pact of Flowing Springs",
+        "stat": "DefPer",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Frostbreath",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "A Cast Real Far",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Kitain Cross Spear",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 24.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Samurai Conduct",
+        "stat": "DmgBonus",
+        "value": [
+          6.0,
+          7.5,
+          9.0,
+          10.5,
+          12.0
+        ],
+        "appliesTo": "Skill"
+      }
+    ]
+  },
+  {
+    "name": "Lithic Spear",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Missive Windspear",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "The Wind Unattained",
+        "stat": "AtkPer",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Moonpiercer",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 24.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Mountain-Bracing Bolt",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Hope Beyond the Peaks",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "appliesTo": "Skill"
+      }
+    ]
+  },
+  {
+    "name": "Prospector's Drill",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Prospector's Shovel",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 9.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Prototype Starglitter",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Magic Affinity (máx. 2 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Normal",
+        "defaultOn": false
+      },
+      {
+        "name": "Magic Affinity (máx. 2 acumulaciones)",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Charged",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Rightful Reward",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "HpPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": []
+  },
+  {
+    "name": "Royal Spear",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 6.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Focus (máx. 5 acumulaciones)",
+        "stat": "CritRate",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Sacrificer's Staff",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 45.0687,
+    "atkCurve": "ATK 2.3",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "CritRate",
+    "statInit": 2.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Untainted Desire (máx. 3 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Song of the Vigil",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "EM",
+    "statInit": 24.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Cadence of Days Gone By",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Tamayuratei no Ohanashi",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 43.7349,
+    "atkCurve": "ATK 2.2",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 6.6667,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Busybody's Running Light",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "\"The Catch\"",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 42.401,
+    "atkCurve": "ATK 2.1",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "ER",
+    "statInit": 10.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Shanty",
+        "stat": "DmgBonus",
+        "value": [
+          16.0,
+          20.0,
+          24.0,
+          28.0,
+          32.0
+        ],
+        "appliesTo": "Burst"
+      }
+    ]
+  },
+  {
+    "name": "Wavebreaker's Fin",
+    "type": "Polearm",
+    "rarity": 4,
+    "atkInit": 45.0687,
+    "atkCurve": "ATK 2.3",
+    "ascAtk": [
+      0.0,
+      25.9,
+      51.9,
+      77.8,
+      103.7,
+      129.7,
+      155.6
+    ],
+    "stat": "AtkPer",
+    "statInit": 3.0,
+    "statCurve": "C2",
+    "effects": [
+      {
+        "name": "Watatsumi Wavewalker",
+        "stat": "DmgBonus",
+        "value": [
+          0.12,
+          0.15,
+          0.18,
+          0.21,
+          0.24
+        ],
+        "appliesTo": "Burst",
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Bloodsoaked Ruins",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Mournful Tribute",
+        "stat": "CritDMG",
+        "value": [
+          28.0,
+          35.0,
+          42.0,
+          49.0,
+          56.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Calamity Queller",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 49.1377,
+    "atkCurve": "ATK 3.3",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 3.6,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Crimson Moon's Semblance",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Disaster and Remorse",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Dolorous Stroke",
+        "stat": "DmgBonus",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "appliesTo": "Normal"
+      },
+      {
+        "name": "Dolorous Stroke",
+        "stat": "DmgBonus",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "appliesTo": "Charged"
+      },
+      {
+        "name": "Dolorous Stroke",
+        "stat": "DmgBonus",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "appliesTo": "Skill"
+      },
+      {
+        "name": "Dolorous Stroke",
+        "stat": "DmgBonus",
+        "value": [
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "appliesTo": "Burst"
+      }
+    ]
+  },
+  {
+    "name": "Engulfing Lightning",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "ER",
+    "statInit": 12.0,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Fractured Halo",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Purifying Crown",
+        "stat": "AtkPer",
+        "value": [
+          24.0,
+          30.0,
+          36.0,
+          42.0,
+          48.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Lumidouce Elegy",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 7.2,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Bright Dawn Overture",
+        "stat": "AtkPer",
+        "value": [
+          15.0,
+          19.0,
+          23.0,
+          27.0,
+          31.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Primordial Jade Winged-Spear",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 4.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Eagle Spear of Justice (máx. 7 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          22.4,
+          27.3,
+          32.2,
+          37.1,
+          42.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Eagle Spear of Justice",
+        "stat": "DmgBonus",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  },
+  {
+    "name": "Skyward Spine",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 47.537,
+    "atkCurve": "ATK 3.2",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "ER",
+    "statInit": 8.0,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Black Wing",
+        "stat": "CritRate",
+        "value": [
+          8.0,
+          10.0,
+          12.0,
+          14.0,
+          16.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Staff of Homa",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Reckless Cinnabar",
+        "stat": "HpPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Staff of the Scarlet Sands",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 44.3358,
+    "atkCurve": "ATK 3.4",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritRate",
+    "statInit": 9.6,
+    "statCurve": "C3",
+    "effects": []
+  },
+  {
+    "name": "Symphonist of Scents",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "CritDMG",
+    "statInit": 14.4,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Seasoned Symphony",
+        "stat": "AtkPer",
+        "value": [
+          12.0,
+          15.0,
+          18.0,
+          21.0,
+          24.0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Vortex Vanquisher",
+    "type": "Polearm",
+    "rarity": 5,
+    "atkInit": 45.9364,
+    "atkCurve": "ATK 3.1",
+    "ascAtk": [
+      0.0,
+      31.1,
+      62.2,
+      93.4,
+      124.5,
+      155.6,
+      186.7
+    ],
+    "stat": "AtkPer",
+    "statInit": 10.8,
+    "statCurve": "C3",
+    "effects": [
+      {
+        "name": "Golden Majesty (máx. 5 acumulaciones)",
+        "stat": "AtkPer",
+        "value": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          40.0
+        ],
+        "defaultOn": false
+      },
+      {
+        "name": "Golden Majesty",
+        "stat": "AtkPer",
+        "value": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "defaultOn": false
+      }
+    ]
+  }
+]

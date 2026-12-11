@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.github.junfeng52.rotationdpsforgi"
-        minSdk = 37
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -38,7 +38,11 @@ android {
             res.directories.addAll(
                 listOf(
                     "src/main/res",
-                    "src/main/res-icons"
+                    "src/main/res-icon",
+                    "src/main/res-char-image",
+                    "src/main/res-art-image",
+                    "src/main/res-weapon-image",
+                    "src/main/res-splash-art"
                 )
             )
         }
@@ -50,6 +54,8 @@ android {
 }
 
 dependencies {
+    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("io.coil-kt.coil3:coil-compose:3.1.0")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

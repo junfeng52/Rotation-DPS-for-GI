@@ -1,5 +1,7 @@
 package com.github.junfeng52.rotationdpsforgi.ui.theme
 
+import androidx.compose.ui.unit.dp
+
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -20,6 +22,11 @@ fun RotationDPSForGITheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = androidx.compose.material3.Shapes(
+            small = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+            medium = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+            large = androidx.compose.foundation.shape.RoundedCornerShape(20.dp)
+        ),
         content = content
     )
 }

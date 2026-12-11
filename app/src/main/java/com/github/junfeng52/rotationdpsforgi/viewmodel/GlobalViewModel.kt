@@ -266,15 +266,31 @@ class GlobalViewModel : ViewModel() {
     var currentCharacter: Character by mutableStateOf(Aether)
     lateinit var navController: NavHostController
 
-    var currentTeam by mutableStateOf<MutableList<Character?>>(MutableList(4) { index -> if (index == 0) currentCharacter else null })
+    val currentTeam = androidx.compose.runtime.mutableStateListOf<Character?>(null, null, null, null)
 
-    fun setCharacterTeam(slot: Int, character: Character) {
+    private fun putSlot(slot: Int, character: Character?) {
         if (slot == 0) {
-            globalConfig.currentCharacter = character
+            if (character != null) currentCharacter = character
         } else {
-            globalConfig.currentTeam[slot] = character
+            currentTeam[slot] = character
         }
     }
+
+    /** Coloca un personaje en un hueco sin repetirlo: si ya estaba en otro hueco, ambos se intercambian. */
+    fun setCharacterTeam(slot: Int, character: Character?) {
+        if (character != null) {
+            val other = (0..3).firstOrNull { it != slot && getCharacterTeam(it) == character }
+            if (other != null) {
+                val previous = getCharacterTeam(slot)
+                if (other == 0 && previous == null) return
+                putSlot(other, previous)
+            }
+        } else if (slot == 0) return
+        putSlot(slot, character)
+    }
+
+    /** Miembros del equipo, sin huecos ni repetidos. */
+    fun teamMembers(): List<Character> = (0..3).mapNotNull { getCharacterTeam(it) }.distinct()
 
     fun getCharacterTeam(slot: Int): Character? {
         if (slot == 0) {

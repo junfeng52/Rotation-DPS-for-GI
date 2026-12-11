@@ -7,7 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -17,12 +16,12 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.model.GameData
@@ -31,7 +30,6 @@ import com.github.junfeng52.rotationdpsforgi.persistence.PersistenceEffect
 import com.github.junfeng52.rotationdpsforgi.persistence.rememberBackupActions
 import com.github.junfeng52.rotationdpsforgi.ui.theme.RotationDPSForGITheme
 import com.github.junfeng52.rotationdpsforgi.viewmodel.GlobalViewModel
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 lateinit var globalConfig: GlobalViewModel
@@ -49,8 +47,8 @@ class MainActivity : ComponentActivity() {
             PersistenceEffect()
 
             RotationDPSForGITheme(element = globalConfig.currentCharacter.element) {
-                val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val backup = rememberBackupActions()
+                val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
                 ModalNavigationDrawer(
                     drawerState = drawerState,
@@ -62,23 +60,107 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 12.dp)
                             )
                             HorizontalDivider()
-                            @Composable
-                            fun DrawerItem(label: String, destination: () -> Unit) {
-                                NavigationDrawerItem(
-                                    label = { Text(label, fontWeight = FontWeight.Bold) },
-                                    selected = false,
-                                    onClick = { scope.launch { drawerState.close(); destination() } }
-                                )
-                            }
-                            DrawerItem("General") { globalConfig.navController.navigate(Screen.GeneralScreen) }
-                            DrawerItem("Character") { globalConfig.navController.navigate(Screen.CharactersScreen) }
-                            DrawerItem("Team") { globalConfig.navController.navigate(Screen.TeamScreen) }
-                            DrawerItem("Rotation") { globalConfig.navController.navigate(Screen.RotationScreen) }
-                            DrawerItem("Artifacts") { globalConfig.navController.navigate(Screen.ArtifactsScreen) }
-                            DrawerItem("Stats") { globalConfig.navController.navigate(Screen.StatsScreen) }
+
+                            NavigationDrawerItem(
+                                label = { Text("General", fontWeight = FontWeight.Bold) },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.GeneralScreen) {
+                                            popUpTo(globalConfig.navController.graph.findStartDestination().id)
+                                            launchSingleTop = true
+                                        }
+                                        drawerState.close()
+                                    }
+                                }
+                            )
+                            NavigationDrawerItem(
+                                label = { Text("Characters", fontWeight = FontWeight.Bold) },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.CharactersScreen) {
+                                            popUpTo(globalConfig.navController.graph.findStartDestination().id)
+                                            launchSingleTop = true
+                                        }
+                                        drawerState.close()
+                                    }
+                                }
+                            )
+                            NavigationDrawerItem(
+                                label = { Text("Team", fontWeight = FontWeight.Bold) },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.TeamScreen) {
+                                            popUpTo(globalConfig.navController.graph.findStartDestination().id)
+                                            launchSingleTop = true
+                                        }
+                                        drawerState.close()
+                                    }
+                                }
+                            )
+                            NavigationDrawerItem(
+                                label = { Text("Rotation", fontWeight = FontWeight.Bold) },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.RotationScreen) {
+                                            popUpTo(globalConfig.navController.graph.findStartDestination().id)
+                                            launchSingleTop = true
+                                        }
+                                        drawerState.close()
+                                    }
+                                }
+                            )
+                            NavigationDrawerItem(
+                                label = { Text("Artifacts", fontWeight = FontWeight.Bold) },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.ArtifactsScreen) {
+                                            popUpTo(globalConfig.navController.graph.findStartDestination().id)
+                                            launchSingleTop = true
+                                        }
+                                        drawerState.close()
+                                    }
+                                }
+                            )
+                            NavigationDrawerItem(
+                                label = { Text("Stats", fontWeight = FontWeight.Bold) },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        globalConfig.navController.navigate(Screen.StatsScreen) {
+                                            popUpTo(globalConfig.navController.graph.findStartDestination().id)
+                                            launchSingleTop = true
+                                        }
+                                        drawerState.close()
+                                    }
+                                }
+                            )
+
                             HorizontalDivider()
-                            DrawerItem("Exportar datos") { backup.exportData() }
-                            DrawerItem("Importar datos") { backup.importData() }
+                            NavigationDrawerItem(
+                                label = { Text("Exportar datos", fontWeight = FontWeight.Bold) },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        drawerState.close()
+                                        backup.exportData()
+                                    }
+                                }
+                            )
+                            NavigationDrawerItem(
+                                label = { Text("Importar datos", fontWeight = FontWeight.Bold) },
+                                selected = false,
+                                onClick = {
+                                    scope.launch {
+                                        drawerState.close()
+                                        backup.importData()
+                                    }
+                                }
+                            )
                         }
                     }
                 ) {

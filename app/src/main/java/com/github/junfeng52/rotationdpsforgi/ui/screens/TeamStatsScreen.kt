@@ -1,6 +1,7 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
 import android.content.Intent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,7 +22,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.github.junfeng52.rotationdpsforgi.calc.DamageCalculator
 import com.github.junfeng52.rotationdpsforgi.globalConfig
-import com.github.junfeng52.rotationdpsforgi.ui.component.*
+import com.github.junfeng52.rotationdpsforgi.ui.component.DamageBar
+import com.github.junfeng52.rotationdpsforgi.ui.component.KindBadge
+import com.github.junfeng52.rotationdpsforgi.ui.component.MenuCard
+import com.github.junfeng52.rotationdpsforgi.ui.component.color
+import com.github.junfeng52.rotationdpsforgi.ui.component.fmtNum
+import com.github.junfeng52.rotationdpsforgi.ui.component.formatDamage
+import com.github.junfeng52.rotationdpsforgi.ui.component.formatDps
+import com.github.junfeng52.rotationdpsforgi.ui.component.shortName
 
 /** Resultado del equipo: la rotación completa, con el daño que aporta cada miembro. */
 @Composable
@@ -33,7 +42,11 @@ fun TeamStatsScreen() {
     val seconds = result.seconds
 
     Column(
-        modifier = Modifier.verticalScroll(rememberScrollState()).padding(12.dp),
+        modifier = Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(12.dp)
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         MenuCard("Team DPS") {

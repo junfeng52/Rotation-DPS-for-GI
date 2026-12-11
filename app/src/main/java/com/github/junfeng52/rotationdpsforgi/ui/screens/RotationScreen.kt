@@ -65,7 +65,18 @@ import com.github.junfeng52.rotationdpsforgi.model.SavedRotation
 import com.github.junfeng52.rotationdpsforgi.model.ScalingStat
 import com.github.junfeng52.rotationdpsforgi.model.snapshot
 import com.github.junfeng52.rotationdpsforgi.model.toHit
-import com.github.junfeng52.rotationdpsforgi.ui.component.*
+import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterIcon
+import com.github.junfeng52.rotationdpsforgi.ui.component.DropdownField
+import com.github.junfeng52.rotationdpsforgi.ui.component.KindBadge
+import com.github.junfeng52.rotationdpsforgi.ui.component.MenuCard
+import com.github.junfeng52.rotationdpsforgi.ui.component.NumberField
+import com.github.junfeng52.rotationdpsforgi.ui.component.color
+import com.github.junfeng52.rotationdpsforgi.ui.component.fmtNum
+import com.github.junfeng52.rotationdpsforgi.ui.component.formatDamage
+import com.github.junfeng52.rotationdpsforgi.ui.component.formatDps
+import com.github.junfeng52.rotationdpsforgi.ui.component.glyph
+import com.github.junfeng52.rotationdpsforgi.ui.component.shortName
+import com.github.junfeng52.rotationdpsforgi.ui.component.title
 
 private val gray = Color(0xFF9CA3AF)
 
@@ -80,7 +91,11 @@ fun RotationScreen() {
     var expanded by remember { mutableStateOf<RotationHit?>(null) }
 
     Column(
-        modifier = Modifier.verticalScroll(rememberScrollState()).padding(12.dp),
+        modifier = Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(12.dp)
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         SummaryCard(main, team, result)
@@ -91,7 +106,9 @@ fun RotationScreen() {
                 team.forEach { m ->
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.clickable { actorName = m.name }.alpha(if (m.name == actor.name) 1f else 0.45f)
+                        modifier = Modifier
+                            .clickable { actorName = m.name }
+                            .alpha(if (m.name == actor.name) 1f else 0.45f)
                     ) {
                         CharacterIcon(m, Modifier.size(52.dp))
                         Text(m.name, fontSize = 10.sp, maxLines = 1, fontWeight = if (m.name == actor.name) FontWeight.Bold else FontWeight.Normal)
@@ -168,8 +185,20 @@ private fun SummaryCard(main: Character, team: List<Character>, result: Rotation
         }
         val kinds = result.byKind.filter { it.value > 0f }.toList().sortedByDescending { it.second }
         if (kinds.isNotEmpty() && result.total > 0f) {
-            Row(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp))) {
-                kinds.forEach { (k, v) -> Box(Modifier.weight(v).fillMaxHeight().background(k.color())) }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(10.dp)
+                    .clip(RoundedCornerShape(5.dp))
+            ) {
+                kinds.forEach { (k, v) ->
+                    Box(
+                        Modifier
+                            .weight(v)
+                            .fillMaxHeight()
+                            .background(k.color())
+                    )
+                }
             }
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 kinds.forEach { (k, v) ->
@@ -226,7 +255,12 @@ private fun HitPickerDialog(main: Character, actor: Character, kind: HitKind, on
                         onClick = { main.rotation.add(RotationBuilder.toHit(actor, talent, h)); added++ },
                         shape = RoundedCornerShape(12.dp), color = kind.color().copy(alpha = 0.14f)
                     ) {
-                        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Column(Modifier.weight(1f)) {
                                 Text(h.name, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                 Text(talent.name, fontSize = 11.sp, color = gray, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -254,9 +288,15 @@ private fun HitPickerDialog(main: Character, actor: Character, kind: HitKind, on
 private fun StepRow(main: Character, owner: Character?, hit: RotationHit, res: HitResult?, total: Float, expanded: Boolean, onToggle: () -> Unit) {
     val index = main.rotation.indexOf(hit)
     Surface(shape = RoundedCornerShape(14.dp), color = hit.kind.color().copy(alpha = 0.10f)) {
-        Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
             Row(
-                Modifier.fillMaxWidth().clickable(onClick = onToggle),
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onToggle),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 KindBadge(hit.kind, 34.dp)
@@ -286,7 +326,10 @@ private fun StepRow(main: Character, owner: Character?, hit: RotationHit, res: H
             if (res != null && total > 0f) {
                 LinearProgressIndicator(
                     progress = { (res.damage / total).coerceIn(0f, 1f) },
-                    modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(3.dp)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(5.dp)
+                        .clip(RoundedCornerShape(3.dp)),
                     color = hit.kind.color(), trackColor = hit.kind.color().copy(alpha = 0.2f)
                 )
             }

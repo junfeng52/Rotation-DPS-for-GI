@@ -22,17 +22,16 @@ fun MenuCardEquipo() {
     var showCharacterSelection by remember { mutableStateOf(false) }
     var selectedSlot: Int by remember { mutableIntStateOf(0) }
 
-    MenuCard("Equipo") {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            (0..3).forEach { slot ->
-                CharacterIcon(
-                    character = globalConfig.getCharacterTeam(slot),
-                    modifier = Modifier
-                        .weight(1f)
-                        .aspectRatio(1f)
-                        .clickable { selectedSlot = slot; showCharacterSelection = true }
-                )
-            }
+
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        (0..3).forEach { slot ->
+            CharacterIcon(
+                character = globalConfig.getCharacterTeam(slot),
+                modifier = Modifier
+                    .weight(1f)
+                    .aspectRatio(1f)
+                    .clickable { selectedSlot = slot; showCharacterSelection = true }
+            )
         }
     }
     if (showCharacterSelection) {

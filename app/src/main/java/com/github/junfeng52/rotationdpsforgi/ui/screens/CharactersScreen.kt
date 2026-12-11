@@ -39,7 +39,9 @@ fun CharactersScreen() {
     }
 
     Column(
-        modifier = Modifier.padding(horizontal = 12.dp).padding(top = 8.dp),
+        modifier = Modifier
+            .padding(horizontal = 12.dp)
+            .padding(top = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         OutlinedTextField(
@@ -64,14 +66,20 @@ fun CharactersScreen() {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(bottom = 12.dp)
         ) {
-            items(items = list, key = { it.name }) { character ->
+            items(
+                items = list,
+                key = { it.name },
+                contentType = { "character_card" }
+            ) { character ->
                 CharacterCard(
                     character,
-                    modifier = Modifier.fillMaxWidth().clickable {
-                        globalConfig.navController.navigate(Screen.CharacterScreen(character.name)) {
-                            launchSingleTop = true
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            globalConfig.navController.navigate(Screen.CharacterScreen(character.name)) {
+                                launchSingleTop = true
+                            }
                         }
-                    }
                 )
             }
         }

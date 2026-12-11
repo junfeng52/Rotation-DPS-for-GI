@@ -47,9 +47,3 @@ fun CharacterIcon(character: Character?, modifier: Modifier = Modifier) {
         }
     }
 }
-
-@Preview
-@Composable
-fun prevCharacter() {
-    CharacterIcon(null)
-}

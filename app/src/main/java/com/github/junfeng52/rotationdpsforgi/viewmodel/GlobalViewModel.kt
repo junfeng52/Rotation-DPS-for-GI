@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavHostController
+import com.github.junfeng52.rotationdpsforgi.chat.ChatController
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
@@ -132,6 +133,14 @@ import com.github.junfeng52.rotationdpsforgi.model.characters.Zibai
 
 
 class GlobalViewModel : ViewModel() {
+    /** Estado del chatbot de Gemini (lore y generación de equipos). */
+    val chat = ChatController()
+
+    override fun onCleared() {
+        chat.close()
+        super.onCleared()
+    }
+
     val listCharacters = listOf(
 //        Aether,
         Aino,

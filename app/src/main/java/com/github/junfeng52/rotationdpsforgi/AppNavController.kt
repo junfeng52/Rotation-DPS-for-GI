@@ -17,6 +17,7 @@ import androidx.navigation.toRoute
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
+import com.github.junfeng52.rotationdpsforgi.ui.screens.ChatScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.CharacterScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.CharactersScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.GeneralScreen
@@ -71,6 +72,11 @@ fun SetupNavController(
         composable<Screen.RotationScreen> {
             globalConfig.screenName = "Rotation"
             RotationScreen()
+        }
+
+        composable<Screen.ChatScreen> {
+            globalConfig.screenName = "Chat IA"
+            ChatScreen()
         }
 
     }

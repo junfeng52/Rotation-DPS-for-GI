@@ -43,6 +43,7 @@ class MainActivity : ComponentActivity() {
         globalConfig = ViewModelProvider(this)[GlobalViewModel::class.java]
         GameData.load(applicationContext)
         Persistence.loadOnce(applicationContext)
+        globalConfig.chat.load(applicationContext)
 
         setContent {
             globalConfig.navController = rememberNavController()
@@ -76,6 +77,7 @@ class MainActivity : ComponentActivity() {
                             DrawerItem("Rotation") { globalConfig.navController.navigate(Screen.RotationScreen) }
                             DrawerItem("Artifacts") { globalConfig.navController.navigate(Screen.ArtifactsScreen) }
                             DrawerItem("Stats") { globalConfig.navController.navigate(Screen.StatsScreen) }
+                            DrawerItem("Chat IA") { globalConfig.navController.navigate(Screen.ChatScreen) }
                             HorizontalDivider()
                             DrawerItem("Exportar datos") { backup.exportData() }
                             DrawerItem("Importar datos") { backup.importData() }

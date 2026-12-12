@@ -272,7 +272,7 @@ class GlobalViewModel : ViewModel() {
 
     var screenName: String by mutableStateOf("")
 
-    var currentCharacter: Character by mutableStateOf(Aether)
+    var currentCharacter: Character by mutableStateOf(Aino)
     lateinit var navController: NavHostController
 
     val currentTeam = androidx.compose.runtime.mutableStateListOf<Character?>(null, null, null, null)

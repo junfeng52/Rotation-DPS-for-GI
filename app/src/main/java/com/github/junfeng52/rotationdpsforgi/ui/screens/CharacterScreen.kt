@@ -1,24 +1,24 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
-import com.github.junfeng52.rotationdpsforgi.model.GameIcons
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -32,9 +32,19 @@ import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Ascension
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.GameData
+import com.github.junfeng52.rotationdpsforgi.model.GameIcons
 import com.github.junfeng52.rotationdpsforgi.model.HitKind
 import com.github.junfeng52.rotationdpsforgi.model.weapons.WeaponCatalog
-import com.github.junfeng52.rotationdpsforgi.ui.component.*
+import com.github.junfeng52.rotationdpsforgi.ui.component.CheckRow
+import com.github.junfeng52.rotationdpsforgi.ui.component.DropdownField
+import com.github.junfeng52.rotationdpsforgi.ui.component.EffectsCard
+import com.github.junfeng52.rotationdpsforgi.ui.component.MenuCard
+import com.github.junfeng52.rotationdpsforgi.ui.component.NumberField
+import com.github.junfeng52.rotationdpsforgi.ui.component.StatTile
+import com.github.junfeng52.rotationdpsforgi.ui.component.WeaponIcon
+import com.github.junfeng52.rotationdpsforgi.ui.component.damageBonusStat
+import com.github.junfeng52.rotationdpsforgi.ui.component.format
+import com.github.junfeng52.rotationdpsforgi.ui.component.label
 
 @Composable
 fun CharacterScreen(character: Character) {
@@ -46,7 +56,12 @@ fun CharacterScreen(character: Character) {
     val entries = WeaponCatalog.ofType(character.weaponType)
     val gray = Color(0xFF9CA3AF)
 
-    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .verticalScroll(rememberScrollState())
+    ) {
         Box(Modifier.fillMaxWidth()) {
             Image(
                 painter = painterResource(character.splashArtId),
@@ -55,9 +70,14 @@ fun CharacterScreen(character: Character) {
                 contentScale = ContentScale.FillWidth
             )
             Box(
-                Modifier.matchParentSize().background(
-                    Brush.verticalGradient(0.6f to Color.Transparent, 1f to MaterialTheme.colorScheme.background)
-                )
+                Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.verticalGradient(
+                            0.6f to Color.Transparent,
+                            1f to MaterialTheme.colorScheme.background
+                        )
+                    )
             )
         }
 

@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.junfeng52.raidendpscalculator.TextPrimary
 import kotlinx.coroutines.launch
 
 @Composable
@@ -46,7 +45,7 @@ fun RaidenTopAppBar(
                 Icon(
                     imageVector = Icons.Default.Menu,
                     contentDescription = "Menu",
-                    tint = TextPrimary
+                    tint = globalConfig.currentCharacter.element.primaryColor
                 )
             }
 
@@ -55,7 +54,7 @@ fun RaidenTopAppBar(
                 text = globalConfig.screenName,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = TextPrimary
+                color = globalConfig.currentCharacter.element.primaryColor
             )
         }
         HorizontalDivider(

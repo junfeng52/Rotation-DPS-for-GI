@@ -33,11 +33,13 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Ascension
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.HitKind
 import com.github.junfeng52.rotationdpsforgi.model.weapons.WeaponCatalog
+import com.github.junfeng52.rotationdpsforgi.ui.component.ArtifactPieceIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.CheckRow
 import com.github.junfeng52.rotationdpsforgi.ui.component.CompactField
@@ -106,7 +108,7 @@ private fun MemberCard(c: Character, slot: Int, onChange: () -> Unit) {
 
     MenuCard(
         if (slot == 0) "Principal" else "Miembro $slot",
-        icon = GameIcons.teamSlot(slot, main = slot == 0)
+//        icon = GameIcons.teamSlot(slot, main = slot == 0)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             CharacterIcon(c, Modifier.size(56.dp).clickable { onChange() })
@@ -142,6 +144,11 @@ private fun MemberCard(c: Character, slot: Int, onChange: () -> Unit) {
         }
         if (Ascension.isAmbiguous(weapon.level, weapon.maxLevel)) {
             CheckRow("Arma ascendida (nivel ${weapon.level})", weapon.promoted) { weapon.promoted = it }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
+            ArtifactType.entries.forEach { slot ->
+                ArtifactPieceIcon(c.artifacts.artifactsMap[slot]?.set, slot, Modifier.size(44.dp))
+            }
         }
     }
 }

@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavHostController
+import com.github.junfeng52.rotationdpsforgi.chat.ChatController
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
@@ -132,6 +133,14 @@ import com.github.junfeng52.rotationdpsforgi.model.characters.Zibai
 
 
 class GlobalViewModel : ViewModel() {
+    /** Estado del chatbot de Gemini (lore y generación de equipos). */
+    val chat = ChatController()
+
+    override fun onCleared() {
+        chat.close()
+        super.onCleared()
+    }
+
     val listCharacters = listOf(
 //        Aether,
         Aino,
@@ -275,8 +284,6 @@ class GlobalViewModel : ViewModel() {
             currentTeam[slot] = character
         }
     }
-
-    /** Coloca un personaje en un hueco sin repetirlo: si ya estaba en otro hueco, ambos se intercambian. */
     fun setCharacterTeam(slot: Int, character: Character?) {
         if (character != null) {
             val other = (0..3).firstOrNull { it != slot && getCharacterTeam(it) == character }
@@ -288,8 +295,6 @@ class GlobalViewModel : ViewModel() {
         } else if (slot == 0) return
         putSlot(slot, character)
     }
-
-    /** Miembros del equipo, sin huecos ni repetidos. */
     fun teamMembers(): List<Character> = (0..3).mapNotNull { getCharacterTeam(it) }.distinct()
 
     fun getCharacterTeam(slot: Int): Character? {

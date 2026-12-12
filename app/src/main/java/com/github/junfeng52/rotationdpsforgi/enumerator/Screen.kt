@@ -27,4 +27,7 @@ sealed class Screen {
 
     @Serializable
     data object RotationScreen : Screen()
+
+    @Serializable
+    data object ChatScreen : Screen()
 }

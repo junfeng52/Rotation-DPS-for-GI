@@ -1,0 +1,225 @@
+{
+  "current": "Heizou",
+  "team": [
+    "",
+    "Amber",
+    "Dahlia",
+    "Barbara"
+  ],
+  "enemyLevel": 90,
+  "enemyRes": 10,
+  "characters": {
+    "Alhaitham": {
+      "level": 90,
+      "promoted": false,
+      "constelacion": 0,
+      "seconds": 20,
+      "talents": {},
+      "toggled": [],
+      "saved": [],
+      "weapon": {
+        "key": "DullBlade",
+        "level": 70,
+        "promoted": false,
+        "refine": 1
+      },
+      "buffs": {
+        "atkPct": 0,
+        "atkFlat": 0,
+        "dmgBonus": 0,
+        "critRate": 0,
+        "critDmg": 0,
+        "reactionBonus": 0,
+        "defReduction": 0,
+        "resShred": 0
+      },
+      "hits": [],
+      "artifacts": [
+        {
+          "type": "Flower",
+          "set": "",
+          "main": {
+            "Hp": 4780
+          },
+          "sub": {}
+        }
+      ]
+    },
+    "Amber": {
+      "level": 90,
+      "promoted": false,
+      "constelacion": 0,
+      "seconds": 20,
+      "talents": {
+        "Burst": 10,
+        "Skill": 10,
+        "Normal": 10
+      },
+      "toggled": [],
+      "saved": [],
+      "weapon": {
+        "key": "ThunderingPulse",
+        "level": 90,
+        "promoted": false,
+        "refine": 1
+      },
+      "buffs": {
+        "atkPct": 0,
+        "atkFlat": 0,
+        "dmgBonus": 0,
+        "critRate": 0,
+        "critDmg": 0,
+        "reactionBonus": 0,
+        "defReduction": 0,
+        "resShred": 0
+      },
+      "hits": [],
+      "artifacts": []
+    },
+    "Barbara": {
+      "level": 90,
+      "promoted": false,
+      "constelacion": 0,
+      "seconds": 20,
+      "talents": {
+        "Burst": 10,
+        "Skill": 10,
+        "Normal": 10
+      },
+      "toggled": [],
+      "saved": [],
+      "weapon": {
+        "key": "MemoryOfDust",
+        "level": 90,
+        "promoted": false,
+        "refine": 1
+      },
+      "buffs": {
+        "atkPct": 0,
+        "atkFlat": 0,
+        "dmgBonus": 0,
+        "critRate": 0,
+        "critDmg": 0,
+        "reactionBonus": 0,
+        "defReduction": 0,
+        "resShred": 0
+      },
+      "hits": [],
+      "artifacts": []
+    },
+    "Dahlia": {
+      "level": 90,
+      "promoted": false,
+      "constelacion": 0,
+      "seconds": 20,
+      "talents": {
+        "Burst": 10,
+        "Skill": 10,
+        "Normal": 10
+      },
+      "toggled": [],
+      "saved": [],
+      "weapon": {
+        "key": "KagurasVerity",
+        "level": 90,
+        "promoted": false,
+        "refine": 1
+      },
+      "buffs": {
+        "atkPct": 0,
+        "atkFlat": 0,
+        "dmgBonus": 0,
+        "critRate": 0,
+        "critDmg": 0,
+        "reactionBonus": 0,
+        "defReduction": 0,
+        "resShred": 0
+      },
+      "hits": [],
+      "artifacts": []
+    },
+    "Heizou": {
+      "level": 90,
+      "promoted": false,
+      "constelacion": 0,
+      "seconds": 1,
+      "talents": {
+        "Burst": 10,
+        "Skill": 10,
+        "Normal": 10
+      },
+      "toggled": [],
+      "saved": [],
+      "weapon": {
+        "key": "KagurasVerity",
+        "level": 90,
+        "promoted": false,
+        "refine": 5
+      },
+      "buffs": {
+        "atkPct": 0,
+        "atkFlat": 0,
+        "dmgBonus": 0,
+        "critRate": 0,
+        "critDmg": 0,
+        "reactionBonus": 0,
+        "defReduction": 0,
+        "resShred": 0
+      },
+      "hits": [
+        {
+          "name": "1-Hit DMG",
+          "mult": 0,
+          "scaling": "Atk",
+          "element": "Anemo",
+          "reaction": "None",
+          "count": 1,
+          "flat": 1451,
+          "kind": "Normal",
+          "ref": "Fudou Style Martial Arts||1-Hit DMG",
+          "owner": "Heizou"
+        },
+        {
+          "name": "1-Hit DMG",
+          "mult": 0,
+          "scaling": "Atk",
+          "element": "Elementless",
+          "reaction": "None",
+          "count": 1,
+          "flat": 5362,
+          "kind": "Normal",
+          "ref": "Sharpshooter||1-Hit DMG",
+          "owner": "Amber"
+        },
+        {
+          "name": "1-Hit DMG",
+          "mult": 1000,
+          "scaling": "Atk",
+          "element": "Hydro",
+          "reaction": "None",
+          "count": 1,
+          "flat": 5672,
+          "kind": "Normal",
+          "ref": "",
+          "owner": "Dahlia"
+        },
+        {
+          "name": "Nuevo golpe",
+          "mult": 25.399999618530273,
+          "scaling": "Atk",
+          "element": "Hydro",
+          "reaction": "None",
+          "count": 1,
+          "flat": 249,
+          "kind": "Other",
+          "ref": "",
+          "owner": "Barbara"
+        }
+      ],
+      "artifacts": []
+    }
+  },
+  "format": "rotation-dps-for-gi",
+  "version": 1,
+  "exportedAt": 1797350119692
+}

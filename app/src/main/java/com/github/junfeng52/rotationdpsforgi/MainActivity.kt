@@ -73,7 +73,7 @@ class MainActivity : ComponentActivity() {
                             DrawerItem("Character") { globalConfig.navController.navigate(Screen.CharactersScreen) }
                             DrawerItem("Team") { globalConfig.navController.navigate(Screen.TeamScreen) }
                             DrawerItem("Rotation") { globalConfig.navController.navigate(Screen.RotationScreen) }
-                            DrawerItem("Artifacts") { globalConfig.navController.navigate(Screen.ArtifactsScreen) }
+//                            DrawerItem("Artifacts") { globalConfig.navController.navigate(Screen.ArtifactsScreen) }
                             DrawerItem("Stats") { globalConfig.navController.navigate(Screen.StatsScreen) }
                             DrawerItem("Chat IA") { globalConfig.navController.navigate(Screen.ChatScreen) }
                             HorizontalDivider()

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.github.junfeng52.rotationdpsforgi.calc.DamageCalculator
+import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
+import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Ascension
 import com.github.junfeng52.rotationdpsforgi.model.Character
@@ -35,6 +38,7 @@ import com.github.junfeng52.rotationdpsforgi.model.GameData
 import com.github.junfeng52.rotationdpsforgi.model.GameIcons
 import com.github.junfeng52.rotationdpsforgi.model.HitKind
 import com.github.junfeng52.rotationdpsforgi.model.weapons.WeaponCatalog
+import com.github.junfeng52.rotationdpsforgi.ui.component.ArtifactPieceIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.CheckRow
 import com.github.junfeng52.rotationdpsforgi.ui.component.DropdownField
 import com.github.junfeng52.rotationdpsforgi.ui.component.EffectsCard
@@ -161,6 +165,22 @@ fun CharacterScreen(character: Character) {
                     val sub = weapon.subStat
                     if (sub != null) StatTile(sub.label(), sub.format(weapon.subValue), Modifier.weight(1f))
                 }
+            }
+
+            MenuCard("Artefactos", icon = GameIcons.condensedResin) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ArtifactType.entries.forEach { type ->
+                        ArtifactPieceIcon(character.artifacts.artifactsMap[type]?.set, type, Modifier.size(52.dp))
+                    }
+                }
+                Text("Piezas equipadas: ${character.artifacts.artifactsMap.size}/5", fontSize = 12.sp, color = gray)
+                ArtifactSetList(character)
+                OutlinedButton(
+                    onClick = {
+                        globalConfig.navController.navigate(Screen.CharacterArtifactsScreen(character.name)) { launchSingleTop = true }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Editar artefactos") }
             }
 
             EffectsCard(character)

@@ -16,7 +16,7 @@ import androidx.navigation.toRoute
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.model.Character
 import com.github.junfeng52.rotationdpsforgi.model.characters.Aether
-import com.github.junfeng52.rotationdpsforgi.ui.screens.ArtifactsScreen
+import com.github.junfeng52.rotationdpsforgi.ui.screens.CharacterArtifactsScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.ChatScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.CharacterScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.CharactersScreen
@@ -65,9 +65,12 @@ fun SetupNavController(
             Team()
         }
 
-        composable<Screen.ArtifactsScreen> {
-            globalConfig.screenName = "Artifacts"
-            ArtifactsScreen()
+        composable<Screen.CharacterArtifactsScreen> { backStackEntry ->
+            globalConfig.screenName = "Artefactos"
+
+            val args: Screen.CharacterArtifactsScreen = backStackEntry.toRoute()
+            val character: Character? = globalConfig.getCharacterByName(args.characterName)
+            CharacterArtifactsScreen(character ?: Aether)
         }
 
         composable<Screen.RotationScreen> {

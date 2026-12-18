@@ -22,8 +22,11 @@ sealed class Screen {
     @Serializable
     data object TeamScreen : Screen()
 
+    /** Editor de artefactos de un personaje concreto (ya no hay pestaña global de artefactos). */
     @Serializable
-    data object ArtifactsScreen : Screen()
+    data class CharacterArtifactsScreen(
+        val characterName: String
+    ) : Screen()
 
     @Serializable
     data object RotationScreen : Screen()

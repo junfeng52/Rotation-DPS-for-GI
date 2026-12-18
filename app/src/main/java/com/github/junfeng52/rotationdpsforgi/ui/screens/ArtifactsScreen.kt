@@ -36,7 +36,7 @@ import com.github.junfeng52.rotationdpsforgi.model.Artifact
 import com.github.junfeng52.rotationdpsforgi.model.GameData
 import com.github.junfeng52.rotationdpsforgi.model.Stats
 
-private fun ArtifactType.displayName() = when (this) {
+fun ArtifactType.displayName() = when (this) {
     ArtifactType.Flower -> "Flor"
     ArtifactType.Feather -> "Pluma"
     ArtifactType.Timepiece -> "Reloj"

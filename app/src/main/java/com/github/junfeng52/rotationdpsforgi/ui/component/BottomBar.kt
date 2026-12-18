@@ -5,7 +5,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -33,7 +32,6 @@ fun AppBottomBar() {
         NavItem("General", Icons.Default.Home, Screen.GeneralScreen),
         NavItem("Rotation", Icons.Default.PlayArrow, Screen.RotationScreen),
         NavItem("Team", Icons.Default.Person, Screen.TeamScreen),
-        NavItem("Artifacts", Icons.Default.Star, Screen.ArtifactsScreen),
         NavItem("Stats", Icons.Default.Info, Screen.StatsScreen)
     )
     NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {

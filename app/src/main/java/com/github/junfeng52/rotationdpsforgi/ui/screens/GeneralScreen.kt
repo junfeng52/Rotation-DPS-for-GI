@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
@@ -40,6 +42,7 @@ import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.enumerator.StatType
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Character
+import com.github.junfeng52.rotationdpsforgi.calc.HitResult
 import com.github.junfeng52.rotationdpsforgi.ui.component.ArtifactPieceIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.DamageBar
@@ -162,48 +165,100 @@ private fun Badge(text: String) {
     }
 }
 
-// ---------------- equipo ----------------
+// ---------------- daño del equipo ----------------
+private class MemberDamage(
+    val slot: Int, val character: Character, val damage: Float, val dps: Float,
+    val share: Float, val hits: Int, val best: HitResult?
+)
+
+/**
+ * Reparto del daño del equipo: barra apilada con la parte de cada miembro y, debajo, un ranking
+ * (de más a menos daño) con DPS, porcentaje, barra del color del elemento y su mejor golpe.
+ */
 @Composable
 private fun TeamSection(main: Character, result: RotationResult) {
-    (0..3).forEach { slot ->
-        val m = globalConfig.getCharacterTeam(slot)
-        if (m != null) {
-            val dmg = result.hits.filter { it.owner == m.name }.sumOf { it.damage.toDouble() }.toFloat()
-            val dps = if (result.seconds > 0f) dmg / result.seconds else 0f
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clickable { globalConfig.navController.navigate(Screen.CharacterScreen(m.name)) },
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)
+    val members = (0..3).mapNotNull { slot -> globalConfig.getCharacterTeam(slot)?.let { slot to it } }.map { (slot, m) ->
+        val own = result.hits.filter { it.owner == m.name }
+        val dmg = own.sumOf { it.damage.toDouble() }.toFloat()
+        MemberDamage(
+            slot = slot, character = m, damage = dmg,
+            dps = if (result.seconds > 0f) dmg / result.seconds else 0f,
+            share = if (result.total > 0f) (dmg / result.total).coerceIn(0f, 1f) else 0f,
+            hits = own.size, best = own.maxByOrNull { it.damage }
+        )
+    }.sortedByDescending { it.damage }
+
+    if (result.total <= 0f) {
+        Text("Añade golpes a la rotación para ver cómo se reparte el daño del equipo.", fontSize = 12.sp, color = gray)
+    } else {
+        // Barra apilada: un tramo por miembro, con el color de su elemento.
+        Row(
+            Modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(7.dp)).background(Color.White.copy(alpha = 0.06f)),
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            members.filter { it.share > 0.001f }.forEach { m ->
+                Box(Modifier.weight(m.share).fillMaxHeight().background(m.character.element.secondaryColor))
+            }
+        }
+    }
+
+    members.forEachIndexed { index, m -> MemberDamageRow(index + 1, m, result) }
+}
+
+@Composable
+private fun MemberDamageRow(rank: Int, m: MemberDamage, result: RotationResult) {
+    val c = m.character
+    val accent = c.element.secondaryColor
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(c.element.primaryColor.copy(alpha = 0.10f))
+            .clickable { globalConfig.navController.navigate(Screen.CharacterScreen(c.name)) }
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(
+                Modifier.size(22.dp).clip(CircleShape).background(if (rank == 1 && m.damage > 0f) accent else Color.White.copy(alpha = 0.10f)),
+                contentAlignment = Alignment.Center
             ) {
-                CharacterIcon(m, Modifier.size(46.dp))
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(m.name + if (slot == 0) " ★" else "", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1)
-                        Text(formatDps(dps), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
-                        ArtifactType.entries.forEach { slot ->
-                            ArtifactPieceIcon(m.artifacts.artifactsMap[slot]?.set, slot, Modifier.size(28.dp))
-                        }
-                    }
+                Text("$rank", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = if (rank == 1 && m.damage > 0f) Color(0xFF111827) else Color.White)
+            }
+            CharacterIcon(c, Modifier.size(44.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(c.name + if (m.slot == 0) " ★" else "", fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    WeaponIcon(c.currentWeapon, Modifier.size(18.dp))
                     Text(
-                        "Nv. ${m.level} · C${m.constelacion} · ${m.currentWeapon.name} R${m.currentWeapon.refinement}",
+                        "Nv. ${c.level} · C${c.constelacion} · R${c.currentWeapon.refinement}",
                         fontSize = 11.sp, color = gray, maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
-                    LinearProgressIndicator(
-                        progress = { if (result.total > 0f) (dmg / result.total).coerceIn(0f, 1f) else 0f },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(5.dp)
-                            .clip(RoundedCornerShape(3.dp)),
-                        color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
-                    )
                 }
-                WeaponIcon(m.currentWeapon, Modifier.size(36.dp))
             }
-        } else {
-//            Text("Hueco ${slot + 1} libre", fontSize = 12.sp, color = gray)
+            Column(horizontalAlignment = Alignment.End) {
+                Text(formatDps(m.dps), fontWeight = FontWeight.Bold, fontSize = 18.sp, color = accent)
+                Text("DPS · ${(m.share * 100).toInt()}%", fontSize = 11.sp, color = gray)
+            }
+        }
+        // Barra de aportación con degradado del elemento
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.08f))) {
+            Box(
+                Modifier.fillMaxWidth(m.share).fillMaxHeight().clip(RoundedCornerShape(4.dp))
+                    .background(Brush.horizontalGradient(listOf(c.element.primaryColor, accent)))
+            )
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("Daño ${formatDamage(m.damage)} · ${m.hits} golpes", fontSize = 11.sp, color = gray)
+            val best = m.best
+            if (best != null && best.damage > 0f) {
+                Text(
+                    "Mejor: ${best.name} ${formatDamage(best.damage)}",
+                    fontSize = 11.sp, color = gray, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false).padding(start = 8.dp)
+                )
+            }
         }
     }
 }

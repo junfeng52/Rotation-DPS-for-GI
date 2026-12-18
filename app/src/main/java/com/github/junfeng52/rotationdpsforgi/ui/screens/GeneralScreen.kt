@@ -242,6 +242,20 @@ private fun MemberDamageRow(rank: Int, m: MemberDamage, result: RotationResult) 
                 Text("DPS · ${(m.share * 100).toInt()}%", fontSize = 11.sp, color = gray)
             }
         }
+        // Artefactos equipados
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                ArtifactType.entries.forEach { type ->
+                    ArtifactPieceIcon(c.artifacts.artifactsMap[type]?.set, type, Modifier.size(34.dp))
+                }
+            }
+            val sets = c.artifacts.artifactsMap.values.groupingBy { it.set }.eachCount().filter { it.key.isNotEmpty() }
+            Text(
+                if (sets.isEmpty()) "${c.artifacts.artifactsMap.size}/5" else sets.entries.joinToString(" · ") { "${it.key} (${it.value})" },
+                fontSize = 10.sp, color = gray, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(start = 8.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End
+            )
+        }
         // Barra de aportación con degradado del elemento
         Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.08f))) {
             Box(

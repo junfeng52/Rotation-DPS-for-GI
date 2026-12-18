@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
+import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Ascension
 import com.github.junfeng52.rotationdpsforgi.model.Character
@@ -145,9 +146,21 @@ private fun MemberCard(c: Character, slot: Int, onChange: () -> Unit) {
         if (Ascension.isAmbiguous(weapon.level, weapon.maxLevel)) {
             CheckRow("Arma ascendida (nivel ${weapon.level})", weapon.promoted) { weapon.promoted = it }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
-            ArtifactType.entries.forEach { slot ->
-                ArtifactPieceIcon(c.artifacts.artifactsMap[slot]?.set, slot, Modifier.size(44.dp))
+        val openArtifacts = {
+            globalConfig.navController.navigate(Screen.CharacterArtifactsScreen(c.name)) { launchSingleTop = true }
+        }
+        Row(
+            Modifier.fillMaxWidth().clickable(onClick = openArtifacts),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                ArtifactType.entries.forEach { type ->
+                    ArtifactPieceIcon(c.artifacts.artifactsMap[type]?.set, type, Modifier.size(44.dp))
+                }
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text("${c.artifacts.artifactsMap.size}/5", fontSize = 11.sp, color = gray)
+                TextButton(onClick = openArtifacts) { Text("Artefactos ›", color = MaterialTheme.colorScheme.secondary) }
             }
         }
     }

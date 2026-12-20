@@ -47,7 +47,7 @@ data class ArtifactItem(
     fun toArtifact(): Artifact {
         val sub = mutableStateMapOf<StatType, Float>()
         subs.forEach { sub[it.stat] = (sub[it.stat] ?: 0f) + it.value }
-        return Artifact(slot, Stats(mutableStateMapOf(main to mainValue)), Stats(sub), set)
+        return Artifact(slot, Stats(mutableStateMapOf(main to mainValue)), Stats(sub), set, level.coerceIn(0, 20))
     }
 }
 

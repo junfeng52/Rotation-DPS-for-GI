@@ -161,7 +161,7 @@ object Persistence {
                 .put("defReduction", b.defReduction.toDouble()).put("resShred", b.resShred.toDouble()))
             .put("hits", JSONArray(c.rotation.map { snapshotJson(HitSnapshot(it.name, it.multiplier, it.scaling, it.element, it.reaction, it.count, it.flat, it.kind, it.ref, it.owner)) }))
             .put("artifacts", JSONArray(c.artifacts.artifactsMap.values.map { a ->
-                JSONObject().put("type", a.type.name).put("set", a.set).put("main", statsJson(a.mainStats)).put("sub", statsJson(a.subStats))
+                JSONObject().put("type", a.type.name).put("set", a.set).put("main", statsJson(a.mainStats)).put("sub", statsJson(a.subStats)).put("level", a.level)
             }))
     }
 
@@ -254,7 +254,7 @@ object Persistence {
             for (i in 0 until arr.length()) {
                 val a = arr.getJSONObject(i)
                 val type = enumOrNull<ArtifactType>(a.optString("type")) ?: continue
-                c.artifacts.add(Artifact(type, statsFrom(a.optJSONObject("main")), statsFrom(a.optJSONObject("sub")), a.optString("set")))
+                c.artifacts.add(Artifact(type, statsFrom(a.optJSONObject("main")), statsFrom(a.optJSONObject("sub")), a.optString("set"), a.optInt("level", 20).coerceIn(0, 20)))
             }
         }
     }

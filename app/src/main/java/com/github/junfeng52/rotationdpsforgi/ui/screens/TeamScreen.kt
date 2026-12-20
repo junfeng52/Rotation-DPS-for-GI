@@ -232,7 +232,7 @@ private fun MemberSummary(c: Character) {
 }
 
 @Composable
-private fun InfoChip(text: String) {
+internal fun InfoChip(text: String) {
     val primary = MaterialTheme.colorScheme.primary
     Text(
         text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
@@ -316,7 +316,7 @@ private fun MemberEditor(c: Character, onChangeCharacter: () -> Unit) {
 }
 
 @Composable
-private fun SectionHeader(title: String, action: @Composable () -> Unit = {}) {
+internal fun SectionHeader(title: String, action: @Composable () -> Unit = {}) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(4.dp).height(14.dp).clip(RoundedCornerShape(2.dp)).background(MaterialTheme.colorScheme.primary))
         Spacer(Modifier.width(8.dp))
@@ -327,7 +327,7 @@ private fun SectionHeader(title: String, action: @Composable () -> Unit = {}) {
 
 /** Fila «texto — valor»: la etiqueta a la izquierda y el campo numérico a la derecha. */
 @Composable
-private fun LevelRow(label: String, value: Float, onValue: (Float) -> Unit) {
+internal fun LevelRow(label: String, value: Float, onValue: (Float) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, fontSize = 14.sp, modifier = Modifier.weight(1f))
         InlineNumberField(value, Modifier.width(84.dp), onValue)
@@ -335,7 +335,7 @@ private fun LevelRow(label: String, value: Float, onValue: (Float) -> Unit) {
 }
 
 @Composable
-private fun InlineNumberField(value: Float, modifier: Modifier = Modifier, onValue: (Float) -> Unit) {
+internal fun InlineNumberField(value: Float, modifier: Modifier = Modifier, onValue: (Float) -> Unit) {
     var text by remember { mutableStateOf(fmtNum(value)) }
     LaunchedEffect(value) {
         if (text.replace(',', '.').toFloatOrNull() != value) text = fmtNum(value)

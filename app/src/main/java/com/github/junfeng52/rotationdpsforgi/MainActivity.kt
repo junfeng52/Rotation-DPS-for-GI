@@ -25,6 +25,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.rememberNavController
 import com.github.junfeng52.rotationdpsforgi.enumerator.Screen
+import com.github.junfeng52.rotationdpsforgi.model.ArtifactTables
 import com.github.junfeng52.rotationdpsforgi.model.GameData
 import com.github.junfeng52.rotationdpsforgi.persistence.Persistence
 import com.github.junfeng52.rotationdpsforgi.persistence.PersistenceEffect
@@ -41,6 +42,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         globalConfig = ViewModelProvider(this)[GlobalViewModel::class.java]
         GameData.load(applicationContext)
+        ArtifactTables.load(applicationContext)
         Persistence.loadOnce(applicationContext)
 
         setContent {

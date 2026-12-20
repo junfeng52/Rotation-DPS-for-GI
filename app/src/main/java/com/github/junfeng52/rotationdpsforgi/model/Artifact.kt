@@ -6,7 +6,9 @@ data class Artifact(
     val type: ArtifactType,
     var mainStats: Stats = Stats(),
     var subStats: Stats = Stats(),
-    val set: String = ""
+    val set: String = "",
+    /** Nivel del artefacto (0–20). Determina el valor de la estadística principal. */
+    val level: Int = 20
 ) {
     val stats: Stats
         get() = mainStats + subStats

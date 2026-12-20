@@ -24,6 +24,7 @@ import com.github.junfeng52.rotationdpsforgi.ui.component.damageBonusStat
 import com.github.junfeng52.rotationdpsforgi.ui.component.format
 import com.github.junfeng52.rotationdpsforgi.ui.component.label
 import java.text.SimpleDateFormat
+import kotlin.math.roundToInt
 import java.util.Date
 import java.util.Locale
 
@@ -146,18 +147,63 @@ object TeamResolver {
         return fallback
     }
 
-    /** Reparte las subestadísticas totales entre las piezas sin repetir la principal ni pasar de 4 por pieza. */
-    private fun distribute(subs: Map<StatType, Float>, mains: Map<ArtifactType, StatType>): Map<ArtifactType, MutableMap<StatType, Float>> {
-        val perPiece = ArtifactType.entries.associateWith { mutableMapOf<StatType, Float>() }
-        subs.entries.sortedByDescending { it.value / ArtifactMain.maxRoll(it.key) }.forEach { (stat, total) ->
-            val eligible = ArtifactType.entries.filter { mains[it] != stat && perPiece.getValue(it).size < 4 }
-                .sortedBy { perPiece.getValue(it).size }
-            if (eligible.isEmpty()) return@forEach
-            val rolls = total / ArtifactMain.maxRoll(stat)
-            val n = minOf(eligible.size, maxOf(1, Math.ceil(rolls / 4.0).toInt()))
-            eligible.take(n).forEach { perPiece.getValue(it)[stat] = (Math.round(total / n * 10f) / 10f) }
+    /** Estadísticas de relleno (de menos a más importantes) por si hacen falta para completar las 4 de una pieza. */
+    private val fillerSubs = listOf(
+        StatType.Def, StatType.Hp, StatType.Atk, StatType.DefPer, StatType.HpPer,
+        StatType.AtkPer, StatType.EM, StatType.ER, StatType.CritRate, StatType.CritDMG
+    )
+
+    /**
+     * Reparte las subestadísticas totales entre las 5 piezas para que CADA pieza tenga 4 distintas (como en el juego),
+     * sin repetir su atributo principal. Las más importantes van en más piezas; cada total se divide entre las piezas
+     * que la llevan, de modo que la suma se conserva. Si faltan estadísticas para completar una pieza se usa una
+     * tirada media de relleno.
+     */
+    private fun distribute(subs: Map<StatType, Float>, mains: Map<ArtifactType, StatType>): Map<ArtifactType, Map<StatType, Float>> {
+        val types = ArtifactType.entries
+        if (subs.isEmpty()) return types.associateWith { emptyMap() }
+
+        val ranked = subs.keys.sortedByDescending { subs.getValue(it) / ArtifactMain.maxRoll(it) }
+        val rolls = ranked.associateWith { subs.getValue(it) / ArtifactMain.maxRoll(it) }
+        val totalRolls = rolls.values.sum().coerceAtLeast(0.1f)
+
+        // Huecos (5 piezas × 4 = 20) repartidos en proporción a las tiradas de cada estadística (1–5 piezas).
+        val slots = ranked.associateWith { (20f * rolls.getValue(it) / totalRolls).roundToInt().coerceIn(1, 5) }.toMutableMap()
+        var sum = slots.values.sum()
+        while (sum > 20) {
+            val st = ranked.filter { slots.getValue(it) > 1 }.minByOrNull { rolls.getValue(it) / slots.getValue(it) } ?: break
+            slots[st] = slots.getValue(st) - 1; sum--
         }
-        return perPiece
+        while (sum < 20) {
+            val st = ranked.filter { slots.getValue(it) < 5 }.maxByOrNull { rolls.getValue(it) / slots.getValue(it) } ?: break
+            slots[st] = slots.getValue(st) + 1; sum++
+        }
+
+        val onPiece = types.associateWith { mutableListOf<StatType>() }
+        ranked.sortedByDescending { slots.getValue(it) }.forEach { st ->
+            types.filter { mains[it] != st && onPiece.getValue(it).size < 4 && st !in onPiece.getValue(it) }
+                .sortedBy { onPiece.getValue(it).size }
+                .take(slots.getValue(st))
+                .forEach { onPiece.getValue(it).add(st) }
+        }
+        // Huecos que aún queden: primero con las estadísticas pedidas por Gemini y después con relleno.
+        val pool = ranked + fillerSubs.filter { it !in ranked }
+        types.forEach { t ->
+            for (st in pool) {
+                if (onPiece.getValue(t).size >= 4) break
+                if (mains[t] != st && st !in onPiece.getValue(t)) onPiece.getValue(t).add(st)
+            }
+        }
+
+        val carriers = HashMap<StatType, Int>()
+        onPiece.values.forEach { l -> l.forEach { carriers[it] = (carriers[it] ?: 0) + 1 } }
+        return types.associateWith { t ->
+            onPiece.getValue(t).associateWith { st ->
+                val total = subs[st]
+                val v = if (total != null) total / carriers.getValue(st) else ArtifactMain.maxRoll(st) * 0.85f
+                Math.round(v * 10f) / 10f
+            }
+        }
     }
 
     private fun resolveArtifacts(c: Character, a: ProposedArtifacts, warnings: MutableList<String>): ResolvedArtifacts? {
@@ -207,7 +253,10 @@ object TeamResolver {
 
         val setText = if (second == null) "$primary (5)" else "$primary (3) + $second (2)"
         val mainsText = "Reloj ${mains.getValue(ArtifactType.Timepiece).label()} · Cáliz ${mains.getValue(ArtifactType.Goblet).label()} · Tiara ${mains.getValue(ArtifactType.Headgear).label()}"
-        val subsText = clean.entries.sortedByDescending { it.value / ArtifactMain.maxRoll(it.key) }
+        // Resumen con lo que realmente queda en las piezas (incluye el posible relleno hasta completar 4 por pieza).
+        val applied = HashMap<StatType, Float>()
+        perPiece.values.forEach { m -> m.forEach { (st, v) -> applied[st] = (applied[st] ?: 0f) + v } }
+        val subsText = applied.entries.sortedByDescending { it.value / ArtifactMain.maxRoll(it.key) }
             .joinToString(" · ") { "${it.key.label()} ${it.key.format(Math.round(it.value * 10f) / 10f)}" }
         return ResolvedArtifacts(pieces, setText, mainsText, subsText)
     }

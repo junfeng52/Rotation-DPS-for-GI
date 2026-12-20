@@ -269,19 +269,43 @@ private fun ProposalCard(msg: ChatMessage, p: ResolvedProposal, onApply: () -> U
                         if (w != null) "${w.rarity}★ ${w.name} (R${m.refinement})" else "Conserva su arma actual",
                         fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary
                     )
+                    val talents = listOfNotNull(m.normalLevel, m.skillLevel, m.burstLevel)
+                    val extra = buildList {
+                        if (talents.size == 3) add("Talentos ${m.normalLevel}/${m.skillLevel}/${m.burstLevel}")
+                        m.weaponLevel?.let { add("Arma Nv. $it") }
+                    }.joinToString(" · ")
+                    if (extra.isNotEmpty()) Text(extra, fontSize = 12.sp, color = Color.White)
                     if (m.reason.isNotBlank()) Text(m.reason, fontSize = 11.sp, color = Gray, lineHeight = 15.sp)
                 }
                 m.weapon?.let { WeaponIcon(it.iconId, it.rarity, Modifier.size(44.dp), it.name) }
             }
         }
 
+        if (p.steps.isNotEmpty()) {
+            Text("Rotación · ${p.seconds.toInt()} s", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
+            val shown = p.steps.take(16)
+            shown.forEachIndexed { i, st ->
+                Text(
+                    "${i + 1}. ${st.character.name} · ${st.hitName}" +
+                        (if (st.count != 1f) " ×${if (st.count % 1f == 0f) st.count.toInt() else st.count}" else "") +
+                        (if (st.reaction != com.github.junfeng52.rotationdpsforgi.model.Reaction.None) " (${st.reaction.label})" else ""),
+                    fontSize = 12.sp, color = Gray, lineHeight = 16.sp
+                )
+            }
+            if (p.steps.size > shown.size) Text("… y ${p.steps.size - shown.size} pasos más", fontSize = 12.sp, color = Gray)
+        }
+
         p.warnings.forEach { Text("⚠ $it", fontSize = 11.sp, color = Color(0xFFFBBF24), lineHeight = 15.sp) }
 
         Button(onClick = onApply, enabled = !msg.applied, modifier = Modifier.fillMaxWidth()) {
-            Text(if (msg.applied) "Equipo aplicado ✓" else "Aplicar al equipo")
+            Text(if (msg.applied) "Aplicado ✓" else if (p.steps.isEmpty()) "Aplicar al equipo" else "Aplicar equipo y rotación")
         }
         if (msg.applied) {
-            Text("Puedes revisarlo y ajustarlo en la pantalla Team.", fontSize = 11.sp, color = Gray)
+            Text(
+                if (p.steps.isEmpty()) "Puedes revisarlo y ajustarlo en la pantalla Team."
+                else "La rotación quedó como la actual y guardada como «${p.title.trim().take(40)}»; la anterior se guardó como «Anterior». Revísala en Rotación.",
+                fontSize = 11.sp, color = Gray
+            )
         }
     }
 }

@@ -79,7 +79,7 @@ object Persistence {
         c.artifacts.artifactsMap.clear()
         c.currentWeapon = WeaponCatalog.default(c.weaponType)
         c.buffs.atkPct = 0f; c.buffs.atkFlat = 0f; c.buffs.dmgBonus = 0f; c.buffs.critRate = 0f
-        c.buffs.critDmg = 0f; c.buffs.reactionBonus = 0f; c.buffs.defReduction = 0f; c.buffs.resShred = 0f
+        c.buffs.critDmg = 0f; c.buffs.reactionBonus = 0f; c.buffs.defReduction = 0f; c.buffs.defIgnore = 0f; c.buffs.resShred = 0f
     }
 
     private fun applyState(root: JSONObject, mode: ImportMode) {
@@ -158,7 +158,7 @@ object Persistence {
             .put("buffs", JSONObject().put("atkPct", b.atkPct.toDouble()).put("atkFlat", b.atkFlat.toDouble())
                 .put("dmgBonus", b.dmgBonus.toDouble()).put("critRate", b.critRate.toDouble())
                 .put("critDmg", b.critDmg.toDouble()).put("reactionBonus", b.reactionBonus.toDouble())
-                .put("defReduction", b.defReduction.toDouble()).put("resShred", b.resShred.toDouble()))
+                .put("defReduction", b.defReduction.toDouble()).put("defIgnore", b.defIgnore.toDouble()).put("resShred", b.resShred.toDouble()))
             .put("hits", JSONArray(c.rotation.map { snapshotJson(HitSnapshot(it.name, it.multiplier, it.scaling, it.element, it.reaction, it.count, it.flat, it.kind, it.ref, it.owner)) }))
             .put("artifacts", JSONArray(c.artifacts.artifactsMap.values.map { a ->
                 JSONObject().put("type", a.type.name).put("set", a.set).put("main", statsJson(a.mainStats)).put("sub", statsJson(a.subStats)).put("level", a.level)
@@ -240,6 +240,7 @@ object Persistence {
             c.buffs.critDmg = b.optDouble("critDmg", 0.0).toFloat()
             c.buffs.reactionBonus = b.optDouble("reactionBonus", 0.0).toFloat()
             c.buffs.defReduction = b.optDouble("defReduction", 0.0).toFloat()
+            c.buffs.defIgnore = b.optDouble("defIgnore", 0.0).toFloat()
             c.buffs.resShred = b.optDouble("resShred", 0.0).toFloat()
         }
         c.rotation.clear()

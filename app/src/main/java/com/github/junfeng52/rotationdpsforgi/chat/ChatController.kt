@@ -140,7 +140,7 @@ class ChatController {
             val extra = m.proposal?.let { p ->
                 "\n[Equipo propuesto «${p.title}»: " + p.members.joinToString(", ") {
                     "${it.character.name} (${it.weapon?.name ?: "arma actual"})"
-                } + "]"
+                } + (if (p.steps.isNotEmpty()) "; rotación de ${p.steps.size} pasos en ${p.seconds.toInt()} s" else "") + "]"
             }.orEmpty()
             GeminiTurn(if (m.role == ChatRole.User) "user" else "model", m.text + extra)
         }

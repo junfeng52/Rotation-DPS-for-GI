@@ -7,6 +7,7 @@ import com.github.junfeng52.rotationdpsforgi.model.Effect
 import com.github.junfeng52.rotationdpsforgi.model.EnemyConfig
 import com.github.junfeng52.rotationdpsforgi.model.GameData
 import com.github.junfeng52.rotationdpsforgi.model.HitKind
+import com.github.junfeng52.rotationdpsforgi.model.ReactionType
 import com.github.junfeng52.rotationdpsforgi.model.RotationHit
 import com.github.junfeng52.rotationdpsforgi.model.ScalingStat
 import com.github.junfeng52.rotationdpsforgi.model.TalentHit
@@ -23,6 +24,7 @@ class Totals {
     val kind = FloatArray(NKIND)
     var resShred = 0f
     var defRed = 0f
+    var defIgnore = 0f
     var reaction = 0f
     /** Efectos que dependen de otra estadística final (p. ej. ATQ según PV o Recarga). */
     val derived = ArrayList<Pair<Effect, Int>>()
@@ -34,6 +36,7 @@ class Totals {
             "DmgBonus" -> kind[e.appliesTo.ordinal] += v
             "ResShred" -> resShred += v
             "DefReduction" -> defRed += v
+            "DefIgnore" -> defIgnore += v
             "ReactionBonus" -> reaction += v
             else -> statByName[e.stat]?.let { stat[it.ordinal] += v }
         }
@@ -47,7 +50,8 @@ class FinalStats(
     val hp: Float, val atk: Float, val def: Float, val em: Float, val er: Float,
     val critRate: Float, val critDmg: Float,
     private val statArr: FloatArray, private val kindArr: FloatArray,
-    val resShred: Float, val defReduction: Float, val reactionBonus: Float
+    val resShred: Float, val defReduction: Float, val reactionBonus: Float,
+    val defIgnore: Float = 0f
 ) {
     fun bonusOf(t: StatType): Float = statArr[t.ordinal]
 
@@ -85,10 +89,18 @@ data class ActiveEffect(val key: String, val source: String, val effect: Effect,
 /** Golpe de la rotación con todos sus valores ya resueltos (sin estados de Compose). */
 class HitParams(
     val name: String, val kind: HitKind, val scaling: ScalingStat, val mult: Float, val flat: Float,
-    val count: Float, val bonusStat: StatType, val reactionMult: Float
+    val count: Float, val bonusStat: StatType, val reactionMult: Float,
+    val reactionType: ReactionType = ReactionType.None
 )
 
-class EvalCtx(val charLevel: Float, val enemyLevel: Float, val enemyRes: Float, val seconds: Float)
+/** [charLevel] y [enemyLevel] ya incluyen el +100 de la fórmula de defensa; [level] es el nivel real del personaje. */
+class EvalCtx(
+    val charLevel: Float, val enemyLevel: Float, val enemyRes: Float, val seconds: Float,
+    val level: Float = charLevel - 100f
+)
+
+/** Daño de un golpe sin crítico, con crítico y medio (crítico esperado). */
+class DamageParts(val nonCrit: Float, val avg: Float, val crit: Float)
 
 object DamageCalculator {
 
@@ -152,7 +164,7 @@ object DamageCalculator {
         t.stat[StatType.CritRate.ordinal] += b.critRate
         t.stat[StatType.CritDMG.ordinal] += b.critDmg
         t.kind[HitKind.All.ordinal] += b.dmgBonus
-        t.resShred += b.resShred; t.defRed += b.defReduction; t.reaction += b.reactionBonus
+        t.resShred += b.resShred; t.defRed += b.defReduction; t.defIgnore += b.defIgnore; t.reaction += b.reactionBonus
         charWeaponEffects(c).filter { it.enabled }.forEach { t.apply(it.effect, it.refine) }
         return t
     }
@@ -193,7 +205,8 @@ object DamageCalculator {
             critRate = (5f + s[StatType.CritRate.ordinal]).coerceIn(0f, 100f),
             critDmg = 50f + s[StatType.CritDMG.ordinal],
             statArr = s, kindArr = kinds,
-            resShred = t.resShred, defReduction = t.defRed, reactionBonus = t.reaction
+            resShred = t.resShred, defReduction = t.defRed, reactionBonus = t.reaction,
+            defIgnore = t.defIgnore
         )
     }
 
@@ -214,35 +227,73 @@ object DamageCalculator {
     }
 
     fun evalCtx(c: Character, seconds: Float = c.rotationSeconds) =
-        EvalCtx(c.level.toFloat() + 100f, EnemyConfig.level + 100f, EnemyConfig.res, seconds)
+        EvalCtx(c.level.toFloat() + 100f, EnemyConfig.level + 100f, EnemyConfig.res, seconds, c.level.toFloat())
 
     fun hitParams(c: Character, hit: RotationHit) = HitParams(
         hit.name, hit.kind, hit.scaling, multiplier(c, hit), hit.flat, hit.count,
-        hit.element.damageBonusStat(), hit.reaction.multiplier
+        hit.element.damageBonusStat(), hit.reaction.multiplier, hit.reaction.type
     )
 
-    /** Daño medio (con crítico esperado) de un golpe. */
-    fun damage(ctx: EvalCtx, st: FinalStats, p: HitParams): Float {
+    /** Multiplicador de resistencia del enemigo (fórmula de KQM). [res] en fracción (0,10 = 10 %). */
+    private fun resMult(res: Float): Float = when {
+        res < 0f -> 1f - res / 2f
+        res < 0.75f -> 1f - res
+        else -> 1f / (4f * res + 1f)
+    }
+
+    /**
+     * Daño de un golpe siguiendo las fórmulas de KQM Theorycrafting Library:
+     *
+     * DMG = (Σ(Talento% × Stat) + Daño base aditivo) × (1 + Bono daño) × CRIT × DEF enemigo × RES enemigo × Reacción amplificadora
+     *
+     * - DEF enemigo = (Nv.pj+100) / ((Nv.pj+100) + (Nv.enemigo+100) × (1 − Reducc.DEF) × (1 − Ignorar DEF)), con Reducc.DEF máx. 90 %.
+     * - Aditivas (Spread/Aggravate): ReactionMult × MultNivel × (1 + 5·EM/(1200+EM) + Bono) se suma al daño base.
+     * - Amplificadoras: ReactionMult × (1 + 2,78·EM/(1400+EM) + Bono).
+     * - Transformativas: ReactionMult × MultNivel × (1 + 16·EM/(2000+EM) + Bono) × RES; daño aparte sin crítico ni bonos.
+     */
+    fun damageParts(ctx: EvalCtx, st: FinalStats, p: HitParams): DamageParts {
         val scaling = when (p.scaling) {
             ScalingStat.Atk -> st.atk
             ScalingStat.Hp -> st.hp
             ScalingStat.Def -> st.def
             ScalingStat.EM -> st.em
         }
-        val base = scaling * p.mult / 100f + p.flat
-        val dmgBonus = 1f + (st.bonusOf(p.bonusStat) + st.kindBonus(p.kind)) / 100f
-        val crit = 1f + st.critRate / 100f * st.critDmg / 100f
-        val defMult = ctx.charLevel / (ctx.charLevel + ctx.enemyLevel * (1f - st.defReduction / 100f).coerceAtLeast(0f))
-        val r = (ctx.enemyRes - st.resShred) / 100f
-        val resMult = when {
-            r < 0f -> 1f - r / 2f
-            r < 0.75f -> 1f - r
-            else -> 1f / (4f * r + 1f)
+        val em = st.em
+        val reactionBonus = st.reactionBonus / 100f
+        val levelMult = LevelMultiplier.player(ctx.level)
+
+        var base = scaling * p.mult / 100f + p.flat
+        if (p.reactionType == ReactionType.Additive) {
+            base += p.reactionMult * levelMult * (1f + 5f * em / (1200f + em) + reactionBonus)
         }
-        val reaction = if (p.reactionMult == 1f) 1f else
-            p.reactionMult * (1f + 2.78f * st.em / (st.em + 1400f) + st.reactionBonus / 100f)
-        return base * dmgBonus * crit * defMult * resMult * reaction * p.count
+
+        val dmgBonus = 1f + (st.bonusOf(p.bonusStat) + st.kindBonus(p.kind)) / 100f
+        val critRate = (st.critRate / 100f).coerceIn(0f, 1f)
+        val critDmg = st.critDmg / 100f
+
+        val defReduction = (st.defReduction / 100f).coerceAtMost(0.9f)
+        val defIgnore = (st.defIgnore / 100f).coerceIn(0f, 1f)
+        val defMult = ctx.charLevel / (ctx.charLevel + ctx.enemyLevel * (1f - defReduction) * (1f - defIgnore))
+
+        val res = resMult((ctx.enemyRes - st.resShred) / 100f)
+        val amplify = if (p.reactionType == ReactionType.Amplify) {
+            p.reactionMult * (1f + 2.78f * em / (1400f + em) + reactionBonus)
+        } else 1f
+
+        val noCrit = base * dmgBonus * defMult * res * amplify * p.count
+        var nonCrit = noCrit
+        var avg = noCrit * (1f + critRate * critDmg)
+        var crit = noCrit * (1f + critDmg)
+
+        if (p.reactionType == ReactionType.Transformative) {
+            val reaction = p.reactionMult * levelMult * (1f + 16f * em / (2000f + em) + reactionBonus) * res * p.count
+            nonCrit += reaction; avg += reaction; crit += reaction
+        }
+        return DamageParts(nonCrit, avg, crit)
     }
+
+    /** Daño medio (con crítico esperado) de un golpe. */
+    fun damage(ctx: EvalCtx, st: FinalStats, p: HitParams): Float = damageParts(ctx, st, p).avg
 
     fun hitDamage(c: Character, st: FinalStats, hit: RotationHit): Float = damage(evalCtx(c), st, hitParams(c, hit))
 
@@ -260,9 +311,8 @@ object DamageCalculator {
                 HitResult(hit.name, 0f, hit.kind, 0f, 0f, ownerName)
             } else {
                 val (st, ctx) = cache.getOrPut(owner.name) { stats(owner) to evalCtx(owner, main.rotationSeconds) }
-                val avg = damage(ctx, st, hitParams(owner, hit))
-                val non = avg / (1f + st.critRate / 100f * st.critDmg / 100f)
-                HitResult(hit.name, avg, hit.kind, non, non * (1f + st.critDmg / 100f), owner.name)
+                val parts = damageParts(ctx, st, hitParams(owner, hit))
+                HitResult(hit.name, parts.avg, hit.kind, parts.nonCrit, parts.crit, owner.name)
             }
         }
         return RotationResult(hits, hits.sumOf { it.damage.toDouble() }.toFloat(), main.rotationSeconds)

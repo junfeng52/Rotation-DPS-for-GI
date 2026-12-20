@@ -164,7 +164,8 @@ fun RotationScreen() {
             PairRow("ATQ %", b.atkPct, { b.atkPct = it }, "ATQ plano", b.atkFlat, { b.atkFlat = it })
             PairRow("Bono daño %", b.dmgBonus, { b.dmgBonus = it }, "Bono reacción %", b.reactionBonus, { b.reactionBonus = it })
             PairRow("Prob. crit. %", b.critRate, { b.critRate = it }, "Daño crit. %", b.critDmg, { b.critDmg = it })
-            PairRow("Reducc. DEF %", b.defReduction, { b.defReduction = it }, "Reducc. RES %", b.resShred, { b.resShred = it })
+            PairRow("Reducc. DEF % (máx. 90)", b.defReduction, { b.defReduction = it }, "Ignorar DEF %", b.defIgnore, { b.defIgnore = it })
+            NumberField("Reducc. RES %", b.resShred, Modifier.fillMaxWidth()) { b.resShred = it }
         }
 
         MenuCard("Enemigo") {

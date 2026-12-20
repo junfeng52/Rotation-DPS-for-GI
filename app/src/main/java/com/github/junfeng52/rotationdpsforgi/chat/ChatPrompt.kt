@@ -1,10 +1,15 @@
 package com.github.junfeng52.rotationdpsforgi.chat
 
+import com.github.junfeng52.rotationdpsforgi.model.Reaction
 import org.json.JSONArray
 import org.json.JSONObject
 
 // Datos planos (sin dependencias de Android) que se describen a Gemini. Los rellena GameSnapshotFactory.
-data class CharInfo(val name: String, val element: String, val weaponType: String, val rarity: Int, val skills: List<String>)
+data class CharInfo(
+    val name: String, val element: String, val weaponType: String, val rarity: Int, val skills: List<String>,
+    /** Golpes de talento utilizables en la rotación, por tipo (p. ej. «Skill: Skill DMG»). */
+    val hits: List<String> = emptyList()
+)
 data class WeaponInfo(val key: String, val name: String, val type: String, val rarity: Int, val subStat: String)
 data class TeamMemberInfo(val name: String, val weaponKey: String, val weaponName: String, val weaponRarity: Int, val refinement: Int)
 class GameSnapshot(val characters: List<CharInfo>, val weapons: List<WeaponInfo>, val team: List<TeamMemberInfo>)
@@ -34,6 +39,13 @@ object ChatPrompt {
             - En summary explica en 2-4 frases por qué funciona el equipo. En reason de cada miembro justifica en una frase el arma elegida. Menciona alternativas más baratas en el texto si son relevantes.
             - Si el usuario menciona «mi equipo» o «el equipo actual», parte de la sección «EQUIPO ACTUAL».
             - Si el usuario pide un personaje que no está en la lista, dilo y propón la alternativa más cercana.
+            - NIVELES: en cada miembro rellena normal_level, skill_level y burst_level (niveles de talento base, de 1 a 10; usa 10 en DPS y sub-DPS, y 8-10 en soportes cuyo talento apenas escala; si el usuario da otros valores, respétalos) y weapon_level (de 1 a 90; 90 por defecto, o el que pida el usuario).
+            - ROTACIÓN: SIEMPRE incluye también el campo rotation con la mejor rotación que conozcas para ese equipo, y rotation_seconds con su duración total en segundos (normalmente 15-25). Cada paso es {character, kind, hit, count, reaction}:
+              * character = un miembro del equipo; kind = Normal, Charged, Plunge, Skill o Burst; hit = nombre EXACTO de un golpe de la sección «GOLPES DE TALENTO» de ese personaje y de ese kind. No inventes golpes.
+              * Ordénala como se juega: primero los soportes aplican elementos, buffs y debuffs con su habilidad (Skill) y definitiva (Burst); después el DPS principal usa su habilidad/definitiva y encadena sus ataques normales/cargados. Respeta el orden real de los golpes de una cadena (1-Hit DMG, 2-Hit DMG…).
+              * count = repeticiones de ese golpe (por ejemplo, ticks de una definitiva o varias veces la misma cadena). Usa un paso por golpe y no más de unos 40 pasos en total.
+              * reaction (opcional): pon la reacción que ese golpe desencadena en esta rotación (por ejemplo Amplify2 en un golpe Pyro sobre Hydro, Amplify15, Spread, Aggravate, Overloaded…). Omítela si no hay reacción. No repitas como reacción transformativa lo que ya se cuenta en otro paso.
+              * Tras aplicar el equipo, la app deja esa rotación como la actual y la guarda (antes guarda la que hubiera) con el nombre del equipo.
 
             ESTILO. Responde en el idioma del usuario (español por defecto), de forma clara y concisa. Escribe en texto plano: sin tablas ni encabezados con #; puedes usar guiones para listas. Si te preguntan algo que no tiene nada que ver con Genshin Impact, redirige amablemente al tema.
             """.trimIndent()
@@ -45,6 +57,11 @@ object ChatPrompt {
             append(" | ").append(if (it.rarity > 0) "${it.rarity}★" else "?")
             if (it.skills.isNotEmpty()) append(" | ").append(it.skills.joinToString("; "))
             appendLine()
+        }
+        appendLine()
+        appendLine("GOLPES DE TALENTO por personaje (para el campo hit de la rotación, agrupados por kind):")
+        s.characters.filter { it.hits.isNotEmpty() }.forEach {
+            appendLine("${it.name} -> ${it.hits.joinToString(" | ")}")
         }
         appendLine()
         appendLine("ARMAS (clave | nombre | rareza | estadística secundaria), agrupadas por tipo:")
@@ -63,6 +80,7 @@ object ChatPrompt {
     /** Declaración de herramientas para la API REST de Gemini. */
     fun tools(): JSONArray {
         fun str(desc: String) = JSONObject().put("type", "string").put("description", desc)
+        fun level(desc: String) = JSONObject().put("type", "integer").put("description", desc)
         val member = JSONObject()
             .put("type", "object")
             .put("properties", JSONObject()
@@ -70,8 +88,23 @@ object ChatPrompt {
                 .put("role", str("Rol en el equipo: DPS principal, Sub-DPS, Soporte, Sanador…"))
                 .put("weapon_key", str("Clave exacta del arma, tal como aparece en la lista de ARMAS."))
                 .put("refinement", JSONObject().put("type", "integer").put("description", "Rango de refinamiento del arma, de 1 a 5."))
-                .put("reason", str("Una frase que justifique el arma elegida.")))
-            .put("required", JSONArray().put("character").put("weapon_key"))
+                .put("reason", str("Una frase que justifique el arma elegida."))
+                .put("normal_level", level("Nivel del talento de ataque normal (1-10)."))
+                .put("skill_level", level("Nivel del talento de habilidad elemental (1-10)."))
+                .put("burst_level", level("Nivel del talento de definitiva (1-10)."))
+                .put("weapon_level", level("Nivel del arma (1-90).")))
+            .put("required", JSONArray().put("character").put("weapon_key").put("normal_level").put("skill_level").put("burst_level").put("weapon_level"))
+        val step = JSONObject()
+            .put("type", "object")
+            .put("properties", JSONObject()
+                .put("character", str("Nombre exacto de un miembro del equipo que realiza el golpe."))
+                .put("kind", JSONObject().put("type", "string").put("description", "Tipo de golpe.")
+                    .put("enum", JSONArray().put("Normal").put("Charged").put("Plunge").put("Skill").put("Burst")))
+                .put("hit", str("Nombre exacto del golpe, tal como aparece en GOLPES DE TALENTO para ese personaje y tipo."))
+                .put("count", JSONObject().put("type", "number").put("description", "Veces que se repite el golpe (1 por defecto)."))
+                .put("reaction", JSONObject().put("type", "string").put("description", "Reacción que desencadena el golpe (opcional).")
+                    .put("enum", JSONArray().apply { Reaction.entries.forEach { put(it.name) } })))
+            .put("required", JSONArray().put("character").put("kind").put("hit"))
         val params = JSONObject()
             .put("type", "object")
             .put("properties", JSONObject()
@@ -80,11 +113,16 @@ object ChatPrompt {
                 .put("members", JSONObject()
                     .put("type", "array")
                     .put("description", "Personajes del equipo (1 a $MAX_TEAM); el primero es el principal.")
-                    .put("items", member)))
-            .put("required", JSONArray().put("members"))
+                    .put("items", member))
+                .put("rotation_seconds", JSONObject().put("type", "number").put("description", "Duración total de la rotación en segundos."))
+                .put("rotation", JSONObject()
+                    .put("type", "array")
+                    .put("description", "Mejor rotación del equipo, en orden de ejecución.")
+                    .put("items", step)))
+            .put("required", JSONArray().put("members").put("rotation").put("rotation_seconds"))
         val decl = JSONObject()
             .put("name", FUNCTION_NAME)
-            .put("description", "Propone un equipo de personajes con la mejor arma para cada uno. La app lo mostrará al usuario y podrá aplicarlo con un botón.")
+            .put("description", "Propone un equipo de personajes con su mejor arma, niveles de talento y de arma, y la mejor rotación. La app lo mostrará al usuario y podrá aplicarlo con un botón.")
             .put("parameters", params)
         return JSONArray().put(JSONObject().put("functionDeclarations", JSONArray().put(decl)))
     }

@@ -21,10 +21,30 @@ val HitKind.talentGroup: HitKind
         else -> HitKind.Normal
     }
 
-enum class Reaction(val label: String, val multiplier: Float) {
+/** Familia de la reacción según las fórmulas de KQM. */
+enum class ReactionType { None, Amplify, Additive, Transformative }
+
+/**
+ * Reacciones elementales. [multiplier] es el «ReactionMultiplier» de KQM:
+ * - Amplificadoras (Vaporizar/Derretir): multiplican todo el daño del golpe.
+ * - Aditivas (Dispersión/Agravar): suman daño base antes de bonos y crítico.
+ * - Transformativas: daño aparte que no usa ATQ, crítico, bono de daño ni DEF; escala con el nivel y la Maestría.
+ */
+enum class Reaction(val label: String, val multiplier: Float, val type: ReactionType = ReactionType.None) {
     None("Sin reacción", 1f),
-    Amplify15("Amplificada ×1,5", 1.5f),
-    Amplify2("Amplificada ×2", 2f)
+    Amplify15("Vaporizar Pyro / Derretir Cryo ×1,5", 1.5f, ReactionType.Amplify),
+    Amplify2("Vaporizar Hydro / Derretir Pyro ×2", 2f, ReactionType.Amplify),
+    Spread("Dispersión (Spread) ×1,25", 1.25f, ReactionType.Additive),
+    Aggravate("Agravar (Aggravate) ×1,15", 1.15f, ReactionType.Additive),
+    Overloaded("Sobrecarga (daño aparte)", 2.75f, ReactionType.Transformative),
+    Superconduct("Superconductor (daño aparte)", 1.5f, ReactionType.Transformative),
+    ElectroCharged("Electrocargado (daño aparte)", 2f, ReactionType.Transformative),
+    Shattered("Rotura (daño aparte)", 3f, ReactionType.Transformative),
+    Swirl("Difusión (daño aparte)", 0.6f, ReactionType.Transformative),
+    Bloom("Floración (daño aparte)", 2f, ReactionType.Transformative),
+    Burgeon("Eclosión (daño aparte)", 3f, ReactionType.Transformative),
+    Hyperbloom("Hiperfloración (daño aparte)", 3f, ReactionType.Transformative),
+    Burning("Quemadura (daño aparte)", 0.25f, ReactionType.Transformative)
 }
 
 /** Un golpe de la rotación. [multiplier] está en %, [count] son las repeticiones. */
@@ -65,10 +85,12 @@ class Buffs {
     var critDmg by mutableFloatStateOf(0f)
     var reactionBonus by mutableFloatStateOf(0f)
     var defReduction by mutableFloatStateOf(0f)
+    /** Ignorar DEF % (p. ej. C2 de Raiden, C6 de Yae Miko). Se aplica después de la reducción de DEF. */
+    var defIgnore by mutableFloatStateOf(0f)
     var resShred by mutableFloatStateOf(0f)
 
     fun isDefault() = atkPct == 0f && atkFlat == 0f && dmgBonus == 0f && critRate == 0f &&
-        critDmg == 0f && reactionBonus == 0f && defReduction == 0f && resShred == 0f
+        critDmg == 0f && reactionBonus == 0f && defReduction == 0f && defIgnore == 0f && resShred == 0f
 }
 
 /** Copia inmutable de un golpe, para guardar rotaciones. */

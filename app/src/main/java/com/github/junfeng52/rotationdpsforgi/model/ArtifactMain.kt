@@ -33,6 +33,18 @@ object ArtifactMain {
         StatType.GeoDMG to (7.0f to 46.6f)
     )
 
+    /** Valor máximo de una tirada de subestadística de 5★ (por si las tablas de datos no están cargadas). */
+    private val maxRoll5 = mapOf(
+        StatType.Hp to 298.75f, StatType.Atk to 19.45f, StatType.Def to 23.15f,
+        StatType.HpPer to 5.83f, StatType.AtkPer to 5.83f, StatType.DefPer to 7.29f,
+        StatType.ER to 6.48f, StatType.EM to 23.31f, StatType.CritRate to 3.89f, StatType.CritDMG to 7.77f
+    )
+
+    fun maxRoll(stat: StatType): Float {
+        val t = ArtifactTables.maxSub(stat)
+        return if (t > 1f) t else maxRoll5[stat] ?: 1f
+    }
+
     private val flat = setOf(StatType.Hp, StatType.Atk, StatType.Def, StatType.EM)
 
     fun value(stat: StatType, level: Int, rarity: Int = 5): Float {

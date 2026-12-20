@@ -43,6 +43,6 @@ object GameSnapshotFactory {
             val w = c.currentWeapon
             TeamMemberInfo(c.name, w.key, w.name, w.rarity, w.refinement)
         }
-        return GameSnapshot(characters, weapons, team)
+        return GameSnapshot(characters, weapons, team, GameData.sets.map { it.name })
     }
 }

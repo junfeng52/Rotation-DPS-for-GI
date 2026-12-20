@@ -275,6 +275,11 @@ private fun ProposalCard(msg: ChatMessage, p: ResolvedProposal, onApply: () -> U
                         m.weaponLevel?.let { add("Arma Nv. $it") }
                     }.joinToString(" · ")
                     if (extra.isNotEmpty()) Text(extra, fontSize = 12.sp, color = Color.White)
+                    m.artifacts?.let { a ->
+                        Text("Artefactos: ${a.setText}", fontSize = 12.sp, color = Color.White, lineHeight = 16.sp)
+                        Text(a.mainsText, fontSize = 11.sp, color = Gray, lineHeight = 15.sp)
+                        if (a.subsText.isNotEmpty()) Text("Subs: ${a.subsText}", fontSize = 11.sp, color = Gray, lineHeight = 15.sp)
+                    }
                     if (m.reason.isNotBlank()) Text(m.reason, fontSize = 11.sp, color = Gray, lineHeight = 15.sp)
                 }
                 m.weapon?.let { WeaponIcon(it.iconId, it.rarity, Modifier.size(44.dp), it.name) }

@@ -1,5 +1,7 @@
 package com.github.junfeng52.rotationdpsforgi.chat
 
+import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
+import com.github.junfeng52.rotationdpsforgi.model.ArtifactTables
 import com.github.junfeng52.rotationdpsforgi.model.Reaction
 import org.json.JSONArray
 import org.json.JSONObject
@@ -12,7 +14,11 @@ data class CharInfo(
 )
 data class WeaponInfo(val key: String, val name: String, val type: String, val rarity: Int, val subStat: String)
 data class TeamMemberInfo(val name: String, val weaponKey: String, val weaponName: String, val weaponRarity: Int, val refinement: Int)
-class GameSnapshot(val characters: List<CharInfo>, val weapons: List<WeaponInfo>, val team: List<TeamMemberInfo>)
+class GameSnapshot(
+    val characters: List<CharInfo>, val weapons: List<WeaponInfo>, val team: List<TeamMemberInfo>,
+    /** Nombres exactos de los conjuntos de artefactos que conoce la app. */
+    val sets: List<String> = emptyList()
+)
 
 /** Instrucciones de sistema y definición de la función «propose_team» que Gemini usa para montar equipos. */
 object ChatPrompt {
@@ -40,6 +46,10 @@ object ChatPrompt {
             - Si el usuario menciona «mi equipo» o «el equipo actual», parte de la sección «EQUIPO ACTUAL».
             - Si el usuario pide un personaje que no está en la lista, dilo y propón la alternativa más cercana.
             - NIVELES: en cada miembro rellena normal_level, skill_level y burst_level (niveles de talento base, de 1 a 10; usa 10 en DPS y sub-DPS, y 8-10 en soportes cuyo talento apenas escala; si el usuario da otros valores, respétalos) y weapon_level (de 1 a 90; 90 por defecto, o el que pida el usuario).
+            - ARTEFACTOS: en cada miembro rellena el objeto artifacts con la build de artefactos que mejor encaje con su rol:
+              * set = nombre EXACTO de la sección «CONJUNTOS DE ARTEFACTOS» (el que da su bonus de 4 piezas, o el principal). second_set solo para builds 2+2 con otro conjunto distinto (si no, déjalo vacío).
+              * La flor siempre lleva PV planos y la pluma ATQ plano: no se indican. Elige sands_main (reloj), goblet_main (cáliz) y circlet_main (tiara) usando los nombres de estadística permitidos que indica el esquema.
+              * substats = subestadísticas TOTALES sumando las 5 piezas, con valores realistas de una build buena al +20 (en % para las porcentuales; planos para Hp, Atk, Def, EM). Como referencia, un DPS bueno ronda 25-35 de prob. crítica y 60-110 de daño crítico en total, y un soporte prioriza Recarga o Maestría. No incluyas la estadística que ya es atributo principal de una pieza en exceso. La suma de todas no debe pasar de unas 40 tiradas máximas.
             - ROTACIÓN: SIEMPRE incluye también el campo rotation con la mejor rotación que conozcas para ese equipo, y rotation_seconds con su duración total en segundos (normalmente 15-25). Cada paso es {character, kind, hit, count, reaction}:
               * character = un miembro del equipo; kind = Normal, Charged, Plunge, Skill o Burst; hit = nombre EXACTO de un golpe de la sección «GOLPES DE TALENTO» de ese personaje y de ese kind. No inventes golpes.
               * Ordénala como se juega: primero los soportes aplican elementos, buffs y debuffs con su habilidad (Skill) y definitiva (Burst); después el DPS principal usa su habilidad/definitiva y encadena sus ataques normales/cargados. Respeta el orden real de los golpes de una cadena (1-Hit DMG, 2-Hit DMG…).
@@ -64,6 +74,9 @@ object ChatPrompt {
             appendLine("${it.name} -> ${it.hits.joinToString(" | ")}")
         }
         appendLine()
+        appendLine("CONJUNTOS DE ARTEFACTOS (nombre exacto):")
+        appendLine(if (s.sets.isEmpty()) "(sin datos)" else s.sets.joinToString(" | "))
+        appendLine()
         appendLine("ARMAS (clave | nombre | rareza | estadística secundaria), agrupadas por tipo:")
         s.weapons.groupBy { it.type }.forEach { (type, list) ->
             appendLine("[$type]")
@@ -81,6 +94,24 @@ object ChatPrompt {
     fun tools(): JSONArray {
         fun str(desc: String) = JSONObject().put("type", "string").put("description", desc)
         fun level(desc: String) = JSONObject().put("type", "integer").put("description", desc)
+        fun statEnum(slot: ArtifactType) = JSONObject().put("type", "string").put("enum", JSONArray().apply { ArtifactTables.mainOptions(slot).forEach { put(it.name) } })
+        val subStat = JSONObject()
+            .put("type", "object")
+            .put("properties", JSONObject()
+                .put("stat", JSONObject().put("type", "string").put("enum", JSONArray().apply { ArtifactTables.subStatTypes.forEach { put(it.name) } }))
+                .put("value", JSONObject().put("type", "number").put("description", "Valor total sumando las 5 piezas (en % para porcentajes).")))
+            .put("required", JSONArray().put("stat").put("value"))
+        val artifacts = JSONObject()
+            .put("type", "object")
+            .put("description", "Build de artefactos del personaje (todo al nivel +20, 5★).")
+            .put("properties", JSONObject()
+                .put("set", str("Nombre exacto del conjunto principal (el del bonus de 4 piezas), de la lista CONJUNTOS DE ARTEFACTOS."))
+                .put("second_set", str("Segundo conjunto solo en builds 2+2; vacío si no aplica."))
+                .put("sands_main", statEnum(ArtifactType.Timepiece).put("description", "Atributo principal del reloj."))
+                .put("goblet_main", statEnum(ArtifactType.Goblet).put("description", "Atributo principal del cáliz."))
+                .put("circlet_main", statEnum(ArtifactType.Headgear).put("description", "Atributo principal de la tiara."))
+                .put("substats", JSONObject().put("type", "array").put("description", "Subestadísticas totales de las 5 piezas.").put("items", subStat)))
+            .put("required", JSONArray().put("set").put("sands_main").put("goblet_main").put("circlet_main").put("substats"))
         val member = JSONObject()
             .put("type", "object")
             .put("properties", JSONObject()
@@ -92,8 +123,9 @@ object ChatPrompt {
                 .put("normal_level", level("Nivel del talento de ataque normal (1-10)."))
                 .put("skill_level", level("Nivel del talento de habilidad elemental (1-10)."))
                 .put("burst_level", level("Nivel del talento de definitiva (1-10)."))
-                .put("weapon_level", level("Nivel del arma (1-90).")))
-            .put("required", JSONArray().put("character").put("weapon_key").put("normal_level").put("skill_level").put("burst_level").put("weapon_level"))
+                .put("weapon_level", level("Nivel del arma (1-90)."))
+                .put("artifacts", artifacts))
+            .put("required", JSONArray().put("character").put("weapon_key").put("normal_level").put("skill_level").put("burst_level").put("weapon_level").put("artifacts"))
         val step = JSONObject()
             .put("type", "object")
             .put("properties", JSONObject()
@@ -122,7 +154,7 @@ object ChatPrompt {
             .put("required", JSONArray().put("members").put("rotation").put("rotation_seconds"))
         val decl = JSONObject()
             .put("name", FUNCTION_NAME)
-            .put("description", "Propone un equipo de personajes con su mejor arma, niveles de talento y de arma, y la mejor rotación. La app lo mostrará al usuario y podrá aplicarlo con un botón.")
+            .put("description", "Propone un equipo de personajes con su mejor arma, niveles de talento y de arma, artefactos y la mejor rotación. La app lo mostrará al usuario y podrá aplicarlo con un botón.")
             .put("parameters", params)
         return JSONArray().put(JSONObject().put("functionDeclarations", JSONArray().put(decl)))
     }

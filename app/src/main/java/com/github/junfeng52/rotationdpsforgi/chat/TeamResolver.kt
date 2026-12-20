@@ -1,9 +1,17 @@
 package com.github.junfeng52.rotationdpsforgi.chat
 
 import com.github.junfeng52.rotationdpsforgi.calc.RotationBuilder
+import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
+import com.github.junfeng52.rotationdpsforgi.enumerator.StatType
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
 import com.github.junfeng52.rotationdpsforgi.globalConfig
+import androidx.compose.runtime.mutableStateMapOf
+import com.github.junfeng52.rotationdpsforgi.model.Artifact
+import com.github.junfeng52.rotationdpsforgi.model.ArtifactMain
+import com.github.junfeng52.rotationdpsforgi.model.ArtifactTables
 import com.github.junfeng52.rotationdpsforgi.model.Character
+import com.github.junfeng52.rotationdpsforgi.model.GameData
+import com.github.junfeng52.rotationdpsforgi.model.Stats
 import com.github.junfeng52.rotationdpsforgi.model.HitKind
 import com.github.junfeng52.rotationdpsforgi.model.HitSnapshot
 import com.github.junfeng52.rotationdpsforgi.model.Reaction
@@ -12,6 +20,9 @@ import com.github.junfeng52.rotationdpsforgi.model.snapshot
 import com.github.junfeng52.rotationdpsforgi.model.toHit
 import com.github.junfeng52.rotationdpsforgi.model.weapons.WeaponCatalog
 import com.github.junfeng52.rotationdpsforgi.model.weapons.WeaponEntry
+import com.github.junfeng52.rotationdpsforgi.ui.component.damageBonusStat
+import com.github.junfeng52.rotationdpsforgi.ui.component.format
+import com.github.junfeng52.rotationdpsforgi.ui.component.label
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -29,8 +40,12 @@ class ResolvedMember(
     val normalLevel: Int? = null,
     val skillLevel: Int? = null,
     val burstLevel: Int? = null,
-    val weaponLevel: Int? = null
+    val weaponLevel: Int? = null,
+    val artifacts: ResolvedArtifacts? = null
 )
+
+/** Build de artefactos ya validada: las 5 piezas listas para equipar y un resumen para mostrar en la tarjeta. */
+class ResolvedArtifacts(val pieces: List<Artifact>, val setText: String, val mainsText: String, val subsText: String)
 
 /** Paso de rotación ya enlazado a un golpe real del talento del personaje. */
 class ResolvedStep(val character: Character, val hitName: String, val count: Float, val reaction: Reaction, val snapshot: HitSnapshot)
@@ -103,12 +118,98 @@ object TeamResolver {
             members += ResolvedMember(
                 ch, weapon, refinement, m.role, m.reason,
                 normalLevel = talent(m.normalLevel), skillLevel = talent(m.skillLevel), burstLevel = talent(m.burstLevel),
-                weaponLevel = if (m.weaponLevel > 0) m.weaponLevel else null
+                weaponLevel = if (m.weaponLevel > 0) m.weaponLevel else null,
+                artifacts = m.artifacts?.let { resolveArtifacts(ch, it, warnings) }
             )
         }
         val steps = resolveSteps(p, members, warnings)
         val seconds = if (p.seconds > 0f) p.seconds.coerceIn(1f, 120f) else 20f
         return ResolvedProposal(p.title, p.summary, members, warnings, steps, seconds)
+    }
+
+    // ---------------------------------------------------------------- artefactos
+
+    private fun findSet(name: String): String? {
+        val n = norm(name)
+        if (n.isEmpty()) return null
+        val names = GameData.sets.map { it.name }
+        return names.firstOrNull { norm(it) == n } ?: names.firstOrNull { norm(it).contains(n) || n.contains(norm(it)) }
+    }
+
+    private fun statOf(name: String): StatType? = StatType.entries.firstOrNull { norm(it.name) == norm(name) }
+
+    /** Atributo principal válido para la pieza, o el [fallback] (con aviso) si Gemini eligió uno imposible. */
+    private fun mainFor(slot: ArtifactType, raw: String, fallback: StatType, who: String, warnings: MutableList<String>): StatType {
+        val st = statOf(raw)
+        if (st != null && st in ArtifactTables.mainOptions(slot)) return st
+        warnings += "$who: el atributo principal «$raw» no es válido para esa pieza; usé ${fallback.label()}."
+        return fallback
+    }
+
+    /** Reparte las subestadísticas totales entre las piezas sin repetir la principal ni pasar de 4 por pieza. */
+    private fun distribute(subs: Map<StatType, Float>, mains: Map<ArtifactType, StatType>): Map<ArtifactType, MutableMap<StatType, Float>> {
+        val perPiece = ArtifactType.entries.associateWith { mutableMapOf<StatType, Float>() }
+        subs.entries.sortedByDescending { it.value / ArtifactMain.maxRoll(it.key) }.forEach { (stat, total) ->
+            val eligible = ArtifactType.entries.filter { mains[it] != stat && perPiece.getValue(it).size < 4 }
+                .sortedBy { perPiece.getValue(it).size }
+            if (eligible.isEmpty()) return@forEach
+            val rolls = total / ArtifactMain.maxRoll(stat)
+            val n = minOf(eligible.size, maxOf(1, Math.ceil(rolls / 4.0).toInt()))
+            eligible.take(n).forEach { perPiece.getValue(it)[stat] = (Math.round(total / n * 10f) / 10f) }
+        }
+        return perPiece
+    }
+
+    private fun resolveArtifacts(c: Character, a: ProposedArtifacts, warnings: MutableList<String>): ResolvedArtifacts? {
+        val primary = findSet(a.set)
+        if (primary == null) {
+            warnings += "${c.name}: no encontré el conjunto de artefactos «${a.set}»; conserva sus artefactos."
+            return null
+        }
+        val second = a.secondSet.takeIf { it.isNotBlank() }?.let { findSet(it) }?.takeIf { it != primary }
+
+        val mains = mapOf(
+            ArtifactType.Flower to StatType.Hp,
+            ArtifactType.Feather to StatType.Atk,
+            ArtifactType.Timepiece to mainFor(ArtifactType.Timepiece, a.sands, StatType.AtkPer, c.name, warnings),
+            ArtifactType.Goblet to mainFor(ArtifactType.Goblet, a.goblet, c.element.damageBonusStat(), c.name, warnings),
+            ArtifactType.Headgear to mainFor(ArtifactType.Headgear, a.circlet, StatType.CritRate, c.name, warnings)
+        )
+
+        // Subestadísticas válidas, sin duplicados y con un tope realista (~40 tiradas máximas en total).
+        val clean = LinkedHashMap<StatType, Float>()
+        a.subs.forEach { (name, v) ->
+            val st = statOf(name)?.takeIf { it in ArtifactTables.subStatTypes } ?: return@forEach
+            if (v > 0f) clean[st] = (clean[st] ?: 0f) + v
+        }
+        clean.keys.toList().forEach { st -> clean[st] = minOf(clean.getValue(st), ArtifactMain.maxRoll(st) * 25f) }
+        val totalRolls = clean.entries.sumOf { (it.value / ArtifactMain.maxRoll(it.key)).toDouble() }.toFloat()
+        if (totalRolls > 40f) {
+            warnings += "${c.name}: las subestadísticas propuestas eran irreales; las reduje a un máximo realista."
+            val k = 40f / totalRolls
+            clean.keys.toList().forEach { st -> clean[st] = clean.getValue(st) * k }
+        }
+        val perPiece = distribute(clean, mains)
+
+        // Con segundo conjunto (2+2): principal en flor, pluma y reloj; segundo en cáliz y tiara. Sin él, las 5 del principal.
+        val setOf = ArtifactType.entries.associateWith { type ->
+            if (second != null && (type == ArtifactType.Goblet || type == ArtifactType.Headgear)) second else primary
+        }
+        val pieces = ArtifactType.entries.map { type ->
+            val main = mains.getValue(type)
+            Artifact(
+                type,
+                Stats(mutableStateMapOf(main to ArtifactMain.value(main, ArtifactMain.MAX_LEVEL))),
+                Stats(mutableStateMapOf<StatType, Float>().apply { putAll(perPiece.getValue(type)) }),
+                setOf.getValue(type), ArtifactMain.MAX_LEVEL
+            )
+        }
+
+        val setText = if (second == null) "$primary (5)" else "$primary (3) + $second (2)"
+        val mainsText = "Reloj ${mains.getValue(ArtifactType.Timepiece).label()} · Cáliz ${mains.getValue(ArtifactType.Goblet).label()} · Tiara ${mains.getValue(ArtifactType.Headgear).label()}"
+        val subsText = clean.entries.sortedByDescending { it.value / ArtifactMain.maxRoll(it.key) }
+            .joinToString(" · ") { "${it.key.label()} ${it.key.format(Math.round(it.value * 10f) / 10f)}" }
+        return ResolvedArtifacts(pieces, setText, mainsText, subsText)
     }
 
     // ---------------------------------------------------------------- rotación
@@ -147,7 +248,7 @@ object TeamResolver {
     // ---------------------------------------------------------------- aplicar
 
     /**
-     * Coloca el equipo (el primero pasa a ser el principal), equipa las armas y asigna niveles de talento y de arma.
+     * Coloca el equipo (el primero pasa a ser el principal), equipa las armas y los artefactos y asigna niveles de talento y de arma.
      * Si hay rotación: guarda antes la rotación actual, pone la nueva como actual y la guarda con el nombre del equipo.
      * Hilo principal.
      */
@@ -166,6 +267,11 @@ object TeamResolver {
             m.normalLevel?.let { c.talentLevels[HitKind.Normal] = it }
             m.skillLevel?.let { c.talentLevels[HitKind.Skill] = it }
             m.burstLevel?.let { c.talentLevels[HitKind.Burst] = it }
+
+            m.artifacts?.let { a ->
+                c.artifacts.artifactsMap.clear()
+                a.pieces.forEach { c.artifacts.add(it) }
+            }
 
             val entry = m.weapon
             if (entry != null) {

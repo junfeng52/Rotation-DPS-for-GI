@@ -2,6 +2,16 @@ package com.github.junfeng52.rotationdpsforgi.chat
 
 import org.json.JSONObject
 
+/** Artefactos propuestos: conjunto(s), atributos principales de reloj/cáliz/tiara y subestadísticas totales. */
+class ProposedArtifacts(
+    val set: String,
+    val secondSet: String,
+    val sands: String,
+    val goblet: String,
+    val circlet: String,
+    val subs: List<Pair<String, Float>>
+)
+
 /** Un miembro tal como lo propone Gemini (sin validar contra el catálogo de la app). Los niveles a 0 = no indicados. */
 class ProposedMember(
     val character: String,
@@ -12,7 +22,8 @@ class ProposedMember(
     val normalLevel: Int = 0,
     val skillLevel: Int = 0,
     val burstLevel: Int = 0,
-    val weaponLevel: Int = 0
+    val weaponLevel: Int = 0,
+    val artifacts: ProposedArtifacts? = null
 )
 
 /** Un paso de la rotación propuesta: qué personaje usa qué golpe de talento, cuántas veces y con qué reacción. */
@@ -51,7 +62,22 @@ class TeamProposal(
                     normalLevel = o.int("normal_level"),
                     skillLevel = o.int("skill_level"),
                     burstLevel = o.int("burst_level"),
-                    weaponLevel = o.int("weapon_level")
+                    weaponLevel = o.int("weapon_level"),
+                    artifacts = o.optJSONObject("artifacts")?.let { a ->
+                        val subs = ArrayList<Pair<String, Float>>()
+                        a.optJSONArray("substats")?.let { arr ->
+                            for (j in 0 until arr.length()) {
+                                val so = arr.optJSONObject(j) ?: continue
+                                val v = so.optString("value").trim().replace(',', '.').toFloatOrNull() ?: continue
+                                subs += so.optString("stat").trim() to v
+                            }
+                        }
+                        ProposedArtifacts(
+                            set = a.optString("set").trim(), secondSet = a.optString("second_set").trim(),
+                            sands = a.optString("sands_main").trim(), goblet = a.optString("goblet_main").trim(),
+                            circlet = a.optString("circlet_main").trim(), subs = subs
+                        )
+                    }
                 )
             }
             val rot = args.optJSONArray("rotation")

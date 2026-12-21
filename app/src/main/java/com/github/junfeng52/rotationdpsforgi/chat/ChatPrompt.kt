@@ -50,11 +50,13 @@ object ChatPrompt {
               * set = nombre EXACTO de la sección «CONJUNTOS DE ARTEFACTOS» (el que da su bonus de 4 piezas, o el principal). second_set solo para builds 2+2 con otro conjunto distinto (si no, déjalo vacío).
               * La flor siempre lleva PV planos y la pluma ATQ plano: no se indican. Elige sands_main (reloj), goblet_main (cáliz) y circlet_main (tiara) usando los nombres de estadística permitidos que indica el esquema.
               * substats = subestadísticas TOTALES sumando las 5 piezas, con valores realistas de una build buena al +20 (en % para las porcentuales; planos para Hp, Atk, Def, EM). Como referencia, un DPS bueno ronda 25-35 de prob. crítica y 60-110 de daño crítico en total, y un soporte prioriza Recarga o Maestría. No incluyas la estadística que ya es atributo principal de una pieza en exceso. La suma de todas no debe pasar de unas 40 tiradas máximas.
-            - ROTACIÓN: SIEMPRE incluye también el campo rotation con la mejor rotación que conozcas para ese equipo, y rotation_seconds con su duración total en segundos (normalmente 15-25). Cada paso es {character, kind, hit, count, reaction}:
+            - ROTACIÓN: SIEMPRE incluye también el campo rotation con la mejor rotación que conozcas para ese equipo. Cada paso es {character, kind, hit, count, reaction}:
               * character = un miembro del equipo; kind = Normal, Charged, Plunge, Skill o Burst; hit = nombre EXACTO de un golpe de la sección «GOLPES DE TALENTO» de ese personaje y de ese kind. No inventes golpes.
               * Ordénala como se juega: primero los soportes aplican elementos, buffs y debuffs con su habilidad (Skill) y definitiva (Burst); después el DPS principal usa su habilidad/definitiva y encadena sus ataques normales/cargados. Respeta el orden real de los golpes de una cadena (1-Hit DMG, 2-Hit DMG…).
               * count = repeticiones de ese golpe (por ejemplo, ticks de una definitiva o varias veces la misma cadena). Usa un paso por golpe y no más de unos 40 pasos en total.
               * reaction (opcional): pon la reacción que ese golpe desencadena en esta rotación (por ejemplo Amplify2 en un golpe Pyro sobre Hydro, Amplify15, Spread, Aggravate, Overloaded…). Omítela si no hay reacción. No repitas como reacción transformativa lo que ya se cuenta en otro paso.
+              * La duración NO la indiques: la app la calcula sumando los frames de animación de gcsim de cada golpe (ataque normal, cargado, habilidad, definitiva y cambios de personaje). Por eso la rotación debe ser realista: incluye todas las acciones que de verdad se hacen, en orden, y no añadas golpes que no se puedan encadenar. Apunta a una rotación completa de unos 15-25 s.
+              * En Skill y Burst, count son instancias de daño (ticks), no lanzamientos: para lanzar dos veces una habilidad usa dos pasos. Varios golpes de un mismo lanzamiento (impacto inicial + daño continuo) seguidos del mismo personaje cuentan como un solo lanzamiento en tiempo.
               * Tras aplicar el equipo, la app deja esa rotación como la actual y la guarda (antes guarda la que hubiera) con el nombre del equipo.
 
             ESTILO. Responde en el idioma del usuario (español por defecto), de forma clara y concisa. Escribe en texto plano: sin tablas ni encabezados con #; puedes usar guiones para listas. Si te preguntan algo que no tiene nada que ver con Genshin Impact, redirige amablemente al tema.
@@ -146,12 +148,11 @@ object ChatPrompt {
                     .put("type", "array")
                     .put("description", "Personajes del equipo (1 a $MAX_TEAM); el primero es el principal.")
                     .put("items", member))
-                .put("rotation_seconds", JSONObject().put("type", "number").put("description", "Duración total de la rotación en segundos."))
                 .put("rotation", JSONObject()
                     .put("type", "array")
                     .put("description", "Mejor rotación del equipo, en orden de ejecución.")
                     .put("items", step)))
-            .put("required", JSONArray().put("members").put("rotation").put("rotation_seconds"))
+            .put("required", JSONArray().put("members").put("rotation"))
         val decl = JSONObject()
             .put("name", FUNCTION_NAME)
             .put("description", "Propone un equipo de personajes con su mejor arma, niveles de talento y de arma, artefactos y la mejor rotación. La app lo mostrará al usuario y podrá aplicarlo con un botón.")

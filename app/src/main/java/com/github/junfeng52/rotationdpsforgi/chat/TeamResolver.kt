@@ -1,6 +1,8 @@
 package com.github.junfeng52.rotationdpsforgi.chat
 
+import com.github.junfeng52.rotationdpsforgi.calc.DamageCalculator
 import com.github.junfeng52.rotationdpsforgi.calc.RotationBuilder
+import com.github.junfeng52.rotationdpsforgi.calc.RotationTiming
 import com.github.junfeng52.rotationdpsforgi.enumerator.ArtifactType
 import com.github.junfeng52.rotationdpsforgi.enumerator.StatType
 import com.github.junfeng52.rotationdpsforgi.enumerator.WeaponType
@@ -124,7 +126,13 @@ object TeamResolver {
             )
         }
         val steps = resolveSteps(p, members, warnings)
-        val seconds = if (p.seconds > 0f) p.seconds.coerceIn(1f, 120f) else 20f
+        // La duración sale de los frames de gcsim de los golpes elegidos, no de lo que diga Gemini.
+        val seconds = if (steps.isEmpty()) 20f else {
+            val first = members.firstOrNull()?.character?.name.orEmpty()
+            RotationTiming.seconds(steps.map { RotationTiming.timed(it.snapshot) }, first) { n ->
+                members.firstOrNull { it.character.name == n }?.character?.element?.name
+            }.takeIf { it > 0f } ?: 20f
+        }
         return ResolvedProposal(p.title, p.summary, members, warnings, steps, seconds)
     }
 
@@ -305,7 +313,7 @@ object TeamResolver {
         if (p.members.isEmpty()) return
         val previousMain = globalConfig.currentCharacter
         val previousRotation = previousMain.rotation.map { it.snapshot() }
-        val previousSeconds = previousMain.rotationSeconds
+        val previousSeconds = DamageCalculator.rotationSeconds(previousMain, globalConfig.teamMembers())
 
         // Primero se vacían los huecos 1..3 para que setCharacterTeam no intercambie personajes al colocar los nuevos.
         for (slot in 1..3) globalConfig.setCharacterTeam(slot, null)
@@ -352,6 +360,7 @@ object TeamResolver {
         main.rotation.clear()
         main.rotation.addAll(snapshots.map { it.toHit() })
         main.rotationSeconds = p.seconds
+        main.rotationAuto = true
 
         // 3) …y se guarda con el nombre del equipo.
         val name = p.title.trim().take(40).ifEmpty { "Rotación del chat" }

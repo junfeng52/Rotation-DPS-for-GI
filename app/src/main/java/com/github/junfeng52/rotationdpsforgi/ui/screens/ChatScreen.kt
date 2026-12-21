@@ -287,7 +287,7 @@ private fun ProposalCard(msg: ChatMessage, p: ResolvedProposal, onApply: () -> U
         }
 
         if (p.steps.isNotEmpty()) {
-            Text("Rotación · ${p.seconds.toInt()} s", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
+            Text("Rotación · ${Math.round(p.seconds * 10f) / 10f} s (según tiempos de gcsim)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
             val shown = p.steps.take(16)
             shown.forEachIndexed { i, st ->
                 Text(

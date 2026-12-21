@@ -226,6 +226,16 @@ object DamageCalculator {
         return th.mult(c.talentLevel(th.kind))
     }
 
+    /**
+     * Duración de la rotación: automática (tiempos de gcsim según los golpes usados) o la manual del usuario.
+     * Si la rotación no tiene golpes con datos de tiempo, se usa la manual.
+     */
+    fun rotationSeconds(main: Character, team: List<Character>): Float {
+        if (!main.rotationAuto) return main.rotationSeconds
+        val auto = RotationTiming.seconds(main, team)
+        return if (auto > 0f) auto else main.rotationSeconds
+    }
+
     fun evalCtx(c: Character, seconds: Float = c.rotationSeconds) =
         EvalCtx(c.level.toFloat() + 100f, EnemyConfig.level + 100f, EnemyConfig.res, seconds, c.level.toFloat())
 
@@ -303,6 +313,7 @@ object DamageCalculator {
      * en el equipo no hace daño.
      */
     fun calculateTeam(main: Character, team: List<Character>): RotationResult {
+        val seconds = rotationSeconds(main, team)
         val cache = HashMap<String, Pair<FinalStats, EvalCtx>>()
         val hits = main.rotation.map { hit ->
             val ownerName = hit.owner.ifEmpty { main.name }
@@ -310,11 +321,11 @@ object DamageCalculator {
             if (owner == null) {
                 HitResult(hit.name, 0f, hit.kind, 0f, 0f, ownerName)
             } else {
-                val (st, ctx) = cache.getOrPut(owner.name) { stats(owner) to evalCtx(owner, main.rotationSeconds) }
+                val (st, ctx) = cache.getOrPut(owner.name) { stats(owner) to evalCtx(owner, seconds) }
                 val parts = damageParts(ctx, st, hitParams(owner, hit))
                 HitResult(hit.name, parts.avg, hit.kind, parts.nonCrit, parts.crit, owner.name)
             }
         }
-        return RotationResult(hits, hits.sumOf { it.damage.toDouble() }.toFloat(), main.rotationSeconds)
+        return RotationResult(hits, hits.sumOf { it.damage.toDouble() }.toFloat(), seconds)
     }
 }

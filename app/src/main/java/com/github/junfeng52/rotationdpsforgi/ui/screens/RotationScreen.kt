@@ -65,6 +65,7 @@ import com.github.junfeng52.rotationdpsforgi.model.SavedRotation
 import com.github.junfeng52.rotationdpsforgi.model.ScalingStat
 import com.github.junfeng52.rotationdpsforgi.model.snapshot
 import com.github.junfeng52.rotationdpsforgi.model.toHit
+import com.github.junfeng52.rotationdpsforgi.ui.component.CheckRow
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.DropdownField
 import com.github.junfeng52.rotationdpsforgi.ui.component.KindBadge
@@ -214,7 +215,15 @@ private fun SummaryCard(main: Character, team: List<Character>, result: Rotation
                 )
             }
         }
-        NumberField("Duración (s)", main.rotationSeconds, Modifier.fillMaxWidth()) { main.rotationSeconds = it.coerceAtLeast(0.1f) }
+        CheckRow("Duración automática (tiempos de gcsim)", main.rotationAuto) { main.rotationAuto = it }
+        if (main.rotationAuto) {
+            Text(
+                "Duración: ${fmtNum(Math.round(result.seconds * 10f) / 10f)} s · suma de lo que tarda cada ataque, habilidad y definitiva en poder encadenar la siguiente acción (datos de gcsim), incluidos los cambios de personaje.",
+                fontSize = 12.sp, color = gray
+            )
+        } else {
+            NumberField("Duración (s)", main.rotationSeconds, Modifier.fillMaxWidth()) { main.rotationSeconds = it.coerceAtLeast(0.1f) }
+        }
     }
 }
 
@@ -391,7 +400,7 @@ private fun SavedRotationsCard(main: Character) {
                 enabled = name.isNotBlank() && main.rotation.isNotEmpty(),
                 onClick = {
                     main.savedRotations.removeAll { it.name == name.trim() }
-                    main.savedRotations.add(SavedRotation(name.trim(), main.rotationSeconds, main.rotation.map { it.snapshot() }))
+                    main.savedRotations.add(SavedRotation(name.trim(), DamageCalculator.rotationSeconds(main, globalConfig.teamMembers()), main.rotation.map { it.snapshot() }))
                     name = ""
                 }
             ) { Text("Guardar") }

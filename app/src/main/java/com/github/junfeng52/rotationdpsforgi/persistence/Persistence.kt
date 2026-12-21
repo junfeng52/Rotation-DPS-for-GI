@@ -50,7 +50,7 @@ object Persistence {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, json).apply()
     }
 
-    private fun Character.isPristine() = level == 90 && !promoted && constelacion == 0 && rotationSeconds == 20f &&
+    private fun Character.isPristine() = level == 90 && !promoted && constelacion == 0 && rotationSeconds == 20f && rotationAuto &&
         rotation.isEmpty() && artifacts.artifactsMap.isEmpty() && buffs.isDefault() &&
         currentWeapon.rarity == 1 && currentWeapon.level == currentWeapon.maxLevel && !currentWeapon.promoted &&
         currentWeapon.refinement == 1 && talentLevels.isEmpty() && toggledEffects.isEmpty() && savedRotations.isEmpty()
@@ -72,6 +72,7 @@ object Persistence {
         c.promoted = false
         c.constelacion = 0
         c.rotationSeconds = 20f
+        c.rotationAuto = true
         c.talentLevels.clear()
         c.toggledEffects.clear()
         c.savedRotations.clear()
@@ -147,7 +148,7 @@ object Persistence {
         val b = c.buffs
         return JSONObject()
             .put("level", c.level).put("promoted", c.promoted).put("constelacion", c.constelacion)
-            .put("seconds", c.rotationSeconds.toDouble())
+            .put("seconds", c.rotationSeconds.toDouble()).put("autoDuration", c.rotationAuto)
             .put("talents", JSONObject().also { o -> c.talentLevels.forEach { (k, v) -> o.put(k.name, v) } })
             .put("toggled", JSONArray(c.toggledEffects.toList()))
             .put("saved", JSONArray(c.savedRotations.map { s ->
@@ -209,6 +210,7 @@ object Persistence {
         c.promoted = o.optBoolean("promoted", false)
         c.constelacion = o.optInt("constelacion", c.constelacion).coerceIn(0, 6)
         c.rotationSeconds = o.optDouble("seconds", 20.0).toFloat()
+        c.rotationAuto = o.optBoolean("autoDuration", true)
         c.talentLevels.clear()
         o.optJSONObject("talents")?.let { t ->
             t.keys().forEach { k -> enumOrNull<HitKind>(k)?.let { c.talentLevels[it] = t.optInt(k, 1) } }

@@ -9,7 +9,7 @@ import com.github.junfeng52.rotationdpsforgi.model.TalentHit
 
 /** Crea golpes de rotación a partir de los talentos del personaje. */
 object RotationBuilder {
-    private val chainName = Regex("^\\d+-Hit DMG$")
+    private val chainName = Regex("^(\\d+)-Hit DMG$")
 
     /** Golpes de talento de un tipo (Normal, Charged, Plunge, Skill, Burst). */
     fun options(c: Character, kind: HitKind): List<Pair<Talent, TalentHit>> =
@@ -21,13 +21,37 @@ object RotationBuilder {
         reaction = h.reaction, kind = h.kind, ref = "${talent.name}||${h.name}", owner = c.name
     )
 
-    /** Cadena de ataques normales (1-Hit, 2-Hit, ...). */
-    fun normalChain(c: Character): List<RotationHit> =
-        options(c, HitKind.Normal).filter { chainName.matches(it.second.name) }.map { toHit(c, it.first, it.second) }
+    /** Número de golpe de una cadena («3-Hit DMG» → 3), o null si el nombre no es de cadena. */
+    fun chainIndex(name: String): Int? = chainName.find(name)?.groupValues?.get(1)?.toIntOrNull()
 
-    /** Plantilla rápida: habilidad (E) → definitiva (Q) → cadena de ataques normales. */
-    fun quick(c: Character): List<RotationHit> =
-        options(c, HitKind.Skill).map { toHit(c, it.first, it.second) } +
-            options(c, HitKind.Burst).map { toHit(c, it.first, it.second) } +
-            normalChain(c)
+    /**
+     * Cadena de ataques normales de un talento: golpes 1, 2, 3… que SIEMPRE se hacen en orden empezando por el primero.
+     * [enhanced] = ataques normales mejorados por una habilidad o definitiva (cuyos golpes no son de tipo Normal).
+     */
+    class NormalChain(val talent: Talent, val hits: List<TalentHit>, val enhanced: Boolean) {
+        val label: String get() = if (enhanced) talent.name else "Ataque normal"
+    }
+
+    /** Cadenas disponibles del personaje: primero la normal y después las mejoradas (si el personaje las tiene). */
+    fun chains(c: Character): List<NormalChain> {
+        val talents = GameData.character(c.name)?.talents.orEmpty()
+        val out = ArrayList<NormalChain>()
+        talents.forEach { t ->
+            val byIndex = t.hits.mapNotNull { h -> chainIndex(h.name)?.let { it to h } }.sortedBy { it.first }
+            val run = ArrayList<TalentHit>()
+            var expected = 1
+            for ((idx, h) in byIndex) {
+                if (idx == expected) { run += h; expected++ } else if (idx > expected) break
+            }
+            if (run.isNotEmpty()) out += NormalChain(t, run, enhanced = run.first().kind != HitKind.Normal)
+        }
+        // Golpes normales que no son de cadena (p. ej. «Normal Attack DMG»): una cadena de un solo golpe.
+        options(c, HitKind.Normal).filter { chainIndex(it.second.name) == null }
+            .forEach { (t, h) -> out += NormalChain(t, listOf(h), enhanced = false) }
+        return out.sortedBy { it.enhanced }
+    }
+
+    /** Primera cadena de ataques normales (1-Hit, 2-Hit, ...) del personaje. */
+    fun normalChain(c: Character): List<RotationHit> =
+        chains(c).firstOrNull()?.let { ch -> ch.hits.map { toHit(c, ch.talent, it) } }.orEmpty()
 }

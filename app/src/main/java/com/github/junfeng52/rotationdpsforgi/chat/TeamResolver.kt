@@ -299,6 +299,37 @@ object TeamResolver {
         }
         if (p.steps.size > MAX_STEPS) warnings += "La rotación tenía más de $MAX_STEPS pasos; recorté el final."
         if (missing > 0) warnings += "Omití $missing paso(s) de la rotación por no encontrar el personaje o el golpe en los datos de la app."
+        return enforceChains(out, warnings)
+    }
+
+    /**
+     * Los ataques normales son una cadena que siempre empieza en el primer golpe (como en gcsim). Si Gemini propone un
+     * golpe «N-Hit DMG» sin el anterior, se añaden delante los golpes 1 a N-1, y se quitan repeticiones por «count».
+     */
+    private fun enforceChains(steps: List<ResolvedStep>, warnings: MutableList<String>): List<ResolvedStep> {
+        val out = ArrayList<ResolvedStep>()
+        var fixed = 0
+        for (st in steps) {
+            val idx = RotationBuilder.chainIndex(st.hitName)
+            if (idx == null) { out += st; continue }
+            val talent = st.snapshot.ref?.substringBefore("||").orEmpty()
+            val prev = out.lastOrNull()
+            val prevIdx = if (prev != null && prev.character === st.character && prev.snapshot.ref?.substringBefore("||") == talent)
+                RotationBuilder.chainIndex(prev.hitName) else null
+            if (idx > 1 && prevIdx != idx - 1) {
+                val chain = RotationBuilder.chains(st.character).firstOrNull { it.talent.name == talent }
+                if (chain != null) {
+                    for (i in 1 until idx) {
+                        val h = chain.hits.getOrNull(i - 1) ?: continue
+                        val rh = RotationBuilder.toHit(st.character, chain.talent, h)
+                        out += ResolvedStep(st.character, h.name, 1f, rh.reaction, rh.snapshot())
+                    }
+                    fixed++
+                }
+            }
+            out += ResolvedStep(st.character, st.hitName, 1f, st.reaction, st.snapshot.copy(count = 1f))
+        }
+        if (fixed > 0) warnings += "Completé $fixed cadena(s) de ataques normales para que empiecen siempre en el primer golpe."
         return out
     }
 

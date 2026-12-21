@@ -360,7 +360,7 @@ internal fun InlineNumberField(value: Float, modifier: Modifier = Modifier, onVa
 // ---------------------------------------------------------------- selector de arma
 
 @Composable
-private fun WeaponPicker(type: WeaponType, currentKey: String, onDismiss: () -> Unit, onSelect: (WeaponEntry) -> Unit) {
+internal fun WeaponPicker(type: WeaponType, currentKey: String, onDismiss: () -> Unit, onSelect: (WeaponEntry) -> Unit) {
     var query by remember { mutableStateOf("") }
     val entries = remember(type) { WeaponCatalog.ofType(type).sortedWith(compareByDescending<WeaponEntry> { it.rarity }.thenBy { it.name }) }
     val list = entries.filter { it.name.contains(query.trim(), ignoreCase = true) }

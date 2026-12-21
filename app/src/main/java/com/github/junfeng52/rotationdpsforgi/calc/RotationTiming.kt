@@ -31,6 +31,9 @@ object RotationTiming {
     private class Act(val owner: String, val type: Type, val index: Int, val talent: String, val hit: String, val count: Float)
 
     private val chainIndex = Regex("^\\s*(\\d+)")
+
+    /** «N-Hit DMG»: golpe de una cadena de ataques normales, también los mejorados por una habilidad o definitiva. */
+    private val chainName = Regex("^\\s*(\\d+)-Hit DMG\\s*$")
     private fun norm(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
 
     /** Frames típicos cuando no hay datos del personaje o de la acción. */
@@ -56,12 +59,13 @@ object RotationTiming {
     fun frames(hits: List<TimedHit>, mainName: String, elementOf: (String) -> String?): Float {
         val acts = ArrayList<Act>()
         for (h in hits) {
-            val type = when (h.kind) {
-                HitKind.Normal -> Type.NA
-                HitKind.Charged -> Type.CA
-                HitKind.Plunge -> Type.PLUNGE
-                HitKind.Skill -> Type.SKILL
-                HitKind.Burst -> Type.BURST
+            val type = when {
+                h.kind == HitKind.Charged -> Type.CA
+                h.kind == HitKind.Plunge -> Type.PLUNGE
+                h.kind == HitKind.Normal -> Type.NA
+                (h.kind == HitKind.Skill || h.kind == HitKind.Burst) && chainName.matches(h.name) -> Type.NA
+                h.kind == HitKind.Skill -> Type.SKILL
+                h.kind == HitKind.Burst -> Type.BURST
                 else -> continue
             }
             val owner = h.owner.ifEmpty { mainName }

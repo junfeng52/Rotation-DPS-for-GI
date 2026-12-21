@@ -53,10 +53,9 @@ fun SetupNavController(
         }
 
         composable<Screen.CharacterScreen> { backStackEntry ->
-            globalConfig.screenName = "Characters"
-
             val args: Screen.CharacterScreen = backStackEntry.toRoute()
             val character: Character? = globalConfig.getCharacterByName(args.characterName)
+            globalConfig.screenName = character?.name ?: args.characterName
             CharacterScreen(character ?: Aether )
         }
 

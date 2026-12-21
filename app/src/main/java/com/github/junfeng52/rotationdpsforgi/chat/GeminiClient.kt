@@ -37,8 +37,7 @@ class GeminiClient(
     fun generate(
         systemPrompt: String,
         history: List<GeminiTurn>,
-        tools: JSONArray? = null,
-        temperature: Double = 0.7
+        tools: JSONArray? = null
     ): GeminiReply {
         if (apiKey.isBlank()) throw GeminiException("Falta la clave de API de Gemini.")
         if (!MODEL_REGEX.matches(model)) throw GeminiException("El nombre del modelo no es válido: «$model».")
@@ -50,7 +49,6 @@ class GeminiClient(
             .put("contents", JSONArray().apply {
                 contents.forEach { put(JSONObject().put("role", it.role).put("parts", JSONArray().put(JSONObject().put("text", it.text)))) }
             })
-            .put("generationConfig", JSONObject().put("temperature", temperature))
         if (tools != null) {
             body.put("tools", tools)
             body.put("toolConfig", JSONObject().put("functionCallingConfig", JSONObject().put("mode", "AUTO")))
@@ -87,8 +85,11 @@ class GeminiClient(
     companion object {
         const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
-        /** Alias que Google mantiene apuntando al Flash más reciente. Editable en los ajustes del chat. */
-        const val DEFAULT_MODEL = "gemini-flash-latest"
+        /**
+         * Modelo más rápido y barato de la familia 3.5 (Flash-Lite). Editable en los ajustes del chat.
+         * No se envían parámetros de muestreo (temperature, top_p, top_k): los modelos 3.x nuevos ya no los admiten.
+         */
+        const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
         private val MODEL_REGEX = Regex("[A-Za-z0-9._-]+")
 

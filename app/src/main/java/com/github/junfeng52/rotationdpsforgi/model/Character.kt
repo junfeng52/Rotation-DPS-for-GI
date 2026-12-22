@@ -37,11 +37,8 @@ abstract class Character(
     var baseAtk by mutableFloatStateOf(DEFAULT_ATK)
     var baseDef by mutableFloatStateOf(DEFAULT_DEF)
 
-    /** Duración manual de la rotación (solo se usa si [rotationAuto] está desactivado o no hay golpes). */
+    /** Duración de respaldo (20 s) cuando la rotación está vacía. La duración real siempre se calcula con los tiempos de gcsim. */
     var rotationSeconds by mutableFloatStateOf(20f)
-
-    /** Si es true, la duración se calcula con los tiempos de animación de gcsim de cada golpe de la rotación. */
-    var rotationAuto by mutableStateOf(true)
 
     /** Rotación del equipo (cuando este personaje es el principal). Cada golpe indica quién lo realiza. */
     val rotation = mutableStateListOf<RotationHit>()

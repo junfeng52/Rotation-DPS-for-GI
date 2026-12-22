@@ -391,7 +391,6 @@ object TeamResolver {
         main.rotation.clear()
         main.rotation.addAll(snapshots.map { it.toHit() })
         main.rotationSeconds = p.seconds
-        main.rotationAuto = true
 
         // 3) …y se guarda con el nombre del equipo.
         val name = p.title.trim().take(40).ifEmpty { "Rotación del chat" }

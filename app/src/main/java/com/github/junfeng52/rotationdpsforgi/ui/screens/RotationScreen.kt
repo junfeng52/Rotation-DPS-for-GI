@@ -2,6 +2,13 @@ package com.github.junfeng52.rotationdpsforgi.ui.screens
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
+import kotlin.math.roundToInt
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.res.painterResource
@@ -150,7 +157,7 @@ fun RotationScreen() {
             notice?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
             Text(
                 "Normal suma golpes a la cadena de ataques normales (siempre desde el golpe 1) y, al llegar al último, suma repeticiones: " +
-                    "NA5 ×2, NA2 ×3… Las demás acciones se repiten con ×. Toca un icono de la rotación para editarlo.",
+                    "NA5 ×2, NA2 ×3… Las demás acciones se repiten con ×. Toca un icono de la rotación para editarlo y mantenlo pulsado para arrastrarlo a otra posición.",
                 fontSize = 11.sp, color = gray
             )
         }
@@ -275,15 +282,7 @@ private fun SummaryCard(main: Character, team: List<Character>, result: Rotation
                 )
             }
         }
-        CheckRow("Duración automática (tiempos de gcsim)", main.rotationAuto) { main.rotationAuto = it }
-        if (main.rotationAuto) {
-            Text(
-                "Duración: ${fmtNum(Math.round(result.seconds * 10f) / 10f)} s · suma de lo que tarda cada ataque, habilidad y definitiva en poder encadenar la siguiente acción (datos de gcsim), incluidos los cambios de personaje.",
-                fontSize = 12.sp, color = gray
-            )
-        } else {
-            NumberField("Duración (s)", main.rotationSeconds, Modifier.fillMaxWidth()) { main.rotationSeconds = it.coerceAtLeast(0.1f) }
-        }
+        Text("Duración: ${fmtNum(Math.round(result.seconds * 10f) / 10f)} s", fontSize = 12.sp, color = gray)
     }
 }
 
@@ -623,92 +622,90 @@ private fun PairRow(l1: String, v1: Float, s1: (Float) -> Unit, l2: String, v2: 
 }
 
 
-// ---------------- lista de acciones (filas con iconos, estilo «National Team Rotation») ----------------
-/**
- * La rotación como una guía visual: una fila por personaje (con su arte de fondo) y, en ella, los iconos de sus
- * acciones en orden (ataque normal NAk ×r, ataque cargado, habilidad, definitiva…). Se toca un icono para editarlo.
- */
+// ---------------- rotación: una línea de iconos que se arrastran ----------------
+private val ICON_SIZE = 54.dp
+private val ICON_GAP = 10.dp
+
+/** La rotación como una sola línea de iconos, en orden. Se toca un icono para editarlo y se arrastra para reordenar. */
 @Composable
 private fun ActionListCard(main: Character, team: List<Character>, seconds: Float, onEdit: (Int) -> Unit) {
     val actions = RotationActions.actions(main, team)
-    MenuCard("Rotación del equipo") {
-        Text("Duración: ${"%.1f".format(seconds)} s", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.secondary)
+    MenuCard("Rotación del equipo · ${"%.1f".format(seconds)} s") {
         if (actions.isEmpty()) {
-            Text("Vacía. Elige quién actúa y pulsa una acción en «Añadir acción».", fontSize = 12.sp, color = gray)
-        }
-        var i = 0
-        while (i < actions.size) {
-            val owner = actions[i].ownerName
-            var j = i
-            while (j + 1 < actions.size && actions[j + 1].ownerName == owner) j++
-            ActionStrip(team.firstOrNull { it.name == owner }, owner, actions.subList(i, j + 1), i, onEdit)
-            i = j + 1
-        }
-        if (actions.isNotEmpty()) {
-            Text("Toca un icono para editar la acción.", fontSize = 11.sp, color = gray)
+            Text("Vacía", fontSize = 12.sp, color = gray)
+        } else {
+            ActionTrack(main, team, actions, onEdit)
             TextButton(onClick = { main.rotation.clear() }) { Text("Vaciar rotación", color = MaterialTheme.colorScheme.error) }
         }
     }
 }
 
-/** Fila de un personaje: arte de fondo, iconos de sus acciones unidos por «+» y su nombre con las acciones. */
+/**
+ * Línea de iconos. Mantén pulsado un icono y arrástralo a la izquierda o la derecha para cambiar su posición;
+ * los demás se apartan para dejarle sitio y, al soltar, la acción queda en el nuevo lugar.
+ */
 @Composable
-private fun ActionStrip(character: Character?, ownerName: String, block: List<RotationActions.Action>, firstIndex: Int, onEdit: (Int) -> Unit) {
-    val base = character?.element?.backgroundColor ?: Color(0xFF2A2A33)
-    Box(Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(18.dp)).background(base)) {
-        if (character != null) {
-            Image(
-                painter = painterResource(character.splashArtId), contentDescription = null,
-                modifier = Modifier.fillMaxSize().alpha(0.55f), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter
-            )
-        }
-        Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(base.copy(alpha = 0.92f), base.copy(alpha = 0.35f)))))
-        Row(
-            Modifier.fillMaxSize().padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Row(
-                Modifier.weight(0.62f, fill = false).horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                block.forEachIndexed { k, a ->
-                    if (k > 0) Text("+", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        AbilityIcon(character, a, 58.dp) { onEdit(firstIndex + k) }
-                        val times = if (a.reps > 1) "×${a.reps}" else null
-                        if (a.type == RotationActions.Type.ATTACK) {
-                            Column {
-                                Text("NA${a.k}", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                if (times != null) Text(times, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                            }
-                        } else if (times != null) {
-                            Text(times, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                        }
-                    }
-                }
+private fun ActionTrack(main: Character, team: List<Character>, actions: List<RotationActions.Action>, onEdit: (Int) -> Unit) {
+    val pitch = with(LocalDensity.current) { (ICON_SIZE + ICON_GAP).toPx() }
+    var dragging by remember { mutableStateOf<Int?>(null) }
+    var offset by remember { mutableFloatStateOf(0f) }
+    val from = dragging
+    val target = if (from != null) (from + (offset / pitch).roundToInt()).coerceIn(0, actions.size - 1) else null
+
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(ICON_GAP), verticalAlignment = Alignment.CenterVertically
+    ) {
+        actions.forEachIndexed { i, a ->
+            val dragged = from == i
+            val shift = if (from == null || target == null || dragged) 0f else when {
+                from < target && i in (from + 1)..target -> -pitch
+                from > target && i in target until from -> pitch
+                else -> 0f
             }
-            Column(Modifier.weight(0.38f)) {
-                Text(
-                    (character?.name ?: ownerName) + " " + block.joinToString(" > ") { it.label },
-                    color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 3, overflow = TextOverflow.Ellipsis
-                )
-                if (character == null) Text("fuera del equipo", color = Color(0xFFFFB4AB), fontSize = 10.sp)
+            Box(
+                Modifier
+                    .zIndex(if (dragged) 1f else 0f)
+                    .graphicsLayer {
+                        translationX = if (dragged) offset else shift
+                        val sc = if (dragged) 1.15f else 1f
+                        scaleX = sc; scaleY = sc
+                        alpha = if (dragged) 0.9f else 1f
+                    }
+                    .pointerInput(i, actions.size) {
+                        detectDragGesturesAfterLongPress(
+                            onDragStart = { dragging = i; offset = 0f },
+                            onDrag = { change, drag -> change.consume(); offset += drag.x },
+                            onDragEnd = {
+                                val f = dragging
+                                if (f != null) {
+                                    val to = (f + (offset / pitch).roundToInt()).coerceIn(0, actions.size - 1)
+                                    if (to != f) RotationActions.moveTo(main, actions, f, to)
+                                }
+                                dragging = null; offset = 0f
+                            },
+                            onDragCancel = { dragging = null; offset = 0f }
+                        )
+                    }
+            ) {
+                AbilityIcon(team.firstOrNull { it.name == a.ownerName }, a, ICON_SIZE) { onEdit(i) }
             }
         }
     }
 }
 
 /**
- * Icono de una acción. Los ataques normales, cargados y descendentes usan el icono del tipo de arma; la habilidad y la
- * definitiva usan el retrato del personaje con una E o una Q. Si en res/drawable existen `talent_<clave>_skill` o
- * `talent_<clave>_burst` (clave de gcsim: hutao, raiden…), se usan esos iconos reales.
+ * Icono de una acción (sin texto). Ataques normales, cargados y descendentes: icono del tipo de arma; habilidad y
+ * definitiva: retrato del personaje. Insignias: arriba a la izquierda quién la hace, arriba a la derecha ×repeticiones y
+ * abajo a la derecha el nº de golpes de la cadena (ataque normal) o el tipo de acción (C, ↓, E, Q). Si en res/drawable
+ * existen `talent_<clave>_skill` o `talent_<clave>_burst` (clave de gcsim: hutao, raiden…), se usan esos iconos reales.
  */
 @Composable
 private fun AbilityIcon(character: Character?, a: RotationActions.Action, size: Dp, onClick: () -> Unit) {
     val ctx = LocalContext.current
     val kind = a.type.kind
     val ring = character?.element?.secondaryColor ?: kind.color()
+    val dark = Color(0xFF111827)
     val slot = when (a.type) {
         RotationActions.Type.SKILL -> "skill"
         RotationActions.Type.BURST -> "burst"
@@ -719,25 +716,39 @@ private fun AbilityIcon(character: Character?, a: RotationActions.Action, size: 
     }
     Box(Modifier.size(size).clickable(onClick = onClick)) {
         Box(
-            Modifier.matchParentSize().clip(CircleShape)
+            Modifier.matchParentSize().padding(size * 0.07f).clip(CircleShape)
                 .background(Brush.verticalGradient(listOf((character?.element?.primaryColor ?: ring).copy(alpha = 0.9f), Color(0xFF2B1B1B))))
                 .border(2.dp, ring, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             when {
-                custom != 0 -> Image(painterResource(custom), null, Modifier.fillMaxSize().padding(size * 0.06f))
+                custom != 0 -> Image(painterResource(custom), null, Modifier.fillMaxSize().padding(size * 0.05f))
                 character != null && slot == null -> Image(painterResource(character.weaponType.iconId), null, Modifier.fillMaxSize().padding(size * 0.2f))
                 character != null -> Image(painterResource(character.imageId), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 else -> Text(kind.glyph(), color = Color.White, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.4f).sp)
             }
         }
-        if (a.type != RotationActions.Type.ATTACK) {
-            Box(
-                Modifier.align(Alignment.BottomEnd).size(size * 0.38f).clip(CircleShape).background(kind.color()).border(1.dp, Color(0xFF111827), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(kind.glyph(), color = Color(0xFF111827), fontWeight = FontWeight.Bold, fontSize = (size.value * 0.22f).sp)
-            }
+        if (character != null && slot == null) {
+            Image(
+                painterResource(character.imageId), null,
+                Modifier.align(Alignment.TopStart).size(size * 0.36f).clip(CircleShape).border(1.5.dp, ring, CircleShape),
+                contentScale = ContentScale.Crop
+            )
+        }
+        if (a.reps > 1) {
+            Text(
+                "×${a.reps}", color = Color.White, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.24f).sp,
+                modifier = Modifier.align(Alignment.TopEnd).clip(RoundedCornerShape(50)).background(dark).padding(horizontal = 5.dp, vertical = 1.dp)
+            )
+        }
+        Box(
+            Modifier.align(Alignment.BottomEnd).size(size * 0.38f).clip(CircleShape).background(kind.color()).border(1.dp, dark, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                if (a.type == RotationActions.Type.ATTACK) "${a.k}" else kind.glyph(),
+                color = dark, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.22f).sp
+            )
         }
     }
 }

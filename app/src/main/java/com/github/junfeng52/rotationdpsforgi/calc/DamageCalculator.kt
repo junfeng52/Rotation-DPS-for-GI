@@ -227,11 +227,10 @@ object DamageCalculator {
     }
 
     /**
-     * Duración de la rotación: automática (tiempos de gcsim según los golpes usados) o la manual del usuario.
-     * Si la rotación no tiene golpes con datos de tiempo, se usa la manual.
+     * Duración de la rotación: siempre automática, con los tiempos de animación de gcsim de los golpes usados.
+     * Solo si la rotación está vacía (o sin datos de tiempo) se usa la duración de respaldo.
      */
     fun rotationSeconds(main: Character, team: List<Character>): Float {
-        if (!main.rotationAuto) return main.rotationSeconds
         val auto = RotationTiming.seconds(main, team)
         return if (auto > 0f) auto else main.rotationSeconds
     }

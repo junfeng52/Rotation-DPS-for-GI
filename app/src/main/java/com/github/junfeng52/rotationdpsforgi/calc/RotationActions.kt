@@ -219,12 +219,18 @@ object RotationActions {
 
     /** Mueve una acción antes (-1) o después (+1) de la vecina. */
     fun move(main: Character, actions: List<Action>, index: Int, delta: Int) {
-        val other = actions.getOrNull(index + delta) ?: return
-        val s = actions[index]
+        if (actions.getOrNull(index + delta) != null) moveTo(main, actions, index, index + delta)
+    }
+
+    /** Mueve la acción [from] a la posición que ocupa ahora la acción [to] (arrastrar y soltar). */
+    fun moveTo(main: Character, actions: List<Action>, from: Int, to: Int) {
+        if (from == to) return
+        val s = actions.getOrNull(from) ?: return
+        val t = actions.getOrNull(to) ?: return
         val list = main.rotation
         val moved = list.subList(s.start, s.start + s.length).toList()
         repeat(s.length) { list.removeAt(s.start) }
-        val at = if (delta < 0) other.start else other.start + other.length - s.length
+        val at = if (to < from) t.start else t.start + t.length - s.length
         list.addAll(at, moved)
     }
 }

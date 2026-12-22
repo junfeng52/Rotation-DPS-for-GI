@@ -28,7 +28,14 @@ object RotationTiming {
 
     private enum class Type { NA, CA, SKILL, BURST, PLUNGE }
 
-    private class Act(val owner: String, val type: Type, val index: Int, val talent: String, val hit: String, val count: Float)
+    private class Act(
+        val owner: String, val type: Type, val index: Int, val talent: String, val hit: String, val count: Float,
+        /** Posiciones (en la lista de golpes) que forman esta acción: los golpes del mismo lanzamiento cuentan juntos. */
+        val hitIdx: MutableList<Int> = mutableListOf()
+    )
+
+    /** Acción ya situada en el tiempo (en frames desde el inicio de la rotación). */
+    class Span(val owner: String, val hitIndices: List<Int>, val startFrame: Float, val endFrame: Float)
 
     private val chainIndex = Regex("^\\s*(\\d+)")
 
@@ -56,9 +63,16 @@ object RotationTiming {
     fun seconds(hits: List<TimedHit>, mainName: String, elementOf: (String) -> String?): Float =
         frames(hits, mainName, elementOf) / FPS
 
-    fun frames(hits: List<TimedHit>, mainName: String, elementOf: (String) -> String?): Float {
+    fun frames(hits: List<TimedHit>, mainName: String, elementOf: (String) -> String?): Float =
+        schedule(hits, mainName, elementOf).lastOrNull()?.endFrame ?: 0f
+
+    /**
+     * Situa cada acción de la rotación en el tiempo (como el registro de acciones de gcsim): cuándo empieza y cuándo
+     * puede empezar la siguiente. Los golpes que no consumen tiempo («Otro») no aparecen en ninguna acción.
+     */
+    fun schedule(hits: List<TimedHit>, mainName: String, elementOf: (String) -> String?): List<Span> {
         val acts = ArrayList<Act>()
-        for (h in hits) {
+        for ((hi, h) in hits.withIndex()) {
             val type = when {
                 h.kind == HitKind.Charged -> Type.CA
                 h.kind == HitKind.Plunge -> Type.PLUNGE
@@ -74,13 +88,17 @@ object RotationTiming {
             // Otro golpe del mismo lanzamiento de habilidad/definitiva: no vuelve a gastar tiempo.
             if (prev != null && (type == Type.SKILL || type == Type.BURST) && prev.owner == owner &&
                 prev.type == type && talent.isNotEmpty() && prev.talent == talent && prev.hit != h.name
-            ) continue
+            ) {
+                prev.hitIdx += hi
+                continue
+            }
             val index = if (type == Type.NA) chainIndex.find(h.name)?.groupValues?.get(1)?.toIntOrNull() ?: 1 else 0
-            acts += Act(owner, type, index, talent, h.name, h.count)
+            acts += Act(owner, type, index, talent, h.name, h.count, mutableListOf(hi))
         }
 
         val gc = HashMap<String, GcsimFrames.CharTables?>()
         val kqm = HashMap<String, FrameData.CharFrames?>()
+        val spans = ArrayList<Span>()
         var t = 0f
         var lastSwap = -SWAP_COOLDOWN
         acts.forEachIndexed { i, a ->
@@ -96,9 +114,10 @@ object RotationTiming {
                 end = maxOf(end, lastSwap + SWAP_COOLDOWN)
                 lastSwap = end
             }
+            spans += Span(a.owner, a.hitIdx.toList(), t, end)
             t = end
         }
-        return t
+        return spans
     }
 
     // ---------------------------------------------------------------- gcsim

@@ -54,13 +54,17 @@ object GcsimFrames {
         )
     }
 
-    /** Tablas del personaje [name] (p. ej. «Hu Tao», «Raiden Shogun»), o null si gcsim no tiene datos suyos. */
-    fun of(name: String): CharTables? {
+    /** Clave de gcsim del personaje (la del config de gcsim: «hutao», «raiden», «kazuha»…), o null si no hay datos. */
+    fun keyOf(name: String): String? {
         val n = norm(name)
         if (n.isEmpty()) return null
-        val key = raw.keys.firstOrNull { it == n }
+        return raw.keys.firstOrNull { it == n }
             ?: raw.keys.filter { it.length >= 3 && (n.contains(it) || (n.length >= 3 && it.contains(n))) }.maxByOrNull { it.length }
-            ?: return null
+    }
+
+    /** Tablas del personaje [name] (p. ej. «Hu Tao», «Raiden Shogun»), o null si gcsim no tiene datos suyos. */
+    fun of(name: String): CharTables? {
+        val key = keyOf(name) ?: return null
         return cache.getOrPut(key) { runCatching { parse(raw.getValue(key)) }.getOrNull() }
     }
 

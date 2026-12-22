@@ -2,6 +2,15 @@ package com.github.junfeng52.rotationdpsforgi.ui.screens
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -41,6 +50,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -53,6 +63,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,6 +73,8 @@ import com.github.junfeng52.rotationdpsforgi.calc.DamageCalculator
 import com.github.junfeng52.rotationdpsforgi.calc.HitResult
 import com.github.junfeng52.rotationdpsforgi.calc.RotationBuilder
 import com.github.junfeng52.rotationdpsforgi.calc.RotationResult
+import com.github.junfeng52.rotationdpsforgi.calc.RotationActions
+import com.github.junfeng52.rotationdpsforgi.calc.RotationTiming
 import com.github.junfeng52.rotationdpsforgi.enumerator.ElementType
 import com.github.junfeng52.rotationdpsforgi.globalConfig
 import com.github.junfeng52.rotationdpsforgi.model.Character
@@ -96,8 +110,8 @@ fun RotationScreen() {
     val result = DamageCalculator.calculateTeam(main, team)
     var actorName by remember { mutableStateOf(main.name) }
     val actor = team.firstOrNull { it.name == actorName } ?: main
-    var picker by remember { mutableStateOf<HitKind?>(null) }
-    var chainDialog by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<Int?>(null) }
+    var notice by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier
@@ -109,14 +123,14 @@ fun RotationScreen() {
     ) {
         SummaryCard(main, team, result)
 
-        MenuCard("Añadir a la rotación") {
-            Text("¿Quién ataca?", fontSize = 12.sp, color = gray)
+        MenuCard("Añadir acción") {
+            Text("¿Quién actúa?", fontSize = 12.sp, color = gray)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 team.forEach { m ->
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
-                            .clickable { actorName = m.name }
+                            .clickable { actorName = m.name; notice = null }
                             .alpha(if (m.name == actor.name) 1f else 0.45f)
                     ) {
                         CharacterIcon(m, Modifier.size(52.dp))
@@ -124,24 +138,38 @@ fun RotationScreen() {
                     }
                 }
             }
-            Text("Ataque de ${actor.name}:", fontSize = 12.sp, color = gray)
+            Text("Acción de ${actor.name}:", fontSize = 12.sp, color = gray)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(HitKind.Normal, HitKind.Charged, HitKind.Plunge, HitKind.Skill, HitKind.Burst, HitKind.Other).forEach { kind ->
-                    PaletteButton(kind, Modifier.weight(1f)) {
-                        when (kind) {
-                            HitKind.Normal -> chainDialog = true
-                            HitKind.Other -> main.rotation.add(RotationHit(name = "Pasiva", element = actor.element, kind = HitKind.Other, owner = actor.name))
-                            else -> picker = kind
-                        }
+                RotationActions.Type.entries.forEach { type ->
+                    PaletteButton(type.kind, Modifier.weight(1f)) {
+                        val ok = RotationActions.add(main, team, actor, type)
+                        notice = if (ok) null else "${actor.name} no tiene datos para esa acción."
                     }
                 }
             }
-            Text("Los ataques normales se hacen en cadena: siempre desde el primer golpe hasta el último (2NA[0:5] = 2 veces 5 golpes).", fontSize = 11.sp, color = gray)
+            notice?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
+            Text(
+                "Normal suma golpes a la cadena de ataques normales (siempre desde el golpe 1) y, al llegar al último, suma repeticiones: " +
+                    "NA5 ×2, NA2 ×3… Las demás acciones se repiten con ×. Toca un icono de la rotación para editarlo.",
+                fontSize = 11.sp, color = gray
+            )
         }
 
-        MenuCard("Secuencia (${main.rotation.size})") {
+        ActionListCard(main, team, result.seconds) { editing = it }
+
+        TimelineCard(main, team, result)
+
+        CollapsibleCard(
+            "Editar golpes (avanzado)",
+            summary = {
+                Text(
+                    "${main.rotation.size} golpes · multiplicadores, reacciones, orden y repeticiones de cada golpe",
+                    fontSize = 12.sp, color = gray
+                )
+            }
+        ) {
             if (main.rotation.isEmpty()) {
-                Text("La rotación está vacía. Elige quién ataca y pulsa un tipo de ataque.", fontSize = 12.sp, color = gray)
+                Text("La rotación está vacía. Escribe la lista de acciones o usa «Añadir a la rotación».", fontSize = 12.sp, color = gray)
             }
             val steps = groupSteps(main.rotation.toList())
             steps.forEachIndexed { si, step ->
@@ -206,8 +234,7 @@ fun RotationScreen() {
         }
     }
 
-    picker?.let { kind -> HitPickerDialog(main, actor, kind, onDismiss = { picker = null }) }
-    if (chainDialog) NormalChainDialog(main, actor, onDismiss = { chainDialog = false })
+    editing?.let { ActionEditDialog(main, team, it) { editing = null } }
 }
 
 // ---------------- resumen ----------------
@@ -277,130 +304,6 @@ private fun PaletteButton(kind: HitKind, modifier: Modifier, onClick: () -> Unit
     }
 }
 
-// ---------------- selector de ataques ----------------
-@Composable
-private fun HitPickerDialog(main: Character, actor: Character, kind: HitKind, onDismiss: () -> Unit) {
-    // Los golpes «N-Hit DMG» (cadenas de ataque normal, también los mejorados) solo se añaden en orden desde «Normal».
-    val options = RotationBuilder.options(actor, kind).filter { RotationBuilder.chainIndex(it.second.name) == null }
-    val level = actor.talentLevel(kind)
-    var added by remember { mutableIntStateOf(0) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text((if (added > 0) "${actor.name} · ${kind.title()} · $added añadidos" else "${actor.name} · ${kind.title()}")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (options.isEmpty()) {
-                    Text("No hay golpes de este tipo para ${actor.name}.", fontSize = 13.sp, color = gray)
-                } else {
-                    Text("Nivel de talento $level", fontSize = 12.sp, color = gray)
-                }
-                options.forEach { (talent, h) ->
-                    Surface(
-                        onClick = { main.rotation.add(RotationBuilder.toHit(actor, talent, h)); added++ },
-                        shape = RoundedCornerShape(12.dp), color = kind.color().copy(alpha = 0.14f)
-                    ) {
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(Modifier.weight(1f)) {
-                                Text(h.name, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                                Text(talent.name, fontSize = 11.sp, color = gray, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                            Text("${fmtNum(h.mult(level))} %", fontWeight = FontWeight.Bold, color = kind.color())
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Listo") } },
-        dismissButton = if (options.isNotEmpty()) {
-            {
-                TextButton(onClick = {
-                    options.forEach { (t, h) -> main.rotation.add(RotationBuilder.toHit(actor, t, h)) }
-                    onDismiss()
-                }) { Text("Añadir todos") }
-            }
-        } else null
-    )
-}
-
-/**
- * Ataques normales en cadena, como en gcsim: siempre empiezan en el primer golpe y llegan hasta el golpe elegido;
- * después se puede repetir la cadena completa. «2NA[0:5]» = 2 veces los golpes 1 a 5.
- * Si el personaje tiene ataques normales mejorados por una habilidad o definitiva, aparecen como otra cadena.
- */
-@Composable
-private fun NormalChainDialog(main: Character, actor: Character, onDismiss: () -> Unit) {
-    val chains = remember(actor.name) { RotationBuilder.chains(actor) }
-    var sel by remember { mutableIntStateOf(0) }
-    val chain = chains.getOrNull(sel)
-    var k by remember(sel, actor.name) { mutableIntStateOf(chain?.hits?.size ?: 1) }
-    var reps by remember { mutableIntStateOf(1) }
-    val single = chain != null && chain.hits.size == 1 && RotationBuilder.chainIndex(chain.hits[0].name) == null
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("${actor.name} · Ataques normales") },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (chain == null) {
-                    Text("No hay datos de ataques normales para ${actor.name}.", fontSize = 13.sp, color = gray)
-                } else {
-                    if (chains.size > 1) {
-                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            chains.forEachIndexed { i, c ->
-                                Text(
-                                    c.label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                                    color = if (i == sel) Color.White else gray,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(50))
-                                        .background(if (i == sel) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.06f))
-                                        .clickable { sel = i }
-                                        .padding(horizontal = 12.dp, vertical = 6.dp)
-                                )
-                            }
-                        }
-                    }
-                    Text("Siempre empiezan en el primer golpe y siguen en orden.", fontSize = 12.sp, color = gray)
-                    if (!single) Stepper("Golpes por cadena", k, 1, chain.hits.size) { k = it }
-                    Stepper("Repeticiones", reps, 1, 20) { reps = it }
-                    Text(
-                        if (single) "${reps}× ${chain.hits[0].name}" else "${if (reps > 1) reps.toString() else ""}NA[0:$k]  ·  ${k * reps} golpes",
-                        fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.secondary
-                    )
-                    val kind = chain.hits.first().kind
-                    val level = actor.talentLevel(kind)
-                    chain.hits.take(if (single) 1 else k).forEach { h ->
-                        Row(Modifier.fillMaxWidth()) {
-                            Text(h.name, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                            Text("${fmtNum(h.mult(level))} %", fontSize = 13.sp, color = gray)
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = chain != null,
-                onClick = {
-                    if (chain != null) {
-                        if (single) {
-                            main.rotation.add(RotationBuilder.toHit(actor, chain.talent, chain.hits[0]).also { it.count = reps.toFloat() })
-                        } else repeat(reps) {
-                            chain.hits.take(k).forEach { main.rotation.add(RotationBuilder.toHit(actor, chain.talent, it)) }
-                        }
-                    }
-                    onDismiss()
-                }
-            ) { Text("Añadir") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } }
-    )
-}
-
 /** Etiqueta con botones − / + y límites. */
 @Composable
 private fun Stepper(label: String, value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
@@ -424,7 +327,7 @@ private fun talentOf(h: RotationHit) = h.ref?.substringBefore("||").orEmpty()
 private fun isChainHit(h: RotationHit, owner: String, talent: String, index: Int) =
     RotationBuilder.chainIndex(h.name) == index && h.owner == owner && talentOf(h) == talent
 
-/** Detecta los bloques «NA[0:k]» (con sus repeticiones) dentro de la lista plana de golpes. */
+/** Detecta los bloques de ataques normales en cadena (con sus repeticiones) dentro de la lista plana de golpes. */
 private fun groupSteps(list: List<RotationHit>): List<Step> {
     val out = ArrayList<Step>()
     var i = 0
@@ -578,7 +481,7 @@ private fun RowScope.ActionRowInline(onUp: (() -> Unit)?, onDown: (() -> Unit)?,
     IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) { Icon(Icons.Default.Delete, "Eliminar", tint = MaterialTheme.colorScheme.error) }
 }
 
-/** Bloque de ataques normales en cadena: «2NA[0:5]». Los golpes no se pueden quitar ni reordenar por separado. */
+/** Bloque de ataques normales en cadena (attack:n). Los golpes no se pueden quitar ni reordenar por separado. */
 @Composable
 private fun ChainCard(
     main: Character, owner: Character?, step: ChainStep, number: Int, result: RotationResult,
@@ -591,7 +494,7 @@ private fun ChainCard(
     val damage = (0 until step.length).sumOf { (result.hits.getOrNull(step.start + it)?.damage ?: 0f).toDouble() }.toFloat()
     val first = hits.first()
     val chain = owner?.let { o -> RotationBuilder.chains(o).firstOrNull { it.talent.name == talentOf(first) } }
-    val label = "${if (step.reps > 1) step.reps.toString() else ""}NA[0:${step.k}]"
+    val label = if (step.reps > 1 && chain?.hits?.size != step.k) "${step.reps}× attack:${step.k}" else "attack:${step.length}"
 
     StepCardFrame(
         expanded = open, color = color, onToggle = { open = !open },
@@ -716,5 +619,243 @@ private fun PairRow(l1: String, v1: Float, s1: (Float) -> Unit, l2: String, v2: 
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NumberField(l1, v1, Modifier.weight(1f), s1)
         NumberField(l2, v2, Modifier.weight(1f), s2)
+    }
+}
+
+
+// ---------------- lista de acciones (filas con iconos, estilo «National Team Rotation») ----------------
+/**
+ * La rotación como una guía visual: una fila por personaje (con su arte de fondo) y, en ella, los iconos de sus
+ * acciones en orden (ataque normal NAk ×r, ataque cargado, habilidad, definitiva…). Se toca un icono para editarlo.
+ */
+@Composable
+private fun ActionListCard(main: Character, team: List<Character>, seconds: Float, onEdit: (Int) -> Unit) {
+    val actions = RotationActions.actions(main, team)
+    MenuCard("Rotación del equipo") {
+        Text("Duración: ${"%.1f".format(seconds)} s", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.secondary)
+        if (actions.isEmpty()) {
+            Text("Vacía. Elige quién actúa y pulsa una acción en «Añadir acción».", fontSize = 12.sp, color = gray)
+        }
+        var i = 0
+        while (i < actions.size) {
+            val owner = actions[i].ownerName
+            var j = i
+            while (j + 1 < actions.size && actions[j + 1].ownerName == owner) j++
+            ActionStrip(team.firstOrNull { it.name == owner }, owner, actions.subList(i, j + 1), i, onEdit)
+            i = j + 1
+        }
+        if (actions.isNotEmpty()) {
+            Text("Toca un icono para editar la acción.", fontSize = 11.sp, color = gray)
+            TextButton(onClick = { main.rotation.clear() }) { Text("Vaciar rotación", color = MaterialTheme.colorScheme.error) }
+        }
+    }
+}
+
+/** Fila de un personaje: arte de fondo, iconos de sus acciones unidos por «+» y su nombre con las acciones. */
+@Composable
+private fun ActionStrip(character: Character?, ownerName: String, block: List<RotationActions.Action>, firstIndex: Int, onEdit: (Int) -> Unit) {
+    val base = character?.element?.backgroundColor ?: Color(0xFF2A2A33)
+    Box(Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(18.dp)).background(base)) {
+        if (character != null) {
+            Image(
+                painter = painterResource(character.splashArtId), contentDescription = null,
+                modifier = Modifier.fillMaxSize().alpha(0.55f), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter
+            )
+        }
+        Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(base.copy(alpha = 0.92f), base.copy(alpha = 0.35f)))))
+        Row(
+            Modifier.fillMaxSize().padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                Modifier.weight(0.62f, fill = false).horizontalScroll(rememberScrollState()),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                block.forEachIndexed { k, a ->
+                    if (k > 0) Text("+", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        AbilityIcon(character, a, 58.dp) { onEdit(firstIndex + k) }
+                        val times = if (a.reps > 1) "×${a.reps}" else null
+                        if (a.type == RotationActions.Type.ATTACK) {
+                            Column {
+                                Text("NA${a.k}", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                if (times != null) Text(times, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                            }
+                        } else if (times != null) {
+                            Text(times, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+            Column(Modifier.weight(0.38f)) {
+                Text(
+                    (character?.name ?: ownerName) + " " + block.joinToString(" > ") { it.label },
+                    color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 3, overflow = TextOverflow.Ellipsis
+                )
+                if (character == null) Text("fuera del equipo", color = Color(0xFFFFB4AB), fontSize = 10.sp)
+            }
+        }
+    }
+}
+
+/**
+ * Icono de una acción. Los ataques normales, cargados y descendentes usan el icono del tipo de arma; la habilidad y la
+ * definitiva usan el retrato del personaje con una E o una Q. Si en res/drawable existen `talent_<clave>_skill` o
+ * `talent_<clave>_burst` (clave de gcsim: hutao, raiden…), se usan esos iconos reales.
+ */
+@Composable
+private fun AbilityIcon(character: Character?, a: RotationActions.Action, size: Dp, onClick: () -> Unit) {
+    val ctx = LocalContext.current
+    val kind = a.type.kind
+    val ring = character?.element?.secondaryColor ?: kind.color()
+    val slot = when (a.type) {
+        RotationActions.Type.SKILL -> "skill"
+        RotationActions.Type.BURST -> "burst"
+        else -> null
+    }
+    val custom = remember(a.key, slot) {
+        if (slot == null) 0 else ctx.resources.getIdentifier("talent_${a.key}_$slot", "drawable", ctx.packageName)
+    }
+    Box(Modifier.size(size).clickable(onClick = onClick)) {
+        Box(
+            Modifier.matchParentSize().clip(CircleShape)
+                .background(Brush.verticalGradient(listOf((character?.element?.primaryColor ?: ring).copy(alpha = 0.9f), Color(0xFF2B1B1B))))
+                .border(2.dp, ring, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            when {
+                custom != 0 -> Image(painterResource(custom), null, Modifier.fillMaxSize().padding(size * 0.06f))
+                character != null && slot == null -> Image(painterResource(character.weaponType.iconId), null, Modifier.fillMaxSize().padding(size * 0.2f))
+                character != null -> Image(painterResource(character.imageId), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                else -> Text(kind.glyph(), color = Color.White, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.4f).sp)
+            }
+        }
+        if (a.type != RotationActions.Type.ATTACK) {
+            Box(
+                Modifier.align(Alignment.BottomEnd).size(size * 0.38f).clip(CircleShape).background(kind.color()).border(1.dp, Color(0xFF111827), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(kind.glyph(), color = Color(0xFF111827), fontWeight = FontWeight.Bold, fontSize = (size.value * 0.22f).sp)
+            }
+        }
+    }
+}
+
+/** Editor de una acción de la lista. */
+@Composable
+private fun ActionEditDialog(main: Character, team: List<Character>, index: Int, onDismiss: () -> Unit) {
+    val actions = RotationActions.actions(main, team)
+    val a = actions.getOrNull(index)
+    if (a == null) {
+        LaunchedEffect(Unit) { onDismiss() }
+        return
+    }
+    val owner = team.firstOrNull { it.name == a.ownerName }
+    val firstHit = main.rotation.getOrNull(a.start)
+    val color = a.type.kind.color()
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                AbilityIcon(owner, a, 44.dp) {}
+                Column {
+                    Text(a.label, fontWeight = FontWeight.Bold, color = color)
+                    Text(a.ownerName, fontSize = 12.sp, color = gray)
+                }
+            }
+        },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                when (a.type) {
+                    RotationActions.Type.ATTACK -> {
+                        val len = RotationActions.chainLength(main, team, a)
+                        if (len > 1) {
+                            Stepper("Golpes por cadena", a.k, 1, len) { RotationActions.setAttack(main, team, a, it, a.reps) }
+                        }
+                        Stepper("Repeticiones", a.reps, 1, 30) { RotationActions.setAttack(main, team, a, a.k, it) }
+                        Text(
+                            "Los ataques normales siempre empiezan en el golpe 1: NA${a.k} ×${a.reps} = " +
+                                (if (a.reps > 1) "${a.reps} veces " else "") + "los golpes 1 a ${a.k}.",
+                            fontSize = 11.sp, color = gray
+                        )
+                        if (owner != null && RotationBuilder.chains(owner).any { it.enhanced }) {
+                            CheckRow("Ataques normales mejorados", a.enhanced) { RotationActions.setEnhanced(main, team, a, it) }
+                        }
+                    }
+                    else -> {
+                        Stepper("Repeticiones", a.reps, 1, 30) { RotationActions.setRepeat(main, a, it) }
+                        val options = if (a.type == RotationActions.Type.OTHER) emptyList() else owner?.let { RotationActions.options(it, a.type) }.orEmpty()
+                        if (options.size > 1) {
+                            DropdownField(
+                                label = "Golpe", options = options,
+                                selected = options.firstOrNull { it.second.name == firstHit?.name } ?: options.first(),
+                                text = { it.second.name }, modifier = Modifier.fillMaxWidth()
+                            ) { RotationActions.setHit(main, team, a, it) }
+                        }
+                    }
+                }
+                if (a.type != RotationActions.Type.OTHER && firstHit != null) {
+                    DropdownField(
+                        label = "Reacción", options = Reaction.entries.toList(), selected = firstHit.reaction,
+                        text = { it.label }, modifier = Modifier.fillMaxWidth()
+                    ) { RotationActions.setReaction(main, a, it) }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = { RotationActions.move(main, actions, index, -1) },
+                        enabled = index > 0, modifier = Modifier.weight(1f)
+                    ) { Text("◀ Antes") }
+                    OutlinedButton(
+                        onClick = { RotationActions.move(main, actions, index, 1) },
+                        enabled = index < actions.size - 1, modifier = Modifier.weight(1f)
+                    ) { Text("Después ▶") }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Listo") } },
+        dismissButton = {
+            TextButton(onClick = { RotationActions.remove(main, a); onDismiss() }) {
+                Text("Eliminar", color = MaterialTheme.colorScheme.error)
+            }
+        }
+    )
+}
+
+/** Registro de acciones: cuándo empieza cada acción de la lista, cuánto daño hace y qué personaje la realiza. */
+@Composable
+private fun TimelineCard(main: Character, team: List<Character>, result: RotationResult) {
+    val actions = RotationActions.actions(main, team)
+    val spans = RotationTiming.schedule(main.rotation.map { RotationTiming.timed(it) }, main.name) { n -> team.firstOrNull { it.name == n }?.element?.name }
+    val startOf = HashMap<Int, Float>()
+    spans.forEach { sp -> sp.hitIndices.forEach { startOf[it] = sp.startFrame } }
+    val seconds = (spans.lastOrNull()?.endFrame ?: 0f) / 60f
+
+    MenuCard("Línea de tiempo · ${"%.1f".format(seconds)} s") {
+        if (actions.isEmpty()) {
+            Text("Cuando la rotación tenga acciones verás aquí cuándo empieza cada una.", fontSize = 12.sp, color = gray)
+        }
+        var lastT = 0f
+        actions.forEach { a ->
+            val t = startOf[a.hitIndices.first()] ?: lastT
+            lastT = t
+            val damage = a.hitIndices.sumOf { (result.hits.getOrNull(it)?.damage ?: 0f).toDouble() }.toFloat()
+            val owner = team.firstOrNull { it.name == a.ownerName }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("%5.2fs".format(t / 60f), fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = gray)
+                if (owner != null) CharacterIcon(owner, Modifier.size(26.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(a.key, fontFamily = FontFamily.Monospace, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(a.label + (a.detail?.let { " · $it" } ?: ""), fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+                if (owner != null) {
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(formatDamage(damage), fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                        if (result.total > 0f) Text("${(damage / result.total * 100).toInt()}%", fontSize = 10.sp, color = gray)
+                    }
+                }
+            }
+        }
     }
 }

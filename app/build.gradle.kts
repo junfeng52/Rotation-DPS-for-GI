@@ -42,7 +42,8 @@ android {
                     "src/main/res-char-image",
                     "src/main/res-art-image",
                     "src/main/res-weapon-image",
-                    "src/main/res-splash-art"
+                    "src/main/res-splash-art",
+                    "src/main/res-char-icon"
                 )
             )
         }

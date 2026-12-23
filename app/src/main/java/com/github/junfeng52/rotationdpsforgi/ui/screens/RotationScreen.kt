@@ -2,6 +2,7 @@ package com.github.junfeng52.rotationdpsforgi.ui.screens
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.unit.IntOffset
@@ -125,7 +126,6 @@ fun RotationScreen() {
     val result = DamageCalculator.calculateTeam(main, team)
     var actorName by remember { mutableStateOf(main.name) }
     val actor = team.firstOrNull { it.name == actorName } ?: main
-    var selected by remember { mutableStateOf<Int?>(null) }
     var notice by remember { mutableStateOf<String?>(null) }
 
     Column(
@@ -165,12 +165,12 @@ fun RotationScreen() {
             notice?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.error) }
             Text(
                 "Normal suma golpes a la cadena de ataques normales (siempre desde el golpe 1) y, al llegar al último, suma repeticiones: " +
-                    "NA5 ×2, NA2 ×3… Las demás acciones se repiten con ×. Toca una tarjeta de la rotación para ajustarla; con Antes y Después la cambias de sitio.",
+                    "NA5 ×2, NA2 ×3… Las demás acciones se repiten con ×. Cada acción de la rotación es una tarjeta: sube sus repeticiones y golpes con + y −, y cámbiala de sitio con las flechas.",
                 fontSize = 11.sp, color = gray
             )
         }
 
-        ActionListCard(main, team, result, selected) { selected = it }
+        ActionListCard(main, team, result)
 
         CollapsibleCard(
             "Editar golpes (avanzado)",
@@ -632,12 +632,12 @@ private fun PairRow(l1: String, v1: Float, s1: (Float) -> Unit, l2: String, v2: 
 private val ICON_SIZE = 52.dp
 
 /**
- * La rotación del equipo, con la línea de tiempo fusionada: una tarjeta por movimiento, en orden, con su icono, quién lo
- * hace, cuándo empieza, el daño que aporta y los botones Antes / Después / Borrar. Al tocar la tarjeta se despliegan
- * los ajustes de esa acción.
+ * La rotación del equipo con la línea de tiempo fusionada: una tarjeta por movimiento, en orden, con su icono, quién lo
+ * hace, cuándo empieza, el daño que aporta, flechas para subirlo o bajarlo, borrar y los contadores de golpes de la
+ * cadena y de repeticiones.
  */
 @Composable
-private fun ActionListCard(main: Character, team: List<Character>, result: RotationResult, selected: Int?, onSelect: (Int?) -> Unit) {
+private fun ActionListCard(main: Character, team: List<Character>, result: RotationResult) {
     val actions = RotationActions.actions(main, team)
     val spans = RotationTiming.schedule(main.rotation.map { RotationTiming.timed(it) }, main.name) { n -> team.firstOrNull { it.name == n }?.element?.name }
     val startOf = HashMap<Int, Float>()
@@ -648,57 +648,44 @@ private fun ActionListCard(main: Character, team: List<Character>, result: Rotat
             Text("Vacía", fontSize = 12.sp, color = gray)
             return@MenuCard
         }
-        val sel = selected?.takeIf { it in actions.indices }
         var lastT = 0f
         actions.forEachIndexed { i, a ->
             val t = startOf[a.hitIndices.first()] ?: lastT
             lastT = t
             val damage = a.hitIndices.sumOf { (result.hits.getOrNull(it)?.damage ?: 0f).toDouble() }.toFloat()
-            ActionCard(main, team, actions, i, t / 60f, damage, result.total, sel, onSelect)
+            ActionCard(main, team, actions, i, t / 60f, damage, result.total)
         }
-        TextButton(onClick = { main.rotation.clear(); onSelect(null) }) { Text("Vaciar rotación", color = MaterialTheme.colorScheme.error) }
+        TextButton(onClick = { main.rotation.clear() }) { Text("Vaciar rotación", color = MaterialTheme.colorScheme.error) }
     }
 }
 
-/** Tarjeta de un movimiento de la rotación. */
+/** Tarjeta de un movimiento de la rotación (siempre visible, sin desplegar). */
 @Composable
 private fun ActionCard(
     main: Character, team: List<Character>, actions: List<RotationActions.Action>, index: Int,
-    startSeconds: Float, damage: Float, total: Float, selected: Int?, onSelect: (Int?) -> Unit
+    startSeconds: Float, damage: Float, total: Float
 ) {
     val a = actions[index]
     val owner = team.firstOrNull { it.name == a.ownerName }
     val color = a.type.kind.color()
-    val expanded = selected == index
-    val secondary = MaterialTheme.colorScheme.secondary
-
-    /** Tras mover una tarjeta, la selección sigue a la misma tarjeta. */
-    fun moveBy(delta: Int) {
-        RotationActions.move(main, actions, index, delta)
-        when (selected) {
-            index -> onSelect(index + delta)
-            index + delta -> onSelect(index)
-        }
-    }
+    val firstHit = main.rotation.getOrNull(a.start)
+    val options = if (a.type == RotationActions.Type.OTHER || a.type == RotationActions.Type.ATTACK) emptyList()
+    else owner?.let { RotationActions.options(it, a.type) }.orEmpty()
 
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.10f).compositeOver(MaterialTheme.colorScheme.surface)),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = if (expanded) 0.9f else 0.35f))
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
     ) {
-        Column(Modifier.fillMaxWidth().animateContentSize()) {
-            Row(
-                Modifier.fillMaxWidth().clickable { onSelect(if (expanded) null else index) }.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                AbilityIcon(owner, a, ICON_SIZE) { onSelect(if (expanded) null else index) }
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                AbilityIcon(owner, a, ICON_SIZE) {}
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(a.label, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = color, maxLines = 1)
                     Text(
                         "${index + 1}. ${owner?.name ?: a.ownerName}" + if (owner == null) " (fuera del equipo)" else "",
-                        fontSize = 12.sp, color = if (owner == null) MaterialTheme.colorScheme.error else secondary,
+                        fontSize = 12.sp, color = if (owner == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary,
                         maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
                     Text("%.2f s".format(startSeconds), fontSize = 11.sp, color = gray)
@@ -709,36 +696,72 @@ private fun ActionCard(
                         if (total > 0f) Text("${(damage / total * 100).toInt()}%", fontSize = 11.sp, color = gray)
                     }
                 }
-                Icon(
-                    if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                    contentDescription = if (expanded) "Plegar" else "Desplegar", tint = secondary
-                )
-            }
-            if (expanded) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
-                    ActionEditorBody(main, team, a)
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    IconButton(
+                        onClick = { RotationActions.move(main, actions, index, -1) },
+                        enabled = index > 0, modifier = Modifier.size(36.dp)
+                    ) { Icon(Icons.Default.KeyboardArrowUp, "Subir") }
+                    IconButton(
+                        onClick = { RotationActions.move(main, actions, index, 1) },
+                        enabled = index < actions.size - 1, modifier = Modifier.size(36.dp)
+                    ) { Icon(Icons.Default.KeyboardArrowDown, "Bajar") }
                 }
             }
-            Row(
-                Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically
-            ) {
-                OutlinedButton(
-                    onClick = { moveBy(-1) }, enabled = index > 0, modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 8.dp)
-                ) { Text("◀ Antes", fontSize = 13.sp, maxLines = 1) }
-                OutlinedButton(
-                    onClick = { moveBy(1) }, enabled = index < actions.size - 1, modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(horizontal = 8.dp)
-                ) { Text("Después ▶", fontSize = 13.sp, maxLines = 1) }
-                IconButton(onClick = {
-                    RotationActions.remove(main, a)
-                    when {
-                        selected == index -> onSelect(null)
-                        selected != null && selected > index -> onSelect(selected - 1)
+
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (a.type == RotationActions.Type.ATTACK) {
+                    val len = RotationActions.chainLength(main, team, a)
+                    if (len > 1) {
+                        MiniStepper("Golpes de la cadena", a.k, 1, len, Modifier.weight(1f)) { RotationActions.setAttack(main, team, a, it, a.reps) }
                     }
-                }) { Icon(Icons.Default.Delete, "Borrar", tint = MaterialTheme.colorScheme.error) }
+                    MiniStepper("Repeticiones", a.reps, 1, 30, Modifier.weight(1f)) { RotationActions.setAttack(main, team, a, a.k, it) }
+                } else {
+                    MiniStepper("Repeticiones", a.reps, 1, 30, Modifier.weight(1f)) { RotationActions.setRepeat(main, a, it) }
+                }
+                IconButton(onClick = { RotationActions.remove(main, a) }) {
+                    Icon(Icons.Default.Delete, "Borrar", tint = MaterialTheme.colorScheme.error)
+                }
+            }
+
+            if (a.type == RotationActions.Type.ATTACK && owner != null && RotationBuilder.chains(owner).any { it.enhanced }) {
+                CheckRow("Ataques normales mejorados", a.enhanced) { RotationActions.setEnhanced(main, team, a, it) }
+            }
+            if (options.size > 1 || (a.type != RotationActions.Type.OTHER && firstHit != null)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (options.size > 1) {
+                        DropdownField(
+                            label = "Golpe", options = options,
+                            selected = options.firstOrNull { it.second.name == firstHit?.name } ?: options.first(),
+                            text = { it.second.name }, modifier = Modifier.weight(1f)
+                        ) { RotationActions.setHit(main, team, a, it) }
+                    }
+                    if (a.type != RotationActions.Type.OTHER && firstHit != null) {
+                        DropdownField(
+                            label = "Reacción", options = Reaction.entries.toList(), selected = firstHit.reaction,
+                            text = { it.label }, modifier = Modifier.weight(1f)
+                        ) { RotationActions.setReaction(main, a, it) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Contador compacto con − y +: se sube o baja la cantidad directamente en la tarjeta. */
+@Composable
+private fun MiniStepper(label: String, value: Int, min: Int, max: Int, modifier: Modifier = Modifier, onChange: (Int) -> Unit) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(label, fontSize = 11.sp, color = gray)
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.07f)),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = { onChange((value - 1).coerceAtLeast(min)) }, enabled = value > min, modifier = Modifier.size(40.dp)) {
+                Text("−", fontSize = 20.sp)
+            }
+            Text("$value", Modifier.weight(1f), textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            IconButton(onClick = { onChange((value + 1).coerceAtMost(max)) }, enabled = value < max, modifier = Modifier.size(40.dp)) {
+                Icon(Icons.Default.Add, "Más")
             }
         }
     }
@@ -800,41 +823,5 @@ private fun AbilityIcon(character: Character?, a: RotationActions.Action, size: 
                 color = dark, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.22f).sp
             )
         }
-    }
-}
-
-/** Controles de edición de una acción (dentro de su tarjeta, al desplegarla). */
-@Composable
-private fun ActionEditorBody(main: Character, team: List<Character>, a: RotationActions.Action) {
-    val owner = team.firstOrNull { it.name == a.ownerName }
-    val firstHit = main.rotation.getOrNull(a.start)
-    when (a.type) {
-        RotationActions.Type.ATTACK -> {
-            val len = RotationActions.chainLength(main, team, a)
-            if (len > 1) {
-                Stepper("Golpes por cadena", a.k, 1, len) { RotationActions.setAttack(main, team, a, it, a.reps) }
-            }
-            Stepper("Repeticiones", a.reps, 1, 30) { RotationActions.setAttack(main, team, a, a.k, it) }
-            if (owner != null && RotationBuilder.chains(owner).any { it.enhanced }) {
-                CheckRow("Ataques normales mejorados", a.enhanced) { RotationActions.setEnhanced(main, team, a, it) }
-            }
-        }
-        else -> {
-            Stepper("Repeticiones", a.reps, 1, 30) { RotationActions.setRepeat(main, a, it) }
-            val options = if (a.type == RotationActions.Type.OTHER) emptyList() else owner?.let { RotationActions.options(it, a.type) }.orEmpty()
-            if (options.size > 1) {
-                DropdownField(
-                    label = "Golpe", options = options,
-                    selected = options.firstOrNull { it.second.name == firstHit?.name } ?: options.first(),
-                    text = { it.second.name }, modifier = Modifier.fillMaxWidth()
-                ) { RotationActions.setHit(main, team, a, it) }
-            }
-        }
-    }
-    if (a.type != RotationActions.Type.OTHER && firstHit != null) {
-        DropdownField(
-            label = "Reacción", options = Reaction.entries.toList(), selected = firstHit.reaction,
-            text = { it.label }, modifier = Modifier.fillMaxWidth()
-        ) { RotationActions.setReaction(main, a, it) }
     }
 }

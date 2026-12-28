@@ -3,6 +3,9 @@ package com.github.junfeng52.rotationdpsforgi
 
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import com.github.junfeng52.rotationdpsforgi.ui.component.DeferredScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,6 +28,18 @@ import com.github.junfeng52.rotationdpsforgi.ui.screens.RotationScreen
 import com.github.junfeng52.rotationdpsforgi.ui.screens.Team
 import com.github.junfeng52.rotationdpsforgi.ui.screens.TeamStatsScreen
 
+/**
+ * Cambia de pestaña sin apilar pantallas: solo hay una copia de cada pestaña y se conserva su estado (desplazamiento,
+ * tarjetas…). Antes cada pulsación del menú creaba otra pantalla encima, y la lista crecía y tardaba cada vez más.
+ */
+fun NavController.openTab(route: Screen) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 @Composable
 fun SetupNavController(
     padding: PaddingValues,
@@ -32,6 +47,11 @@ fun SetupNavController(
     NavHost(
         navController = globalConfig.navController,
         startDestination = Screen.GeneralScreen,
+        // Sin animaciones entre pestañas: con el fundido por defecto se dibujan dos pantallas a la vez durante 300 ms.
+        enterTransition = { EnterTransition.None },
+        exitTransition = { ExitTransition.None },
+        popEnterTransition = { EnterTransition.None },
+        popExitTransition = { ExitTransition.None },
         modifier = Modifier
             .padding(padding)
             .fillMaxSize()
@@ -39,29 +59,29 @@ fun SetupNavController(
     ) {
         composable<Screen.GeneralScreen> {
             globalConfig.screenName = "General"
-            GeneralScreen()
+            DeferredScreen { GeneralScreen() }
         }
 
         composable<Screen.StatsScreen> {
             globalConfig.screenName = "Stats"
-            TeamStatsScreen()
+            DeferredScreen { TeamStatsScreen() }
         }
 
         composable<Screen.CharactersScreen> {
             globalConfig.screenName = "Characters"
-            CharactersScreen()
+            DeferredScreen { CharactersScreen() }
         }
 
         composable<Screen.CharacterScreen> { backStackEntry ->
             val args: Screen.CharacterScreen = backStackEntry.toRoute()
             val character: Character? = globalConfig.getCharacterByName(args.characterName)
-            globalConfig.screenName = character?.name ?: args.characterName
-            CharacterScreen(character ?: Aether )
+            globalConfig.screenName = character?.displayName ?: args.characterName
+            DeferredScreen { CharacterScreen(character ?: Aether) }
         }
 
         composable<Screen.TeamScreen> {
             globalConfig.screenName = "Team"
-            Team()
+            DeferredScreen { Team() }
         }
 
         composable<Screen.CharacterArtifactsScreen> { backStackEntry ->
@@ -69,17 +89,17 @@ fun SetupNavController(
 
             val args: Screen.CharacterArtifactsScreen = backStackEntry.toRoute()
             val character: Character? = globalConfig.getCharacterByName(args.characterName)
-            CharacterArtifactsScreen(character ?: Aether)
+            DeferredScreen { CharacterArtifactsScreen(character ?: Aether) }
         }
 
         composable<Screen.RotationScreen> {
             globalConfig.screenName = "Rotation"
-            RotationScreen()
+            DeferredScreen { RotationScreen() }
         }
 
         composable<Screen.ChatScreen> {
             globalConfig.screenName = "Chat IA"
-            ChatScreen()
+            DeferredScreen { ChatScreen() }
         }
 
     }

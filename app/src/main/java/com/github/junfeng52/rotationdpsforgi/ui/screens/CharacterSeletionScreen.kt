@@ -52,7 +52,7 @@ fun CharacterSelection(
     var query by remember { mutableStateOf("") }
     var element by remember { mutableStateOf<ElementType?>(null) }
     val list = globalConfig.listCharacters.filter {
-        it.name !in excluded && (element == null || it.element == element) && it.name.contains(query.trim(), ignoreCase = true)
+        it.name !in excluded && (element == null || it.element == element) && (it.name.contains(query.trim(), ignoreCase = true) || it.displayName.contains(query.trim(), ignoreCase = true))
     }
 
     Dialog(

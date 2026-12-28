@@ -1,5 +1,6 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
+import com.github.junfeng52.rotationdpsforgi.ui.component.ResImage
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -66,7 +67,7 @@ fun CharactersScreen() {
     val list = all.filter {
         (element == null || it.element == element) &&
             (weapon == null || it.weaponType == weapon) &&
-            it.name.contains(query.trim(), ignoreCase = true)
+            (it.name.contains(query.trim(), ignoreCase = true) || it.displayName.contains(query.trim(), ignoreCase = true))
     }
 
     Column(
@@ -189,12 +190,7 @@ private fun CharacterTile(
             .clickable(onClick = onOpen)
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(7f / 9f)) {
-            Image(
-                painter = painterResource(character.imageId),
-                contentDescription = character.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
+            ResImage(character.imageId, character.name, Modifier.fillMaxSize(), ContentScale.Crop, targetWidthPx = 384)
             Box(
                 Modifier.matchParentSize().background(
                     Brush.verticalGradient(0.50f to Color.Transparent, 1f to e.backgroundColor)
@@ -226,7 +222,7 @@ private fun CharacterTile(
                 )
             }
             Text(
-                character.name,
+                character.displayName,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 4.dp, vertical = 3.dp),
                 color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis

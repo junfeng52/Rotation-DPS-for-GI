@@ -172,7 +172,7 @@ private fun MemberCard(c: Character, slot: Int, onChangeCharacter: () -> Unit) {
                                 painter = painterResource(GameIcons.teamSlot(slot, main = slot == 0)),
                                 contentDescription = null, modifier = Modifier.size(20.dp)
                             )
-                            Text(c.name, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(c.displayName, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Text(
                             (if (slot == 0) "Principal" else "Miembro $slot") + " · ${c.element.name} · ascensión ${c.ascension}",

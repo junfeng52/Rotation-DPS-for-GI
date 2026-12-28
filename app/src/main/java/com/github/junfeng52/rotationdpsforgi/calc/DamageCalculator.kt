@@ -314,7 +314,7 @@ object DamageCalculator {
     fun calculateTeam(main: Character, team: List<Character>): RotationResult {
         val seconds = rotationSeconds(main, team)
         val cache = HashMap<String, Pair<FinalStats, EvalCtx>>()
-        val hits = main.rotation.map { hit ->
+        val hits = EnhancedModes.effectiveHits(main, team).map { hit ->
             val ownerName = hit.owner.ifEmpty { main.name }
             val owner = team.firstOrNull { it.name == ownerName }
             if (owner == null) {

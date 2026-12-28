@@ -181,11 +181,11 @@ fun CharacterArtifactsScreen(character: Character) {
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            MenuCard("Artefactos · ${character.name}", icon = GameIcons.condensedResin) {
+            MenuCard("Artefactos · ${character.displayName}", icon = GameIcons.condensedResin) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CharacterIcon(character, Modifier.size(64.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(character.name, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text(character.displayName, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Text("${character.element.name} · Nv. ${character.level} · C${character.constelacion}", fontSize = 12.sp, color = gray)
                         Text("Piezas equipadas: $equipped/5", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.secondary)
                     }

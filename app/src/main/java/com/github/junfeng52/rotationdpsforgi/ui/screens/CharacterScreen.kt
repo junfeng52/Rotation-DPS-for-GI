@@ -1,5 +1,7 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
+import androidx.compose.foundation.layout.defaultMinSize
+import com.github.junfeng52.rotationdpsforgi.ui.component.ResImage
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -49,6 +52,8 @@ import com.github.junfeng52.rotationdpsforgi.ui.component.CheckRow
 import com.github.junfeng52.rotationdpsforgi.ui.component.CollapsibleCard
 import com.github.junfeng52.rotationdpsforgi.ui.component.EffectsCard
 import com.github.junfeng52.rotationdpsforgi.ui.component.StatTile
+import com.github.junfeng52.rotationdpsforgi.ui.component.ConstellationRow
+import com.github.junfeng52.rotationdpsforgi.ui.component.TalentIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.WeaponIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.damageBonusStat
 import com.github.junfeng52.rotationdpsforgi.ui.component.format
@@ -80,11 +85,10 @@ fun CharacterScreen(character: Character) {
         ) {
             // ---------- portada ----------
             Box(Modifier.fillMaxWidth()) {
-                Image(
-                    painter = painterResource(character.splashArtId),
-                    contentDescription = "Splash Art de ${character.name}",
-                    modifier = Modifier.fillMaxWidth(),
-                    contentScale = ContentScale.FillWidth
+                ResImage(
+                    character.splashArtId, "Splash Art de ${character.displayName}",
+                    Modifier.fillMaxWidth().defaultMinSize(minHeight = 220.dp),
+                    ContentScale.FillWidth, targetWidthPx = 1080
                 )
                 Box(
                     Modifier.matchParentSize().background(
@@ -120,8 +124,10 @@ fun CharacterScreen(character: Character) {
                             InfoChip("C${character.constelacion}")
                             InfoChip("Ascensión ${character.ascension}")
                         }
+                        ConstellationRow(character, 30.dp)
                     }
                 ) {
+                    ConstellationRow(character, 40.dp) { c -> character.constelacion = if (character.constelacion == c) c - 1 else c }
                     LevelRow("Nivel", character.level.toFloat()) { character.level = it.toInt().coerceIn(1, 90) }
                     LevelRow("Constelación", character.constelacion.toFloat()) { character.constelacion = it.toInt().coerceIn(0, 6) }
                     if (Ascension.isAmbiguous(character.level)) {
@@ -138,16 +144,20 @@ fun CharacterScreen(character: Character) {
                     CollapsibleCard(
                         "Nivel de talentos",
                         summary = {
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                InfoChip("Normal $normal")
-                                InfoChip("Habilidad $skill")
-                                InfoChip("Definitiva $burst")
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TalentChip(character, HitKind.Normal, normal)
+                                TalentChip(character, HitKind.Skill, skill)
+                                TalentChip(character, HitKind.Burst, burst)
                             }
                         }
                     ) {
                         listOf(HitKind.Normal to "Ataque normal", HitKind.Skill to "Habilidad (E)", HitKind.Burst to "Definitiva (Q)").forEach { (kind, label) ->
-                            LevelRow(label, (character.talentLevels[kind] ?: 1).toFloat()) {
-                                character.talentLevels[kind] = it.toInt().coerceIn(1, 15)
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                TalentIcon(character, kind, 40.dp)
+                                Text(label, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                                InlineNumberField((character.talentLevels[kind] ?: 1).toFloat(), Modifier.width(84.dp)) {
+                                    character.talentLevels[kind] = it.toInt().coerceIn(1, 15)
+                                }
                             }
                         }
                     }
@@ -289,5 +299,17 @@ private fun IconChip(icon: Int?, text: String, dot: Color? = null) {
         if (icon != null) Image(painterResource(icon), contentDescription = null, modifier = Modifier.size(16.dp))
         else if (dot != null) Box(Modifier.size(9.dp).clip(CircleShape).background(dot))
         Text(text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+    }
+}
+
+/** Icono del talento y su nivel, en una pastilla. */
+@Composable
+private fun TalentChip(character: Character, kind: HitKind, level: Int) {
+    Row(
+        Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)).padding(start = 3.dp, end = 12.dp, top = 3.dp, bottom = 3.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        TalentIcon(character, kind, 26.dp)
+        Text("$level", fontWeight = FontWeight.Bold, fontSize = 13.sp)
     }
 }

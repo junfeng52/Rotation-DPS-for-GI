@@ -42,16 +42,13 @@ fun CharacterCard(character: Character, modifier: Modifier = Modifier) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = painterResource(character.imageId),
-                contentDescription = character.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .aspectRatio((7.0/9.0).toFloat())
-                    .fillMaxWidth()
+            ResImage(
+                character.imageId, character.displayName,
+                Modifier.aspectRatio((7.0/9.0).toFloat()).fillMaxWidth(),
+                ContentScale.Crop, targetWidthPx = 384
             )
             Text(
-                text = character.name
+                text = character.displayName
             )
         }
 

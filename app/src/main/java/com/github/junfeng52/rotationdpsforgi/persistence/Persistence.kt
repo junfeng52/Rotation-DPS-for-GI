@@ -1,5 +1,9 @@
 package com.github.junfeng52.rotationdpsforgi.persistence
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import androidx.compose.runtime.snapshots.Snapshot
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -261,17 +265,40 @@ object Persistence {
     }
 }
 
-/** Guarda automáticamente (con 500 ms de espera) cada vez que cambia algo. */
+/**
+ * Guarda automáticamente. Antes se serializaba TODA la partida en el hilo principal cada vez que cambiaba cualquier estado
+ * (y eso pasa muchas veces por segundo al escribir, arrastrar o desplazar). Ahora solo se anota que ha habido un cambio,
+ * se espera a que pasen 500 ms sin más cambios y se serializa en segundo plano sobre una copia consistente del estado.
+ */
 @Composable
 fun PersistenceEffect() {
     val ctx = LocalContext.current.applicationContext
     LaunchedEffect(Unit) {
-        snapshotFlow { Persistence.encode() }
-            .distinctUntilChanged()
-            .drop(1)
-            .collectLatest { json ->
+        val changes = Channel<Unit>(Channel.CONFLATED)
+        val handle = Snapshot.registerGlobalWriteObserver { changes.trySend(Unit) }
+        var last: String? = withContext(Dispatchers.Default) { snapshotEncode() }
+        try {
+            for (signal in changes) {
                 delay(500)
-                Persistence.write(ctx, json)
+                while (changes.tryReceive().isSuccess) { /* cambios durante la espera: se guardan todos juntos */ }
+                val json = withContext(Dispatchers.Default) { snapshotEncode() }
+                if (json != last) {
+                    last = json
+                    withContext(Dispatchers.IO) { Persistence.write(ctx, json) }
+                }
             }
+        } finally {
+            handle.dispose()
+        }
+    }
+}
+
+/** Serializa la partida leyendo un instante consistente del estado (permite hacerlo fuera del hilo principal). */
+private fun snapshotEncode(): String {
+    val snap = Snapshot.takeSnapshot()
+    try {
+        return snap.enter { Persistence.encode() }
+    } finally {
+        snap.dispose()
     }
 }

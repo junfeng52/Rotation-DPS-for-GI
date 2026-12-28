@@ -126,7 +126,7 @@ object TeamResolver {
             )
         }
         val steps = resolveSteps(p, members, warnings)
-        // La duración sale de los frames de gcsim de los golpes elegidos, no de lo que diga Gemini.
+        // La duración sale de los frames de KQM de los golpes elegidos, no de lo que diga Gemini.
         val seconds = if (steps.isEmpty()) 20f else {
             val first = members.firstOrNull()?.character?.name.orEmpty()
             RotationTiming.seconds(steps.map { RotationTiming.timed(it.snapshot) }, first) { n ->

@@ -1,6 +1,15 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
 import androidx.compose.foundation.Image
+import com.github.junfeng52.rotationdpsforgi.ui.screens.ArtifactSetList
+import com.github.junfeng52.rotationdpsforgi.openTab
+import com.github.junfeng52.rotationdpsforgi.ui.component.rememberTeamResult
+import com.github.junfeng52.rotationdpsforgi.ui.component.ResImage
+import com.github.junfeng52.rotationdpsforgi.ui.component.AbilityIcon
+import com.github.junfeng52.rotationdpsforgi.chat.ChatRole
+import com.github.junfeng52.rotationdpsforgi.calc.RotationActions
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -67,7 +76,7 @@ private val gray = Color(0xFF9CA3AF)
 fun GeneralScreen(modifier: Modifier = Modifier) {
     val main = globalConfig.currentCharacter
     val team = globalConfig.teamMembers()
-    val result = DamageCalculator.calculateTeam(main, team)
+    val result = rememberTeamResult(main, team)
     val nav = globalConfig.navController
 
     Column(
@@ -87,17 +96,16 @@ fun GeneralScreen(modifier: Modifier = Modifier) {
             Metric("Golpes", "${main.rotation.size}", Modifier.weight(0.8f))
             Metric("Duración", "${fmtNum(result.seconds)} s", Modifier.weight(0.9f))
         }
-        SummaryCard("Equipo", onOpen = { nav.navigate(Screen.TeamScreen) }) { MenuCardEquipo() }
-        SummaryCard("Daño del equipo") { TeamSection(main, result) }
-        SummaryCard("Rotación", onOpen = { nav.navigate(Screen.RotationScreen) }) { RotationSection(main, result) }
-        SummaryCard("Daño por tipo de ataque", onOpen = { nav.navigate(Screen.StatsScreen) }) { KindSection(result) }
-        SummaryCard("Estadísticas de ${main.name}", onOpen = { nav.navigate(Screen.CharacterScreen(main.name)) }) { StatsSection(main) }
+        // Un resumen de cada pestaña, con su interfaz reducida y un acceso directo («Abrir ›»).
+        SummaryCard("Equipo", onOpen = { nav.openTab(Screen.TeamScreen) }) { MenuCardEquipo() }
+        SummaryCard("Rotación", onOpen = { nav.openTab(Screen.RotationScreen) }) { RotationSection(main, team, result) }
+        SummaryCard("Daño del equipo", onOpen = { nav.openTab(Screen.StatsScreen) }) { TeamSection(main, result) }
+        SummaryCard("Daño por tipo de ataque", onOpen = { nav.openTab(Screen.StatsScreen) }) { KindSection(result) }
+        SummaryCard("Personaje · ${main.displayName}", onOpen = { nav.navigate(Screen.CharacterScreen(main.name)) { launchSingleTop = true } }) { StatsSection(main) }
+        SummaryCard("Artefactos · ${main.displayName}", onOpen = { nav.navigate(Screen.CharacterArtifactsScreen(main.name)) { launchSingleTop = true } }) { ArtifactsSection(main) }
+        SummaryCard("Personajes", onOpen = { nav.openTab(Screen.CharactersScreen) }) { CharactersSection(team) }
+        SummaryCard("Chat IA", onOpen = { nav.openTab(Screen.ChatScreen) }) { ChatSection() }
         SummaryCard("Efectos activos") { EffectsSection(team) }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(onClick = { nav.navigate(Screen.CharactersScreen) }, modifier = Modifier.weight(1f)) { Text("Personajes", maxLines = 1) }
-            OutlinedButton(onClick = { nav.navigate(Screen.StatsScreen) }, modifier = Modifier.weight(1f)) { Text("Resultados", maxLines = 1) }
-        }
     }
 }
 
@@ -111,9 +119,9 @@ private fun HeroCard(c: Character, result: RotationResult) {
             .clip(RoundedCornerShape(24.dp))
             .clickable { globalConfig.navController.navigate(Screen.CharacterScreen(c.name)) }
     ) {
-        Image(
-            painter = painterResource(c.splashArtId), contentDescription = "Splash Art de ${c.name}",
-            modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter
+        ResImage(
+            c.splashArtId, "Splash Art de ${c.displayName}", Modifier.fillMaxSize(),
+            ContentScale.Crop, Alignment.TopCenter, targetWidthPx = 1080
         )
         Box(
             Modifier
@@ -141,7 +149,7 @@ private fun HeroCard(c: Character, result: RotationResult) {
                 .align(Alignment.BottomStart)
                 .padding(16.dp)
         ) {
-            Text(c.name, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(c.displayName, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 WeaponIcon(c.currentWeapon, Modifier.size(28.dp))
                 Text("${c.currentWeapon.name} · R${c.currentWeapon.refinement}", fontSize = 12.sp, color = Color(0xFFE5E7EB))
@@ -228,7 +236,7 @@ private fun MemberDamageRow(rank: Int, m: MemberDamage, result: RotationResult) 
             }
             CharacterIcon(c, Modifier.size(44.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(c.name + if (m.slot == 0) " ★" else "", fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(c.displayName + if (m.slot == 0) " ★" else "", fontWeight = FontWeight.Bold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     WeaponIcon(c.currentWeapon, Modifier.size(18.dp))
                     Text(
@@ -279,19 +287,17 @@ private fun MemberDamageRow(rank: Int, m: MemberDamage, result: RotationResult) 
 
 // ---------------- rotación ----------------
 @Composable
-private fun RotationSection(main: Character, result: RotationResult) {
-    if (main.rotation.isEmpty()) {
-        Text("Aún no hay golpes. Abre la rotación y añade los ataques de cada miembro del equipo.", fontSize = 12.sp, color = gray)
+private fun RotationSection(main: Character, team: List<Character>, result: RotationResult) {
+    val actions = remember(result) { RotationActions.actions(main, team) }
+    if (actions.isEmpty()) {
+        Text("Aún no hay acciones. Abre la rotación y añade los ataques de cada miembro del equipo.", fontSize = 12.sp, color = gray)
         return
     }
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        main.rotation.take(24).forEach { hit ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                KindBadge(hit.kind, 30.dp)
-                if (hit.count > 1f) Text("×${fmtNum(hit.count)}", fontSize = 9.sp, color = gray)
-            }
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        actions.take(20).forEach { a ->
+            AbilityIcon(team.firstOrNull { it.name == a.ownerName }, a, 44.dp) { globalConfig.navController.openTab(Screen.RotationScreen) }
         }
-        if (main.rotation.size > 24) Text("+${main.rotation.size - 24}", fontSize = 12.sp, color = gray)
+        if (actions.size > 20) Text("+${actions.size - 20}", fontSize = 12.sp, color = gray)
     }
     val best = result.hits.maxByOrNull { it.damage }
     if (best != null && best.damage > 0f) {
@@ -341,7 +347,7 @@ private fun EffectsSection(team: List<Character>) {
         val active = DamageCalculator.effects(m).filter { it.enabled }
         if (active.isNotEmpty()) {
             any = true
-            Text("${m.name} · ${active.size} activos", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Text("${m.displayName} · ${active.size} activos", fontWeight = FontWeight.Bold, fontSize = 13.sp)
             Text(
                 active.take(4).joinToString("\n") { "• ${it.effect.name}" } + if (active.size > 4) "\n• … y ${active.size - 4} más" else "",
                 fontSize = 11.sp, color = gray
@@ -349,4 +355,43 @@ private fun EffectsSection(team: List<Character>) {
         }
     }
     if (!any) Text("Ningún efecto de armas ni conjuntos activo.", fontSize = 12.sp, color = gray)
+}
+
+// ---------------- artefactos del principal ----------------
+@Composable
+private fun ArtifactsSection(c: Character) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            ArtifactType.entries.forEach { type ->
+                ArtifactPieceIcon(c.artifacts.artifactsMap[type]?.set, type, Modifier.size(44.dp))
+            }
+        }
+        Text("${c.artifacts.artifactsMap.size}/5", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.secondary)
+    }
+    ArtifactSetList(c)
+}
+
+// ---------------- personajes ----------------
+@Composable
+private fun CharactersSection(team: List<Character>) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        team.forEach { CharacterIcon(it, Modifier.size(44.dp)) }
+        Spacer(Modifier.weight(1f))
+        Text("${globalConfig.listCharacters.size} personajes", fontSize = 12.sp, color = gray)
+    }
+}
+
+// ---------------- chat ----------------
+@Composable
+private fun ChatSection() {
+    val chat = globalConfig.chat
+    val last = chat.messages.lastOrNull { !it.isError }
+    when {
+        !chat.hasKey -> Text("Añade tu clave de Gemini en el chat para generar equipos y rotaciones con IA.", fontSize = 12.sp, color = gray)
+        last == null -> Text("Pídele a la IA un equipo, sus artefactos y su mejor rotación.", fontSize = 12.sp, color = gray)
+        else -> {
+            Text(if (last.role == ChatRole.User) "Tú" else "IA", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)
+            Text(last.text, fontSize = 12.sp, color = gray, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        }
+    }
 }

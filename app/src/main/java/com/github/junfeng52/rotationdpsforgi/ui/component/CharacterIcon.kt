@@ -32,11 +32,9 @@ fun CharacterIcon(character: Character?, modifier: Modifier = Modifier) {
             .clip(CircleShape)
     ) {
         if (character != null) {
-            Image(
-                painter = painterResource(character.imageId),
-                contentDescription = character.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxWidth()
+            ResImage(
+                character.imageId, character.name, Modifier.fillMaxWidth(),
+                ContentScale.Crop, targetWidthPx = 192
             )
         } else {
             Spacer(

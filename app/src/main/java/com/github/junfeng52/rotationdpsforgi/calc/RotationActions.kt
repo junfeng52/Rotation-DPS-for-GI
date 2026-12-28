@@ -30,7 +30,9 @@ object RotationActions {
      */
     class Action(
         val ownerName: String, val key: String, val type: Type, val k: Int, val reps: Int, val enhanced: Boolean,
-        val label: String, val detail: String?, val hitIndices: List<Int>
+        val label: String, val detail: String?, val hitIndices: List<Int>,
+        /** Aviso del modo mejorado: «mejorados por E · 9.0 s» (ataques normales) o «activa el modo · 9 s» (habilidad/definitiva). */
+        val mode: String? = null
     ) {
         val start: Int get() = hitIndices.first()
         val length: Int get() = hitIndices.size
@@ -65,6 +67,7 @@ object RotationActions {
 
     fun actions(main: Character, team: List<Character>): List<Action> {
         val list = main.rotation.toList()
+        val windows = EnhancedModes.windows(main, team)
         val out = ArrayList<Action>()
         var i = 0
         while (i < list.size) {
@@ -84,7 +87,8 @@ object RotationActions {
                 val enhanced = chain?.enhanced == true
                 out += Action(
                     ownerName, keyOf(ownerName), Type.ATTACK, k, reps, enhanced,
-                    "NA$k" + times(reps), if (enhanced) "mejorados" else null, (i until pos).toList()
+                    "NA$k" + times(reps), if (enhanced) "mejorados" else null, (i until pos).toList(),
+                    mode = windows.getOrNull(i)?.let { "mejorados por ${it.note}" }
                 )
                 i = pos
             } else {
@@ -110,7 +114,9 @@ object RotationActions {
                     if (h.count != 1f) add("×${num(h.count)} daño")
                     if (h.reaction != defaultReaction) add(h.reaction.label)
                 }.joinToString(" · ").ifEmpty { null }
-                out += Action(ownerName, keyOf(ownerName), type, 1, reps, false, word + times(reps), detail, (i..j).toList())
+                val activates = if ((type == Type.SKILL || type == Type.BURST) && owner != null)
+                    EnhancedModes.modes(owner).firstOrNull { it.trigger == h.kind }?.let { "activa el modo mejorado · ${"%.1f".format(it.seconds)} s" } else null
+                out += Action(ownerName, keyOf(ownerName), type, 1, reps, false, word + times(reps), detail, (i..j).toList(), mode = activates)
                 i = j + 1
             }
         }

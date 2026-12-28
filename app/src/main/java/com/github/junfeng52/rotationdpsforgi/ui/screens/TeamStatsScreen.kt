@@ -1,5 +1,6 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
+import com.github.junfeng52.rotationdpsforgi.ui.component.rememberTeamResult
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -37,7 +38,7 @@ fun TeamStatsScreen() {
     val ctx = LocalContext.current
     val main = globalConfig.currentCharacter
     val team = globalConfig.teamMembers()
-    val result = DamageCalculator.calculateTeam(main, team)
+    val result = rememberTeamResult(main, team)
     val gray = Color(0xFF9CA3AF)
     val seconds = result.seconds
 
@@ -57,14 +58,14 @@ fun TeamStatsScreen() {
             if (main.rotation.isEmpty()) Text("Define la rotación en la pestaña Rotation.", fontSize = 12.sp, color = gray)
             team.forEach { m ->
                 val dmg = result.hits.filter { it.owner == m.name }.sumOf { it.damage.toDouble() }.toFloat()
-                DamageBar(m.name, formatDps(if (seconds > 0f) dmg / seconds else 0f), if (result.total > 0f) (dmg / result.total).coerceIn(0f, 1f) else 0f)
+                DamageBar(m.displayName, formatDps(if (seconds > 0f) dmg / seconds else 0f), if (result.total > 0f) (dmg / result.total).coerceIn(0f, 1f) else 0f)
             }
         }
 
         team.forEach { m ->
             val hits = result.hits.filter { it.owner == m.name }
             val total = hits.sumOf { it.damage.toDouble() }.toFloat()
-            MenuCard(m.name) {
+            MenuCard(m.displayName) {
                 Text("${formatDps(if (seconds > 0f) total / seconds else 0f)} DPS · ${hits.size} golpes · total ${formatDamage(total)}", fontWeight = FontWeight.Bold)
                 val kinds = hits.groupBy { it.kind }.mapValues { (_, l) -> l.sumOf { it.damage.toDouble() }.toFloat() }
                     .filter { it.value > 0f }.toList().sortedByDescending { it.second }
@@ -85,7 +86,7 @@ fun TeamStatsScreen() {
                     appendLine("Team DPS: ${formatDps(result.dps)} (${fmtNum(seconds)} s)")
                     team.forEach { m ->
                         val dmg = result.hits.filter { it.owner == m.name }.sumOf { it.damage.toDouble() }.toFloat()
-                        appendLine("• ${m.name}: ${formatDps(if (seconds > 0f) dmg / seconds else 0f)} DPS")
+                        appendLine("• ${m.displayName}: ${formatDps(if (seconds > 0f) dmg / seconds else 0f)} DPS")
                     }
                 }
                 val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }

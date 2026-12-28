@@ -1,5 +1,6 @@
 package com.github.junfeng52.rotationdpsforgi.ui.screens
 
+import com.github.junfeng52.rotationdpsforgi.ui.component.rememberTeamResult
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.text.style.TextAlign
@@ -68,6 +69,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -102,11 +104,13 @@ import com.github.junfeng52.rotationdpsforgi.model.SavedRotation
 import com.github.junfeng52.rotationdpsforgi.model.ScalingStat
 import com.github.junfeng52.rotationdpsforgi.model.snapshot
 import com.github.junfeng52.rotationdpsforgi.model.toHit
+import com.github.junfeng52.rotationdpsforgi.ui.component.AbilityIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.CheckRow
 import com.github.junfeng52.rotationdpsforgi.ui.component.CollapsibleCard
 import com.github.junfeng52.rotationdpsforgi.ui.component.CharacterIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.DropdownField
 import com.github.junfeng52.rotationdpsforgi.ui.component.KindBadge
+import com.github.junfeng52.rotationdpsforgi.ui.component.rememberCharIcon
 import com.github.junfeng52.rotationdpsforgi.ui.component.MenuCard
 import com.github.junfeng52.rotationdpsforgi.ui.component.NumberField
 import com.github.junfeng52.rotationdpsforgi.ui.component.color
@@ -123,7 +127,7 @@ private val gray = Color(0xFF9CA3AF)
 fun RotationScreen() {
     val main = globalConfig.currentCharacter
     val team = globalConfig.teamMembers()
-    val result = DamageCalculator.calculateTeam(main, team)
+    val result = rememberTeamResult(main, team)
     var actorName by remember { mutableStateOf(main.name) }
     val actor = team.firstOrNull { it.name == actorName } ?: main
     var notice by remember { mutableStateOf<String?>(null) }
@@ -149,16 +153,16 @@ fun RotationScreen() {
                             .alpha(if (m.name == actor.name) 1f else 0.45f)
                     ) {
                         CharacterIcon(m, Modifier.size(52.dp))
-                        Text(m.name, fontSize = 10.sp, maxLines = 1, fontWeight = if (m.name == actor.name) FontWeight.Bold else FontWeight.Normal)
+                        Text(m.displayName, fontSize = 10.sp, maxLines = 1, fontWeight = if (m.name == actor.name) FontWeight.Bold else FontWeight.Normal)
                     }
                 }
             }
-            Text("Acción de ${actor.name}:", fontSize = 12.sp, color = gray)
+            Text("Acción de ${actor.displayName}:", fontSize = 12.sp, color = gray)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RotationActions.Type.entries.forEach { type ->
                     PaletteButton(type.kind, Modifier.weight(1f)) {
                         val ok = RotationActions.add(main, team, actor, type)
-                        notice = if (ok) null else "${actor.name} no tiene datos para esa acción."
+                        notice = if (ok) null else "${actor.displayName} no tiene datos para esa acción."
                     }
                 }
             }
@@ -208,7 +212,7 @@ fun RotationScreen() {
 
         val b = actor.buffs
         CollapsibleCard(
-            "Buffs manuales · ${actor.name}",
+            "Buffs manuales · ${actor.displayName}",
             summary = {
                 val chips = buildList {
                     if (b.atkPct != 0f) add("ATQ ${fmtNum(b.atkPct)}%")
@@ -253,7 +257,7 @@ fun RotationScreen() {
 // ---------------- resumen ----------------
 @Composable
 private fun SummaryCard(main: Character, team: List<Character>, result: RotationResult) {
-    MenuCard("Rotation · equipo de ${main.name}") {
+    MenuCard("Rotation · equipo de ${main.displayName}") {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(formatDps(result.dps), fontSize = 34.sp, fontWeight = FontWeight.Bold)
             Text("  DPS · total ${formatDamage(result.total)}", fontSize = 12.sp, color = gray, modifier = Modifier.padding(bottom = 6.dp))
@@ -638,10 +642,18 @@ private val ICON_SIZE = 52.dp
  */
 @Composable
 private fun ActionListCard(main: Character, team: List<Character>, result: RotationResult) {
-    val actions = RotationActions.actions(main, team)
-    val spans = RotationTiming.schedule(main.rotation.map { RotationTiming.timed(it) }, main.name) { n -> team.firstOrNull { it.name == n }?.element?.name }
-    val startOf = HashMap<Int, Float>()
-    spans.forEach { sp -> sp.hitIndices.forEach { startOf[it] = sp.startFrame } }
+    val teamKey = team.joinToString("|") { it.name }
+    val timeline by remember(main, teamKey) {
+        derivedStateOf {
+            val acts = RotationActions.actions(main, team)
+            val spans = RotationTiming.scheduleFor(main, team)
+            val starts = HashMap<Int, Float>()
+            spans.forEach { sp -> sp.hitIndices.forEach { starts[it] = sp.startFrame } }
+            acts to starts
+        }
+    }
+    val actions = timeline.first
+    val startOf = timeline.second
 
     MenuCard("Rotación del equipo · ${"%.1f".format(result.seconds)} s") {
         if (actions.isEmpty()) {
@@ -684,11 +696,12 @@ private fun ActionCard(
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(a.label, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = color, maxLines = 1)
                     Text(
-                        "${index + 1}. ${owner?.name ?: a.ownerName}" + if (owner == null) " (fuera del equipo)" else "",
+                        "${index + 1}. ${owner?.displayName ?: a.ownerName}" + if (owner == null) " (fuera del equipo)" else "",
                         fontSize = 12.sp, color = if (owner == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary,
                         maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
                     Text("%.2f s".format(startSeconds), fontSize = 11.sp, color = gray)
+                    a.mode?.let { Text(it, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.secondary) }
                 }
                 if (owner != null) {
                     Column(horizontalAlignment = Alignment.End) {
@@ -724,7 +737,7 @@ private fun ActionCard(
             }
 
             if (a.type == RotationActions.Type.ATTACK && owner != null && RotationBuilder.chains(owner).any { it.enhanced }) {
-                CheckRow("Ataques normales mejorados", a.enhanced) { RotationActions.setEnhanced(main, team, a, it) }
+                CheckRow("Forzar ataques mejorados (se activan solos tras la E o la Q)", a.enhanced) { RotationActions.setEnhanced(main, team, a, it) }
             }
             if (options.size > 1 || (a.type != RotationActions.Type.OTHER && firstHit != null)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -767,61 +780,3 @@ private fun MiniStepper(label: String, value: Int, min: Int, max: Int, modifier:
     }
 }
 
-/**
- * Icono de una acción (sin texto). Ataques normales, cargados y descendentes: icono del tipo de arma; habilidad y
- * definitiva: retrato del personaje. Insignias: arriba a la izquierda quién la hace, arriba a la derecha ×repeticiones y
- * abajo a la derecha el nº de golpes de la cadena (ataque normal) o el tipo de acción (C, ↓, E, Q). Si en res/drawable
- * existen `talent_<clave>_skill` o `talent_<clave>_burst` (clave de gcsim: hutao, raiden…), se usan esos iconos reales.
- */
-@Composable
-private fun AbilityIcon(character: Character?, a: RotationActions.Action, size: Dp, onClick: () -> Unit) {
-    val ctx = LocalContext.current
-    val kind = a.type.kind
-    val ring = character?.element?.secondaryColor ?: kind.color()
-    val dark = Color(0xFF111827)
-    val slot = when (a.type) {
-        RotationActions.Type.SKILL -> "skill"
-        RotationActions.Type.BURST -> "burst"
-        else -> null
-    }
-    val custom = remember(a.key, slot) {
-        if (slot == null) 0 else ctx.resources.getIdentifier("talent_${a.key}_$slot", "drawable", ctx.packageName)
-    }
-    Box(Modifier.size(size).clickable(onClick = onClick)) {
-        Box(
-            Modifier.matchParentSize().padding(size * 0.07f).clip(CircleShape)
-                .background(Brush.verticalGradient(listOf((character?.element?.primaryColor ?: ring).copy(alpha = 0.9f), Color(0xFF2B1B1B))))
-                .border(2.dp, ring, CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            when {
-                custom != 0 -> Image(painterResource(custom), null, Modifier.fillMaxSize().padding(size * 0.05f))
-                character != null && slot == null -> Image(painterResource(character.weaponType.iconId), null, Modifier.fillMaxSize().padding(size * 0.2f))
-                character != null -> Image(painterResource(character.imageId), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                else -> Text(kind.glyph(), color = Color.White, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.4f).sp)
-            }
-        }
-        if (character != null && slot == null) {
-            Image(
-                painterResource(character.imageId), null,
-                Modifier.align(Alignment.TopStart).size(size * 0.36f).clip(CircleShape).border(1.5.dp, ring, CircleShape),
-                contentScale = ContentScale.Crop
-            )
-        }
-        if (a.reps > 1) {
-            Text(
-                "×${a.reps}", color = Color.White, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.24f).sp,
-                modifier = Modifier.align(Alignment.TopEnd).clip(RoundedCornerShape(50)).background(dark).padding(horizontal = 5.dp, vertical = 1.dp)
-            )
-        }
-        Box(
-            Modifier.align(Alignment.BottomEnd).size(size * 0.38f).clip(CircleShape).background(kind.color()).border(1.dp, dark, CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                if (a.type == RotationActions.Type.ATTACK) "${a.k}" else kind.glyph(),
-                color = dark, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.22f).sp
-            )
-        }
-    }
-}

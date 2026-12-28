@@ -30,6 +30,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/** Estilo común de todas las tarjetas de la app (MenuCard, SummaryCard, CollapsibleCard y las de cada pestaña). */
+object CardStyle {
+    val shape = RoundedCornerShape(20.dp)
+
+    @Composable
+    fun border(strong: Boolean = false) = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = if (strong) 0.9f else 0.45f))
+}
+
 /** Tarjeta base de la app: esquinas redondeadas, borde suave del color del elemento y título con acento. */
 @Composable
 fun MenuCard(
@@ -43,9 +51,9 @@ fun MenuCard(
     val primary = MaterialTheme.colorScheme.primary
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
+        shape = CardStyle.shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, primary.copy(alpha = 0.45f)),
+        border = CardStyle.border(),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column(

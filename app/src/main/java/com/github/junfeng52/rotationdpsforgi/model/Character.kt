@@ -19,6 +19,12 @@ abstract class Character(
     val imageId: Int,
     val splashArtId: Int = imageId
 ) {
+    /** Nombre oficial para mostrar; [name] es el identificador interno (corto) que se guarda y se busca. */
+    val displayName: String get() = CharacterNames.displayName(name)
+
+    /** Clave de sus iconos de habilidades, constelaciones y pasivas (res-char-icon). */
+    val iconKey: String get() = CharacterNames.iconKey(name)
+
     var element by mutableStateOf(element)
 
     /** Todo personaje empieza con el arma de 1 estrella de su tipo. */
@@ -37,7 +43,7 @@ abstract class Character(
     var baseAtk by mutableFloatStateOf(DEFAULT_ATK)
     var baseDef by mutableFloatStateOf(DEFAULT_DEF)
 
-    /** Duración de respaldo (20 s) cuando la rotación está vacía. La duración real siempre se calcula con los tiempos de gcsim. */
+    /** Duración de respaldo (20 s) cuando la rotación está vacía. La duración real siempre se calcula con los frames de animación de KQM. */
     var rotationSeconds by mutableFloatStateOf(20f)
 
     /** Rotación del equipo (cuando este personaje es el principal). Cada golpe indica quién lo realiza. */

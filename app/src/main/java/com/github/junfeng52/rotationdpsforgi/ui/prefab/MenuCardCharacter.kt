@@ -1,5 +1,6 @@
 package com.github.junfeng52.rotationdpsforgi.ui.prefab
 
+import com.github.junfeng52.rotationdpsforgi.ui.component.ResImage
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -55,12 +56,9 @@ fun MenuCardCharacter(slot: Int) {
                     .clip(shape = RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                Image(
-                    painter = painterResource(character?.imageId ?: NullCharacter.imageId),
-                    contentDescription = character?.name ?: NullCharacter.name,
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    contentScale = ContentScale.Crop
+                ResImage(
+                    character?.imageId ?: NullCharacter.imageId, character?.displayName ?: NullCharacter.name,
+                    Modifier.fillMaxSize(), ContentScale.Crop, targetWidthPx = 384
                 )
             }
 

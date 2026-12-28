@@ -61,9 +61,9 @@ fun CollapsibleCard(
 
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = CardStyle.shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, primary.copy(alpha = if (expanded) 0.9f else 0.45f)),
+        border = CardStyle.border(strong = expanded),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column(Modifier.fillMaxWidth().animateContentSize()) {

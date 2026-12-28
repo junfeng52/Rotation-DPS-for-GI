@@ -94,7 +94,7 @@ fun ArtifactsScreen() {
         modifier = Modifier.verticalScroll(rememberScrollState()).padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        MenuCard("Artefactos · ${character.name}", icon = GameIcons.condensedResin) {
+        MenuCard("Artefactos · ${character.displayName}", icon = GameIcons.condensedResin) {
             Text("Piezas equipadas: $equipped/5", fontWeight = FontWeight.Bold)
             character.artifacts.artifactsMap.values.groupingBy { it.set }.eachCount()
                 .filter { it.key.isNotEmpty() }

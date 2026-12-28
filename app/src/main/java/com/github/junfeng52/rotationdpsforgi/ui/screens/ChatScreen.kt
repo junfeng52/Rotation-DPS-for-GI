@@ -261,7 +261,7 @@ private fun ProposalCard(msg: ChatMessage, p: ResolvedProposal, onApply: () -> U
                 CharacterIcon(m.character, Modifier.size(48.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (m.role.isBlank()) m.character.name else "${m.character.name} · ${m.role}",
+                        if (m.role.isBlank()) m.character.displayName else "${m.character.displayName} · ${m.role}",
                         fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White
                     )
                     val w = m.weapon
@@ -287,11 +287,11 @@ private fun ProposalCard(msg: ChatMessage, p: ResolvedProposal, onApply: () -> U
         }
 
         if (p.steps.isNotEmpty()) {
-            Text("Rotación · ${Math.round(p.seconds * 10f) / 10f} s (según tiempos de gcsim)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
+            Text("Rotación · ${Math.round(p.seconds * 10f) / 10f} s (según frames de KQM)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
             val shown = p.steps.take(16)
             shown.forEachIndexed { i, st ->
                 Text(
-                    "${i + 1}. ${st.character.name} · ${st.hitName}" +
+                    "${i + 1}. ${st.character.displayName} · ${st.hitName}" +
                         (if (st.count != 1f) " ×${if (st.count % 1f == 0f) st.count.toInt() else st.count}" else "") +
                         (if (st.reaction != com.github.junfeng52.rotationdpsforgi.model.Reaction.None) " (${st.reaction.label})" else ""),
                     fontSize = 12.sp, color = Gray, lineHeight = 16.sp

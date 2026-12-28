@@ -12,9 +12,16 @@ object RotationBuilder {
     private val chainName = Regex("^(\\d+)-Hit DMG$")
 
     /** Golpes de talento de un tipo (Normal, Charged, Plunge, Skill, Burst). */
-    fun options(c: Character, kind: HitKind): List<Pair<Talent, TalentHit>> =
-        GameData.character(c.name)?.talents.orEmpty()
-            .flatMap { t -> t.hits.filter { it.kind == kind }.map { t to it } }
+    private val optionsCache = java.util.concurrent.ConcurrentHashMap<String, List<Pair<Talent, TalentHit>>>()
+    private val chainsCache = java.util.concurrent.ConcurrentHashMap<String, List<NormalChain>>()
+
+    /** Los talentos son datos fijos: se calculan una vez por personaje (se llama muchas veces en cada recomposición). */
+    fun options(c: Character, kind: HitKind): List<Pair<Talent, TalentHit>> {
+        val data = GameData.character(c.name) ?: return emptyList()
+        return optionsCache.getOrPut("${c.name}|$kind") {
+            data.talents.flatMap { t -> t.hits.filter { it.kind == kind }.map { t to it } }
+        }
+    }
 
     fun toHit(c: Character, talent: Talent, h: TalentHit) = RotationHit(
         name = h.name, multiplier = 0f, scaling = h.scaling, element = h.element ?: c.element,
@@ -34,16 +41,26 @@ object RotationBuilder {
 
     /** Cadenas disponibles del personaje: primero la normal y después las mejoradas (si el personaje las tiene). */
     fun chains(c: Character): List<NormalChain> {
+        if (GameData.character(c.name) == null) return emptyList()
+        return chainsCache.getOrPut(c.name) { computeChains(c) }
+    }
+
+    private fun computeChains(c: Character): List<NormalChain> {
         val talents = GameData.character(c.name)?.talents.orEmpty()
         val out = ArrayList<NormalChain>()
-        talents.forEach { t ->
+        var firstChainTalent = -1
+        talents.forEachIndexed { ti, t ->
             val byIndex = t.hits.mapNotNull { h -> chainIndex(h.name)?.let { it to h } }.sortedBy { it.first }
             val run = ArrayList<TalentHit>()
             var expected = 1
             for ((idx, h) in byIndex) {
                 if (idx == expected) { run += h; expected++ } else if (idx > expected) break
             }
-            if (run.isNotEmpty()) out += NormalChain(t, run, enhanced = run.first().kind != HitKind.Normal)
+            if (run.isNotEmpty()) {
+                if (firstChainTalent < 0) firstChainTalent = ti
+                // Mejorada: la cadena de otro talento distinto del ataque normal (la habilidad o la definitiva la activan).
+                out += NormalChain(t, run, enhanced = ti != firstChainTalent || run.first().kind != HitKind.Normal)
+            }
         }
         // Golpes normales que no son de cadena (p. ej. «Normal Attack DMG»): una cadena de un solo golpe.
         options(c, HitKind.Normal).filter { chainIndex(it.second.name) == null }
